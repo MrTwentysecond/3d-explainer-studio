@@ -11,5 +11,18 @@
         "target": "inbox"
       }
     }
+  },
+  {
+    "slug": "submarine-implosion",
+    "title": "Kenapa Kapal Selam Hancur dalam 20 Milidetik di Laut Dalam?",
+    "publishedAt": "2026-12-11T16:42:11.991Z",
+    "publishDate": "2026-12-11",
+    "results": {
+      "tiktokApi": {
+        "publishId": "v_pub_file~v2-1.7718087430657706005",
+        "status": "PUBLISH_COMPLETE",
+        "target": "direct"
+      }
+    }
   }
 ]
