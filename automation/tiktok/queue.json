@@ -24,7 +24,15 @@
       "publishDate": "2026-12-11",
       "publishTarget": "inbox",
       "privacyLevel": "PUBLIC_TO_EVERYONE",
-      "status": "pending"
+      "status": "published",
+      "publishedAt": "2026-12-11T15:36:11.539Z",
+      "results": {
+        "tiktokApi": {
+          "publishId": "v_inbox_file~v2.7718070194552129556",
+          "status": "SEND_TO_USER_INBOX",
+          "target": "inbox"
+        }
+      }
     }
   ]
 }
