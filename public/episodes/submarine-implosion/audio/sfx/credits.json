@@ -1,0 +1,20 @@
+[
+  {
+    "file": "underwater-sonar-1-baleines-wav.mp3",
+    "query": "underwater sonar",
+    "title": "Baleines.wav",
+    "creator": "davidou",
+    "license": "cc0 1.0",
+    "sourceUrl": "https://freesound.org/people/davidou/sounds/88449",
+    "durationMs": 5599
+  },
+  {
+    "file": "underwater-sonar-2-sonar-wav.mp3",
+    "query": "underwater sonar",
+    "title": "sonar.wav",
+    "creator": "infobandit",
+    "license": "by 4.0",
+    "sourceUrl": "https://freesound.org/people/infobandit/sounds/28693",
+    "durationMs": 5765
+  }
+]

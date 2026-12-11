@@ -1,0 +1,69 @@
+name: Daily TikTok 3D Explainer Upload (18:00 WIB)
+
+on:
+  schedule:
+    # 11:00 UTC = 18:00 WIB (Prime-time TikTok Indonesia)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test without uploading (true/false)"
+        required: false
+        default: "true"
+        type: boolean
+      force_next:
+        description: "Force upload next pending item regardless of date"
+        required: false
+        default: "false"
+        type: boolean
+      mode:
+        description: "Upload mode: auto | tiktok_api | webhook | both"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - tiktok_api
+          - webhook
+          - both
+
+permissions:
+  contents: write
+
+jobs:
+  daily-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout studio repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Daily TikTok Publisher
+        env:
+          UPLOAD_MODE: ${{ inputs.mode || 'auto' }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PUBLISH_TARGET: ${{ vars.TIKTOK_PUBLISH_TARGET || 'inbox' }}
+          AUTOMATION_WEBHOOK_URL: ${{ secrets.AUTOMATION_WEBHOOK_URL }}
+          AUTOMATION_WEBHOOK_SECRET: ${{ secrets.AUTOMATION_WEBHOOK_SECRET }}
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          if [ "${{ inputs.force_next }}" = "true" ]; then FLAGS="$FLAGS --force-next"; fi
+          node automation/tiktok/daily_publish.mjs $FLAGS
+
+      - name: Persist updated queue.json and history.json
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "3D Explainer Bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet automation/tiktok/queue.json automation/tiktok/history.json; then
+            git add automation/tiktok/queue.json automation/tiktok/history.json
+            git commit -m "chore(tiktok): mark daily episode published [skip ci]"
+            git push
+          fi

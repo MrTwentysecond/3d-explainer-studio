@@ -1,0 +1,149 @@
+{
+  "name": "Daily TikTok 3D Explainer Upload (Google Drive Queue -> TikTok)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-18wib",
+      "name": "Schedule 18:00 WIB Daily",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tiktok-3d-explainer-upload",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger (from GitHub Actions)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 440]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1BRgODvTw_Gc3LYR2CkWb78UQVKPiLr9A' in parents and mimeType = 'video/mp4' and trashed = false",
+        "limit": 1,
+        "options": {}
+      },
+      "id": "gdrive-find-mp4",
+      "name": "Google Drive: Find Next Pending MP4",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [500, 260]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        }
+      },
+      "id": "gdrive-download-mp4",
+      "name": "Google Drive: Download MP4",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [760, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "tikTokOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_info\": {\n    \"source\": \"FILE_UPLOAD\",\n    \"video_size\": {{ $binary.data.fileSize }},\n    \"chunk_size\": {{ $binary.data.fileSize }},\n    \"total_chunk_count\": 1\n  }\n}"
+      },
+      "id": "tiktok-init",
+      "name": "TikTok API v2: Init Inbox Upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, 260]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $json.data.upload_url }}",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "video/mp4"
+            },
+            {
+              "name": "Content-Range",
+              "value": "=bytes 0-{{ $binary.data.fileSize - 1 }}/{{ $binary.data.fileSize }}"
+            }
+          ]
+        }
+      },
+      "id": "tiktok-put-binary",
+      "name": "TikTok API v2: PUT Video Binary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1280, 260]
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Google Drive: Find Next Pending MP4').item.json.id }}",
+          "mode": "id"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "16jau7SBUzgB4qGWWROGjVxK689yRRVfd",
+          "mode": "id"
+        }
+      },
+      "id": "gdrive-move-posted",
+      "name": "Google Drive: Move to 02-Posted",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1540, 260]
+    }
+  ],
+  "connections": {
+    "Schedule 18:00 WIB Daily": {
+      "main": [[{ "node": "Google Drive: Find Next Pending MP4", "type": "main", "index": 0 }]]
+    },
+    "Webhook Trigger (from GitHub Actions)": {
+      "main": [[{ "node": "Google Drive: Find Next Pending MP4", "type": "main", "index": 0 }]]
+    },
+    "Google Drive: Find Next Pending MP4": {
+      "main": [[{ "node": "Google Drive: Download MP4", "type": "main", "index": 0 }]]
+    },
+    "Google Drive: Download MP4": {
+      "main": [[{ "node": "TikTok API v2: Init Inbox Upload", "type": "main", "index": 0 }]]
+    },
+    "TikTok API v2: Init Inbox Upload": {
+      "main": [[{ "node": "TikTok API v2: PUT Video Binary", "type": "main", "index": 0 }]]
+    },
+    "TikTok API v2: PUT Video Binary": {
+      "main": [[{ "node": "Google Drive: Move to 02-Posted", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Jakarta"
+  }
+}

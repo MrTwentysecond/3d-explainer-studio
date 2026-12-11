@@ -1,0 +1,30 @@
+{
+  "timezone": "Asia/Jakarta",
+  "scheduleTime": "18:00",
+  "items": [
+    {
+      "slug": "submarine-implosion",
+      "title": "Kenapa Kapal Selam Hancur dalam 20 Milidetik di Laut Dalam?",
+      "videoPath": "out/submarine-implosion/submarine-implosion-720p-30fps.mp4",
+      "thumbnailPath": "out/submarine-implosion/submarine-implosion-thumbnail.jpg",
+      "captionsSrtPath": "out/submarine-implosion/submarine-implosion-captions.srt",
+      "driveFolderId": "1BRgODvTw_Gc3LYR2CkWb78UQVKPiLr9A",
+      "driveVideoFileId": "10wKz1hPpqOzU_0WFdwFoF9YANH4ksg6z",
+      "driveVideoUrl": "https://drive.google.com/file/d/10wKz1hPpqOzU_0WFdwFoF9YANH4ksg6z/view",
+      "caption": "Satu retakan sekecil rambut di kedalaman 3.800 meter bisa melumat kapal selam dalam 20 milidetik—10× lebih cepat dari kedipan matamu! Simak rahasia fisika bola titanium dalam 3D X-Ray.",
+      "hashtags": [
+        "#sains",
+        "#fisika",
+        "#kapalselam",
+        "#animasi3d",
+        "#edukasi",
+        "#faktaunik",
+        "#lautdalam"
+      ],
+      "publishDate": "2026-12-11",
+      "publishTarget": "inbox",
+      "privacyLevel": "PUBLIC_TO_EVERYONE",
+      "status": "pending"
+    }
+  ]
+}
