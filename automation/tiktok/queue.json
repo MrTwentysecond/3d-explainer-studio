@@ -23,8 +23,8 @@
       ],
       "publishDate": "2026-12-11",
       "publishTarget": "inbox",
-      "privacyLevel": "PUBLIC_TO_EVERYONE",
-      "status": "published",
+      "privacyLevel": "SELF_ONLY",
+      "status": "pending",
       "publishedAt": "2026-12-11T15:36:11.539Z",
       "results": {
         "tiktokApi": {
