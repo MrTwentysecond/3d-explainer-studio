@@ -1,22 +1,22 @@
 {
   "slug": "pesawat-disambar-petir",
-  "title": "Kenapa Pesawat Tidak Meledak Saat Disambar Petir?",
+  "title": "Pesawat Disambar Petir di Langit, Kok Nggak Meledak?",
   "archetype": "aerospace-lightning",
   "lightingPreset": "high-altitude",
   "accentColor": "#38bdf8",
   "fps": 30,
-  "durationInFrames": 1201,
+  "durationInFrames": 1165,
   "hasVoAudio": true,
   "voAudioRelPath": "episodes/auto-daily/vo-clean.wav",
   "bgmAudioRelPath": "episodes/submarine-implosion/audio/sfx/bgm-abyssal.wav",
   "beatFrames": [
     0,
-    190,
-    365,
-    572,
-    790,
-    991,
-    1201
+    196,
+    359,
+    540,
+    759,
+    978,
+    1165
   ],
   "hud": {
     "hook": [
@@ -48,477 +48,537 @@
     {
       "word": "Pesawat",
       "startFrame": 0,
-      "endFrame": 28
+      "endFrame": 25
     },
     {
-      "word": "komersial",
-      "startFrame": 28,
-      "endFrame": 64
+      "word": "itu",
+      "startFrame": 25,
+      "endFrame": 36
+    },
+    {
+      "word": "ternyata",
+      "startFrame": 36,
+      "endFrame": 65
+    },
+    {
+      "word": "sering",
+      "startFrame": 65,
+      "endFrame": 86
+    },
+    {
+      "word": "banget",
+      "startFrame": 86,
+      "endFrame": 108
     },
     {
       "word": "disambar",
-      "startFrame": 64,
-      "endFrame": 97
+      "startFrame": 108,
+      "endFrame": 136
     },
     {
-      "word": "petir",
-      "startFrame": 97,
-      "endFrame": 117
-    },
-    {
-      "word": "rata-rata",
-      "startFrame": 117,
-      "endFrame": 149
-    },
-    {
-      "word": "dua",
-      "startFrame": 149,
+      "word": "petir,",
+      "startFrame": 136,
       "endFrame": 161
     },
     {
-      "word": "kali",
+      "word": "rata-rata",
       "startFrame": 161,
-      "endFrame": 177
-    },
-    {
-      "word": "setahun,",
-      "startFrame": 177,
-      "endFrame": 213
-    },
-    {
-      "word": "tapi",
-      "startFrame": 213,
-      "endFrame": 230
-    },
-    {
-      "word": "penumpang",
-      "startFrame": 230,
-      "endFrame": 266
-    },
-    {
-      "word": "di",
-      "startFrame": 266,
-      "endFrame": 274
-    },
-    {
-      "word": "dalam",
-      "startFrame": 274,
-      "endFrame": 294
-    },
-    {
-      "word": "bahkan",
-      "startFrame": 294,
-      "endFrame": 318
-    },
-    {
-      "word": "jarang",
-      "startFrame": 318,
-      "endFrame": 342
-    },
-    {
-      "word": "sadar.",
-      "startFrame": 342,
-      "endFrame": 379
-    },
-    {
-      "word": "Satu",
-      "startFrame": 379,
-      "endFrame": 395
-    },
-    {
-      "word": "sambaran",
-      "startFrame": 395,
-      "endFrame": 427
-    },
-    {
-      "word": "petir",
-      "startFrame": 427,
-      "endFrame": 447
-    },
-    {
-      "word": "membawa",
-      "startFrame": 447,
-      "endFrame": 475
+      "endFrame": 190
     },
     {
       "word": "dua",
-      "startFrame": 475,
-      "endFrame": 487
-    },
-    {
-      "word": "ratus",
-      "startFrame": 487,
-      "endFrame": 507
-    },
-    {
-      "word": "ribu",
-      "startFrame": 507,
-      "endFrame": 523
-    },
-    {
-      "word": "ampere,",
-      "startFrame": 523,
-      "endFrame": 556
-    },
-    {
-      "word": "lima",
-      "startFrame": 556,
-      "endFrame": 572
+      "startFrame": 190,
+      "endFrame": 201
     },
     {
       "word": "kali",
-      "startFrame": 572,
-      "endFrame": 588
+      "startFrame": 201,
+      "endFrame": 215
+    },
+    {
+      "word": "setahun.",
+      "startFrame": 215,
+      "endFrame": 255
+    },
+    {
+      "word": "Tapi",
+      "startFrame": 255,
+      "endFrame": 269
+    },
+    {
+      "word": "kok",
+      "startFrame": 269,
+      "endFrame": 280
+    },
+    {
+      "word": "penumpangnya",
+      "startFrame": 280,
+      "endFrame": 323
+    },
+    {
+      "word": "nggak",
+      "startFrame": 323,
+      "endFrame": 341
+    },
+    {
+      "word": "kenapa-napa?",
+      "startFrame": 341,
+      "endFrame": 391
+    },
+    {
+      "word": "Padahal",
+      "startFrame": 391,
+      "endFrame": 416
+    },
+    {
+      "word": "satu",
+      "startFrame": 416,
+      "endFrame": 430
+    },
+    {
+      "word": "sambaran",
+      "startFrame": 430,
+      "endFrame": 459
+    },
+    {
+      "word": "petir",
+      "startFrame": 459,
+      "endFrame": 477
+    },
+    {
+      "word": "bawa",
+      "startFrame": 477,
+      "endFrame": 491
+    },
+    {
+      "word": "dua",
+      "startFrame": 491,
+      "endFrame": 502
+    },
+    {
+      "word": "ratus",
+      "startFrame": 502,
+      "endFrame": 520
+    },
+    {
+      "word": "ribu",
+      "startFrame": 520,
+      "endFrame": 534
+    },
+    {
+      "word": "ampere,",
+      "startFrame": 534,
+      "endFrame": 563
+    },
+    {
+      "word": "lima",
+      "startFrame": 563,
+      "endFrame": 578
+    },
+    {
+      "word": "kali",
+      "startFrame": 578,
+      "endFrame": 592
     },
     {
       "word": "lebih",
-      "startFrame": 588,
-      "endFrame": 608
+      "startFrame": 592,
+      "endFrame": 610
     },
     {
       "word": "panas",
-      "startFrame": 608,
+      "startFrame": 610,
       "endFrame": 628
     },
     {
       "word": "dari",
       "startFrame": 628,
-      "endFrame": 644
+      "endFrame": 642
     },
     {
       "word": "permukaan",
-      "startFrame": 644,
-      "endFrame": 681
+      "startFrame": 642,
+      "endFrame": 674
     },
     {
       "word": "matahari.",
-      "startFrame": 681,
-      "endFrame": 729
+      "startFrame": 674,
+      "endFrame": 717
     },
     {
-      "word": "Saat",
-      "startFrame": 729,
-      "endFrame": 745
+      "word": "Nah,",
+      "startFrame": 717,
+      "endFrame": 735
     },
     {
-      "word": "petir",
-      "startFrame": 745,
-      "endFrame": 765
+      "word": "rahasianya",
+      "startFrame": 735,
+      "endFrame": 771
     },
     {
-      "word": "menghantam",
-      "startFrame": 765,
-      "endFrame": 805
-    },
-    {
-      "word": "hidung",
-      "startFrame": 805,
-      "endFrame": 830
-    },
-    {
-      "word": "pesawat,",
-      "startFrame": 830,
-      "endFrame": 866
-    },
-    {
-      "word": "kulit",
-      "startFrame": 866,
-      "endFrame": 886
-    },
-    {
-      "word": "aluminium",
-      "startFrame": 886,
-      "endFrame": 922
-    },
-    {
-      "word": "dan",
-      "startFrame": 922,
-      "endFrame": 934
-    },
-    {
-      "word": "jaring",
-      "startFrame": 934,
-      "endFrame": 958
-    },
-    {
-      "word": "tembaga",
-      "startFrame": 958,
-      "endFrame": 987
-    },
-    {
-      "word": "bekerja",
-      "startFrame": 987,
-      "endFrame": 1015
-    },
-    {
-      "word": "seperti",
-      "startFrame": 1015,
-      "endFrame": 1043
-    },
-    {
-      "word": "sangkar",
-      "startFrame": 1043,
-      "endFrame": 1071
-    },
-    {
-      "word": "Faraday",
-      "startFrame": 1071,
-      "endFrame": 1099
-    },
-    {
-      "word": "raksasa.",
-      "startFrame": 1099,
-      "endFrame": 1144
-    },
-    {
-      "word": "Arus",
-      "startFrame": 1144,
-      "endFrame": 1160
-    },
-    {
-      "word": "listrik",
-      "startFrame": 1160,
-      "endFrame": 1188
-    },
-    {
-      "word": "dipaksa",
-      "startFrame": 1188,
-      "endFrame": 1216
-    },
-    {
-      "word": "mengalir",
-      "startFrame": 1216,
-      "endFrame": 1248
-    },
-    {
-      "word": "hanya",
-      "startFrame": 1248,
-      "endFrame": 1268
+      "word": "ada",
+      "startFrame": 771,
+      "endFrame": 782
     },
     {
       "word": "di",
-      "startFrame": 1268,
-      "endFrame": 1276
+      "startFrame": 782,
+      "endFrame": 789
     },
     {
-      "word": "permukaan",
-      "startFrame": 1276,
-      "endFrame": 1313
+      "word": "kulit",
+      "startFrame": 789,
+      "endFrame": 807
     },
     {
-      "word": "luar",
-      "startFrame": 1313,
-      "endFrame": 1329
+      "word": "pesawat.",
+      "startFrame": 807,
+      "endFrame": 847
     },
     {
-      "word": "bodi,",
-      "startFrame": 1329,
-      "endFrame": 1353
+      "word": "Lapisan",
+      "startFrame": 847,
+      "endFrame": 872
     },
     {
-      "word": "melewati",
-      "startFrame": 1353,
-      "endFrame": 1385
-    },
-    {
-      "word": "kabin",
-      "startFrame": 1385,
-      "endFrame": 1405
+      "word": "aluminium",
+      "startFrame": 872,
+      "endFrame": 904
     },
     {
       "word": "dan",
-      "startFrame": 1405,
-      "endFrame": 1417
+      "startFrame": 904,
+      "endFrame": 915
     },
     {
-      "word": "tangki",
-      "startFrame": 1417,
-      "endFrame": 1442
+      "word": "jaring",
+      "startFrame": 915,
+      "endFrame": 936
     },
     {
-      "word": "bahan",
-      "startFrame": 1442,
-      "endFrame": 1462
+      "word": "tembaganya",
+      "startFrame": 936,
+      "endFrame": 972
     },
     {
-      "word": "bakar",
-      "startFrame": 1462,
-      "endFrame": 1482
+      "word": "bekerja",
+      "startFrame": 972,
+      "endFrame": 997
     },
     {
-      "word": "tanpa",
-      "startFrame": 1482,
-      "endFrame": 1502
+      "word": "mirip",
+      "startFrame": 997,
+      "endFrame": 1015
     },
     {
-      "word": "menembus",
-      "startFrame": 1502,
-      "endFrame": 1534
+      "word": "sangkar",
+      "startFrame": 1015,
+      "endFrame": 1040
     },
     {
-      "word": "ke",
-      "startFrame": 1534,
-      "endFrame": 1542
-    },
-    {
-      "word": "dalam.",
-      "startFrame": 1542,
-      "endFrame": 1579
-    },
-    {
-      "word": "Di",
-      "startFrame": 1579,
-      "endFrame": 1587
-    },
-    {
-      "word": "ujung",
-      "startFrame": 1587,
-      "endFrame": 1607
-    },
-    {
-      "word": "sayap",
-      "startFrame": 1607,
-      "endFrame": 1627
-    },
-    {
-      "word": "dan",
-      "startFrame": 1627,
-      "endFrame": 1639
-    },
-    {
-      "word": "ekor,",
-      "startFrame": 1639,
-      "endFrame": 1663
-    },
-    {
-      "word": "jarum",
-      "startFrame": 1663,
-      "endFrame": 1683
-    },
-    {
-      "word": "kecil",
-      "startFrame": 1683,
-      "endFrame": 1703
-    },
-    {
-      "word": "bernama",
-      "startFrame": 1703,
-      "endFrame": 1732
-    },
-    {
-      "word": "static",
-      "startFrame": 1732,
-      "endFrame": 1756
-    },
-    {
-      "word": "wicks",
-      "startFrame": 1756,
-      "endFrame": 1776
-    },
-    {
-      "word": "langsung",
-      "startFrame": 1776,
-      "endFrame": 1808
-    },
-    {
-      "word": "melepaskan",
-      "startFrame": 1808,
-      "endFrame": 1848
-    },
-    {
-      "word": "muatan",
-      "startFrame": 1848,
-      "endFrame": 1872
-    },
-    {
-      "word": "listrik",
-      "startFrame": 1872,
-      "endFrame": 1901
-    },
-    {
-      "word": "itu",
-      "startFrame": 1901,
-      "endFrame": 1913
-    },
-    {
-      "word": "kembali",
-      "startFrame": 1913,
-      "endFrame": 1941
-    },
-    {
-      "word": "ke",
-      "startFrame": 1941,
-      "endFrame": 1949
-    },
-    {
-      "word": "awan.",
-      "startFrame": 1949,
-      "endFrame": 1981
+      "word": "Faraday.",
+      "startFrame": 1040,
+      "endFrame": 1080
     },
     {
       "word": "Jadi",
-      "startFrame": 1981,
-      "endFrame": 1997
+      "startFrame": 1080,
+      "endFrame": 1094
+    },
+    {
+      "word": "begitu",
+      "startFrame": 1094,
+      "endFrame": 1116
+    },
+    {
+      "word": "petir",
+      "startFrame": 1116,
+      "endFrame": 1134
+    },
+    {
+      "word": "kena",
+      "startFrame": 1134,
+      "endFrame": 1148
+    },
+    {
+      "word": "hidung",
+      "startFrame": 1148,
+      "endFrame": 1169
+    },
+    {
+      "word": "pesawat,",
+      "startFrame": 1169,
+      "endFrame": 1202
+    },
+    {
+      "word": "arusnya",
+      "startFrame": 1202,
+      "endFrame": 1227
+    },
+    {
+      "word": "cuma",
+      "startFrame": 1227,
+      "endFrame": 1241
+    },
+    {
+      "word": "numpang",
+      "startFrame": 1241,
+      "endFrame": 1266
+    },
+    {
+      "word": "lewat",
+      "startFrame": 1266,
+      "endFrame": 1284
+    },
+    {
+      "word": "di",
+      "startFrame": 1284,
+      "endFrame": 1291
+    },
+    {
+      "word": "kulit",
+      "startFrame": 1291,
+      "endFrame": 1309
+    },
+    {
+      "word": "luar.",
+      "startFrame": 1309,
+      "endFrame": 1338
+    },
+    {
+      "word": "Nggak",
+      "startFrame": 1338,
+      "endFrame": 1356
+    },
+    {
+      "word": "bakal",
+      "startFrame": 1356,
+      "endFrame": 1374
+    },
+    {
+      "word": "tembus",
+      "startFrame": 1374,
+      "endFrame": 1395
+    },
+    {
+      "word": "ke",
+      "startFrame": 1395,
+      "endFrame": 1403
+    },
+    {
+      "word": "kabin",
+      "startFrame": 1403,
+      "endFrame": 1420
+    },
+    {
+      "word": "apalagi",
+      "startFrame": 1420,
+      "endFrame": 1446
+    },
+    {
+      "word": "tangki",
+      "startFrame": 1446,
+      "endFrame": 1467
+    },
+    {
+      "word": "bahan",
+      "startFrame": 1467,
+      "endFrame": 1485
+    },
+    {
+      "word": "bakar.",
+      "startFrame": 1485,
+      "endFrame": 1517
+    },
+    {
+      "word": "Belum",
+      "startFrame": 1517,
+      "endFrame": 1535
+    },
+    {
+      "word": "lagi",
+      "startFrame": 1535,
+      "endFrame": 1550
+    },
+    {
+      "word": "urusan",
+      "startFrame": 1550,
+      "endFrame": 1571
+    },
+    {
+      "word": "buang",
+      "startFrame": 1571,
+      "endFrame": 1589
+    },
+    {
+      "word": "listriknya.",
+      "startFrame": 1589,
+      "endFrame": 1639
+    },
+    {
+      "word": "Di",
+      "startFrame": 1639,
+      "endFrame": 1646
+    },
+    {
+      "word": "ujung",
+      "startFrame": 1646,
+      "endFrame": 1664
+    },
+    {
+      "word": "sayap",
+      "startFrame": 1664,
+      "endFrame": 1682
+    },
+    {
+      "word": "ada",
+      "startFrame": 1682,
+      "endFrame": 1693
+    },
+    {
+      "word": "jarum",
+      "startFrame": 1693,
+      "endFrame": 1711
+    },
+    {
+      "word": "kecil",
+      "startFrame": 1711,
+      "endFrame": 1729
+    },
+    {
+      "word": "bernama",
+      "startFrame": 1729,
+      "endFrame": 1754
+    },
+    {
+      "word": "static",
+      "startFrame": 1754,
+      "endFrame": 1776
+    },
+    {
+      "word": "wicks",
+      "startFrame": 1776,
+      "endFrame": 1794
+    },
+    {
+      "word": "yang",
+      "startFrame": 1794,
+      "endFrame": 1808
+    },
+    {
+      "word": "langsung",
+      "startFrame": 1808,
+      "endFrame": 1837
+    },
+    {
+      "word": "melepas",
+      "startFrame": 1837,
+      "endFrame": 1862
+    },
+    {
+      "word": "muatan",
+      "startFrame": 1862,
+      "endFrame": 1883
+    },
+    {
+      "word": "tadi",
+      "startFrame": 1883,
+      "endFrame": 1898
+    },
+    {
+      "word": "balik",
+      "startFrame": 1898,
+      "endFrame": 1916
+    },
+    {
+      "word": "ke",
+      "startFrame": 1916,
+      "endFrame": 1923
+    },
+    {
+      "word": "udara.",
+      "startFrame": 1923,
+      "endFrame": 1955
+    },
+    {
+      "word": "Jadi",
+      "startFrame": 1955,
+      "endFrame": 1969
     },
     {
       "word": "bukan",
-      "startFrame": 1997,
-      "endFrame": 2017
+      "startFrame": 1969,
+      "endFrame": 1987
     },
     {
       "word": "karena",
-      "startFrame": 2017,
-      "endFrame": 2042
+      "startFrame": 1987,
+      "endFrame": 2009
     },
     {
-      "word": "pesawat",
-      "startFrame": 2042,
-      "endFrame": 2070
+      "word": "pesawatnya",
+      "startFrame": 2009,
+      "endFrame": 2045
     },
     {
       "word": "kebal",
-      "startFrame": 2070,
-      "endFrame": 2090
+      "startFrame": 2045,
+      "endFrame": 2063
     },
     {
       "word": "petir,",
-      "startFrame": 2090,
-      "endFrame": 2118
+      "startFrame": 2063,
+      "endFrame": 2088
     },
     {
-      "word": "melainkan",
-      "startFrame": 2118,
-      "endFrame": 2154
+      "word": "tapi",
+      "startFrame": 2088,
+      "endFrame": 2102
     },
     {
-      "word": "karena",
-      "startFrame": 2154,
-      "endFrame": 2179
+      "word": "listriknya",
+      "startFrame": 2102,
+      "endFrame": 2138
     },
     {
-      "word": "fisika",
-      "startFrame": 2179,
-      "endFrame": 2203
+      "word": "memang",
+      "startFrame": 2138,
+      "endFrame": 2159
     },
     {
-      "word": "membelokkan",
-      "startFrame": 2203,
-      "endFrame": 2247
+      "word": "sengaja",
+      "startFrame": 2159,
+      "endFrame": 2185
     },
     {
-      "word": "bahaya",
-      "startFrame": 2247,
+      "word": "diarahkan",
+      "startFrame": 2185,
+      "endFrame": 2217
+    },
+    {
+      "word": "biar",
+      "startFrame": 2217,
+      "endFrame": 2231
+    },
+    {
+      "word": "cuma",
+      "startFrame": 2231,
+      "endFrame": 2246
+    },
+    {
+      "word": "lewat",
+      "startFrame": 2246,
+      "endFrame": 2263
+    },
+    {
+      "word": "di",
+      "startFrame": 2263,
       "endFrame": 2271
     },
     {
-      "word": "mengelilingi",
+      "word": "luar.",
       "startFrame": 2271,
-      "endFrame": 2319
-    },
-    {
-      "word": "penumpang.",
-      "startFrame": 2319,
-      "endFrame": 2372
+      "endFrame": 2299
     }
   ]
 }

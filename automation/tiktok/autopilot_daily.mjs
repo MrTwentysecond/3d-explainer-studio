@@ -55,7 +55,12 @@ async function generateElevenLabsVo(text, outMp3) {
         body: JSON.stringify({
           text,
           model_id: "eleven_multilingual_v2",
-          voice_settings: { stability: 0.48, similarity_boost: 0.78, style: 0.25 },
+          voice_settings: {
+            stability: 0.40,
+            similarity_boost: 0.80,
+            style: 0.45,
+            use_speaker_boost: true,
+          },
         }),
       }
     );
@@ -64,7 +69,7 @@ async function generateElevenLabsVo(text, outMp3) {
       return false;
     }
     fs.writeFileSync(outMp3, Buffer.from(await res.arrayBuffer()));
-    console.log("VO generated via ElevenLabs (eleven_multilingual_v2).");
+    console.log("VO generated via ElevenLabs (eleven_multilingual_v2, conversational preset).");
     return true;
   } catch (err) {
     console.warn(`ElevenLabs error (${err.message}) — falling back to free Edge Neural TTS.`);
@@ -74,13 +79,17 @@ async function generateElevenLabsVo(text, outMp3) {
 
 function generateEdgeTtsVo(text, outMp3) {
   const voice = process.env.EDGE_TTS_VOICE || "id-ID-ArdiNeural";
+  const rate = process.env.EDGE_TTS_RATE || "+10%";
+  const pitch = process.env.EDGE_TTS_PITCH || "+1Hz";
   const tmpTxt = path.join(os.tmpdir(), "daily-vo-script.txt");
   fs.writeFileSync(tmpTxt, text, "utf8");
   try {
-    execFileSync("edge-tts", ["--voice", voice, "--file", tmpTxt, "--write-media", outMp3], {
-      stdio: "inherit",
-    });
-    console.log(`VO generated via free Edge Neural TTS (${voice}).`);
+    execFileSync(
+      "edge-tts",
+      ["--voice", voice, `--rate=${rate}`, `--pitch=${pitch}`, "--file", tmpTxt, "--write-media", outMp3],
+      { stdio: "inherit" }
+    );
+    console.log(`VO generated via free Edge Neural TTS (${voice}, rate=${rate}, pitch=${pitch}).`);
     return true;
   } catch (err) {
     console.warn(`edge-tts unavailable (${err.message}).`);
@@ -90,11 +99,15 @@ function generateEdgeTtsVo(text, outMp3) {
   }
 }
 
-function trimVoAudio(rawPath, cleanWavPath) {
-  const filter = [
-    "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-38dB:stop_periods=-1:stop_duration=0.32:stop_threshold=-38dB",
-    "loudnorm=I=-16:TP=-1.5:LRA=11",
-  ].join(",");
+function trimVoAudio(rawPath, cleanWavPath, speedMultiplier = 1.0) {
+  const filters = [
+    "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-38dB:stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB",
+  ];
+  if (speedMultiplier !== 1.0) {
+    filters.push(`atempo=${speedMultiplier}`);
+  }
+  filters.push("loudnorm=I=-16:TP=-1.5:LRA=11");
+  const filter = filters.join(",");
   execFileSync(
     "ffmpeg",
     ["-y", "-v", "error", "-i", rawPath, "-af", filter, "-ar", "48000", "-ac", "1", cleanWavPath],
@@ -183,15 +196,20 @@ async function main() {
   const rawMp3 = path.join(OUT_DIR, `${ep.slug}-vo-raw.mp3`);
   const cleanWav = path.join(AUTO_AUDIO_DIR, "vo-clean.wav");
 
+  let voSource = "";
   let hasVo = await generateElevenLabsVo(fullScript, rawMp3);
-  if (!hasVo) {
+  if (hasVo) {
+    voSource = "elevenlabs";
+  } else {
     hasVo = generateEdgeTtsVo(fullScript, rawMp3);
+    if (hasVo) voSource = "edge-tts";
   }
 
   let durationSec = 48;
   if (hasVo && fs.existsSync(rawMp3)) {
-    durationSec = trimVoAudio(rawMp3, cleanWav);
-    console.log(`Trimmed VO duration: ${durationSec.toFixed(2)}s`);
+    const speedMultiplier = voSource === "elevenlabs" ? 1.06 : 1.0;
+    durationSec = trimVoAudio(rawMp3, cleanWav, speedMultiplier);
+    console.log(`Trimmed VO duration (${voSource}): ${durationSec.toFixed(2)}s`);
   } else {
     const wc = fullScript.split(/\s+/).filter(Boolean).length;
     durationSec = Math.max(36, Math.round(wc / 2.4));

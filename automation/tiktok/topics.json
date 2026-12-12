@@ -1,10 +1,11 @@
 {
   "timezone": "Asia/Jakarta",
   "scheduleTime": "18:00",
+  "narrationStyle": "kalbotau-conversational",
   "episodes": [
     {
       "slug": "pesawat-disambar-petir",
-      "title": "Kenapa Pesawat Tidak Meledak Saat Disambar Petir?",
+      "title": "Pesawat Disambar Petir di Langit, Kok Nggak Meledak?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
@@ -17,20 +18,20 @@
         "closing": ["FISIKA PENERBANGAN", "TERBANG AMAN DI BADAI"]
       },
       "beats": [
-        "Pesawat komersial disambar petir rata-rata dua kali setahun, tapi penumpang di dalam bahkan jarang sadar.",
-        "Satu sambaran petir membawa dua ratus ribu ampere, lima kali lebih panas dari permukaan matahari.",
-        "Saat petir menghantam hidung pesawat, kulit aluminium dan jaring tembaga bekerja seperti sangkar Faraday raksasa.",
-        "Arus listrik dipaksa mengalir hanya di permukaan luar bodi, melewati kabin dan tangki bahan bakar tanpa menembus ke dalam.",
-        "Di ujung sayap dan ekor, jarum kecil bernama static wicks langsung melepaskan muatan listrik itu kembali ke awan.",
-        "Jadi bukan karena pesawat kebal petir, melainkan karena fisika membelokkan bahaya mengelilingi penumpang."
+        "Pesawat itu ternyata sering banget disambar petir, rata-rata dua kali setahun. Tapi kok penumpangnya nggak kenapa-napa?",
+        "Padahal satu sambaran petir bawa dua ratus ribu ampere, lima kali lebih panas dari permukaan matahari.",
+        "Nah, rahasianya ada di kulit pesawat. Lapisan aluminium dan jaring tembaganya bekerja mirip sangkar Faraday.",
+        "Jadi begitu petir kena hidung pesawat, arusnya cuma numpang lewat di kulit luar. Nggak bakal tembus ke kabin apalagi tangki bahan bakar.",
+        "Belum lagi urusan buang listriknya. Di ujung sayap ada jarum kecil bernama static wicks yang langsung melepas muatan tadi balik ke udara.",
+        "Jadi bukan karena pesawatnya kebal petir, tapi listriknya memang sengaja diarahkan biar cuma lewat di luar."
       ],
-      "caption": "Pesawat komersial rata-rata disambar petir 1–2 kali setahun, tapi kenapa tidak meledak? Simak rahasia Sangkar Faraday & Static Wicks dalam 3D X-Ray!",
+      "caption": "Pesawat sering banget disambar petir, tapi kok nggak meledak? Ternyata listriknya cuma numpang lewat di kulit luar lewat Sangkar Faraday & Static Wicks!",
       "hashtags": ["#sains", "#pesawat", "#petir", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "rem-darurat-lift",
-      "title": "Kenapa Lift Tidak Jatuh Bebas Saat Semua Kabel Putus?",
+      "title": "Kabel Lift Putus Semua, Beneran Langsung Jatuh Bebas?",
       "archetype": "skyscraper-mechanics",
       "lightingPreset": "night-neon",
       "accentColor": "#f59e0b",
@@ -43,20 +44,20 @@
         "closing": ["REKAYASA KESELAMATAN", "REM OTOMATIS 1852"]
       },
       "beats": [
-        "Adegan film saat kabel lift putus lalu kabin jatuh bebas ternyata hampir mustahil terjadi di dunia nyata.",
-        "Lift modern digantung oleh enam sampai delapan kabel baja terpisah, dan satu kabel saja sudah sanggup menahan beban penuh.",
-        "Tapi seandainya semua kabel putus sekaligus, di puncak poros ada roda sensor mekanis bernama overspeed governor.",
-        "Begitu kabin meluncur sedikit terlalu cepat, gaya sentrifugal mengunci roda sensor dan menarik tuas cakar baja di bawah kabin.",
-        "Cakar rem bergerigi langsung menjepit rel baja kiri kanan semakin keras saat beban makin berat, tanpa butuh listrik sedikit pun.",
-        "Penemuan rem mekanis seratus tujuh puluh tahun lalu itulah yang membuat gedung pencakar langit berani dibangun."
+        "Adegan film pas kabel lift putus terus kabinnya langsung jatuh bebas, beneran bisa kejadian nggak sih?",
+        "Ternyata hampir mustahil. Lift modern itu digantung pakai enam sampai delapan kabel baja, dan satu kabel aja udah kuat nahan beban penuh.",
+        "Tapi gimana kalau semua kabelnya beneran putus barengan? Nah, di puncak poros ada roda sensor mekanis bernama overspeed governor.",
+        "Begitu kabin meluncur sedikit aja terlalu cepat, roda ini langsung mengunci dan menarik tuas cakar baja di bawah kabin.",
+        "Cakar rem bergerigi itu langsung menjepit rel baja kiri kanan. Makin berat kabinnya, jepitannya justru makin kencang—dan nggak butuh listrik sama sekali.",
+        "Gara-gara penemuan rem mekanis seratus tujuh puluh tahun lalu ini, gedung pencakar langit akhirnya berani dibangun."
       ],
-      "caption": "Adegan kabel lift putus lalu jatuh bebas di film ternyata hampir mustahil! Ini cara kerja Overspeed Governor & cakar rem mekanis lift dalam 3D X-Ray.",
+      "caption": "Kabel lift putus semua, beneran langsung jatuh bebas kayak di film? Ternyata ada roda sensor & cakar rem mekanis yang langsung jepit rel tanpa listrik!",
       "hashtags": ["#teknik", "#lift", "#fisika", "#animasi3d", "#edukasi", "#faktaunik"],
       "status": "pending"
     },
     {
       "slug": "kapal-pesiar-tidak-terbalik",
-      "title": "Kenapa Kapal Pesiar 18 Lantai Tidak Terbalik Dihantam Ombak?",
+      "title": "Kapal Pesiar Setinggi 18 Lantai, Kok Nggak Kebalik?",
       "archetype": "maritime-pressure",
       "lightingPreset": "golden-hour",
       "accentColor": "#22d3ee",
@@ -69,20 +70,20 @@
         "closing": ["FISIKA KELAUTAN", "PRINSIP BONEKA GOYANG"]
       },
       "beats": [
-        "Kapal pesiar modern setinggi gedung delapan belas lantai, tapi kenapa tidak langsung terguling saat dihantam ombak besar?",
-        "Rahasianya mirip mainan boneka goyang: bagian atas kapal diisi kabin ringan dan ruang kosong berisi udara.",
-        "Sementara di perut bawah air, seluruh mesin raksasa, bahan bakar, dan tangki air ballast ratusan ton ditumpuk di dasar lambung.",
-        "Saat ombak memiringkan kapal, pusat apung langsung bergeser ke sisi miring dan mendorong lambung kembali tegak.",
-        "Ditambah sepasang sirip stabilizer hidrolik di bawah air yang bergerak otomatis seperti sayap pesawat untuk meredam goyangan.",
-        "Jadi semakin tinggi kapal pesiar terlihat di atas air, semakin berat jangkar fisika yang menahannya di bawah."
+        "Kapal pesiar itu tingginya kayak gedung delapan belas lantai yang ngapung di laut. Kok nggak langsung kebalik pas dihantam ombak?",
+        "Ternyata prinsipnya mirip mainan boneka goyang. Bagian atas kapal itu isinya cuma kabin ringan dan ruang kosong berisi udara.",
+        "Sementara di perut bawah air, semua yang berat-berat—mesin raksasa, bahan bakar, sampai tangki air ballast—ditumpuk di dasar lambung.",
+        "Nah, pas ombak bikin kapal miring, pusat apungnya ikut bergeser dan otomatis mendorong lambung balik tegak lagi.",
+        "Belum lagi di bawah air ada sepasang sirip stabilizer hidrolik. Sirip ini gerak otomatis kayak sayap pesawat buat meredam goyangan.",
+        "Jadinya makin tinggi kapal pesiar kelihatan di atas air, makin berat juga pemberat yang nahan dia di bawah."
       ],
-      "caption": "Bangunan 18 lantai mengapung di tengah samudra—kenapa kapal pesiar tidak terguling? Lihat rahasia Center of Buoyancy & sirip stabilizer dalam 3D!",
+      "caption": "Kapal pesiar setinggi 18 lantai ngapung di laut, kok nggak kebalik? Ternyata prinsipnya mirip mainan boneka goyang + sirip stabilizer di bawah air!",
       "hashtags": ["#kapalpesiar", "#fisika", "#maritim", "#animasi3d", "#edukasi", "#sains"],
       "status": "pending"
     },
     {
       "slug": "rel-kereta-panas-45-derajat",
-      "title": "Bagaimana Rel Kereta Tidak Bengkok Saat Panas 45°C?",
+      "title": "Rel Kereta Kepanasan 45 Derajat, Kok Nggak Bengkok?",
       "archetype": "rail-infrastructure",
       "lightingPreset": "golden-hour",
       "accentColor": "#f97316",
@@ -95,20 +96,20 @@
         "closing": ["TEKNIK PERKERETAAPIAN", "BATU KERIKIL PENYELAMAT"]
       },
       "beats": [
-        "Di hari panas terik, rel baja yang lurus bisa tiba-tiba melengkung seperti ular hanya dalam hitungan jam.",
-        "Baja memuai saat dipanaskan; sepanjang satu kilometer rel bisa bertambah panjang lebih dari setengah meter saat suhu naik.",
-        "Jika dibiarkan rapat tanpa celah, dorongan puluhan ton memaksa rel meledak ke samping dalam fenomena bernama sun kink.",
-        "Karena itu, batu kerikil di bawah rel bukan batu sungai licin, melainkan batu pecah bersudut tajam yang saling mengunci.",
-        "Insinyur juga menarik paksa rel sebelum dilas agar tahan panas, plus memasang sambungan ekspansi geser di ujung jembatan.",
-        "Jadi setiap batu kerikil yang kau lihat di samping rel sebenarnya adalah rem raksasa penahan pemuaian baja."
+        "Kalau cuaca lagi panas banget, rel baja yang lurus itu ternyata bisa tiba-tiba bengkok kayak ular cuma dalam hitungan jam.",
+        "Soalnya baja bakal memuai kalau kepanasan. Satu kilometer rel aja bisa tambah panjang lebih dari setengah meter pas suhunya naik.",
+        "Masalahnya, kalau nggak ada penahan, dorongan puluhan ton ini bikin rel meledak menyamping. Istilahnya sun kink.",
+        "Makanya, batu kerikil di bawah rel itu bukan batu sungai yang licin, tapi batu pecah tajam biar saling mengunci bantalan beton.",
+        "Belum lagi sebelum dilas, relnya sengaja ditarik paksa dulu biar tahan panas, plus dikasih sambungan geser di ujung jembatan.",
+        "Jadi batu kerikil yang sering kamu lihat di pinggir rel itu sebenarnya rem raksasa buat nahan baja biar nggak bengkok."
       ],
-      "caption": "Kenapa rel kereta selalu dikelilingi batu kerikil tajam dan tidak bengkok saat terik 45°C? Simak fisika pemuaian baja & Sun Kink dalam 3D!",
+      "caption": "Rel kereta kepanasan 45°C, kok nggak bengkok? Ternyata batu kerikil tajam di pinggir rel bukan hiasan, tapi pengunci gaya pemuaian baja!",
       "hashtags": ["#keretaapi", "#tekniksipil", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "bola-baja-660-ton-gedung",
-      "title": "Kenapa Bola Baja 660 Ton Digantung di Puncak Pencakar Langit?",
+      "title": "Bola Baja 660 Ton Digantung di Puncak Gedung, Buat Apa?",
       "archetype": "skyscraper-mechanics",
       "lightingPreset": "overcast-industrial",
       "accentColor": "#eab308",
@@ -121,20 +122,20 @@
         "closing": ["REKAYASA STRUKTUR", "BANDUL PENYELAMAT GEDUNG"]
       },
       "beats": [
-        "Cara paling gila mencegah gedung lima ratus meter roboh diterjang topan adalah menggantung bola baja enam ratus enam puluh ton di puncaknya.",
-        "Di puncak gedung setinggi itu, angin kencang bisa membuat lantai atas berayun lebih dari satu meter dan bikin orang mual.",
-        "Jika dilihat secara X-ray, bola raksasa bernama Tuned Mass Damper ini digantung bebas oleh kabel baja tebal di lantai delapan puluh tujuh.",
-        "Saat angin mendorong gedung ke kanan, kelembaman membuat bola raksasa ini justru tertahan lalu berayun melawan ke arah kiri.",
-        "Delapan piston hidrolik raksasa di bawahnya mengubah energi goyangan menjadi panas, memangkas ayunan gedung hingga empat puluh persen.",
-        "Di puncak pencakar langit, justru beban ratusan ton yang berayun bebas itulah yang menjaga gedung tetap tenang."
+        "Di puncak gedung setinggi lima ratus meter, insinyur malah sengaja gantung bola baja seberat enam ratus enam puluh ton. Emang nggak takut roboh?",
+        "Justru itu penyelamatnya. Di lantai setinggi itu, angin topan bisa bikin gedung goyang lebih dari satu meter dan bikin orang di dalam mual.",
+        "Nah, bola raksasa bernama Tuned Mass Damper ini digantung bebas pakai kabel baja tebal di lantai delapan puluh tujuh.",
+        "Pas angin dorong gedung ke kanan, bobotnya yang berat bikin bola ini telat gerak, lalu berayun balik melawan ke arah kiri.",
+        "Di bawahnya ada delapan piston hidrolik yang langsung menyerap energi goyangan tadi, bikin ayunan gedung turun sampai empat puluh persen.",
+        "Uniknya, justru beban ratusan ton yang berayun bebas inilah yang bikin gedung pencakar langit tetap tenang di tengah badai."
       ],
-      "caption": "Kenapa insinyur menggantung bola baja 660 ton di lantai 87 gedung pencakar langit? Ini cara kerja Tuned Mass Damper meredam gempa & topan!",
+      "caption": "Kenapa ada bola baja 660 ton digantung di lantai 87 gedung pencakar langit? Ternyata bandul raksasa ini meredam goyangan topan & gempa sampai 40%!",
       "hashtags": ["#arsitektur", "#tekniksipil", "#taipei101", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "airbag-mobil-30-milidetik",
-      "title": "Apa yang Terjadi dalam 30 Milidetik Saat Airbag Mobil Meledak?",
+      "title": "Airbag Mobil Meledak dalam 30 Milidetik, Gimana Cara Kerjanya?",
       "archetype": "automotive-impact",
       "lightingPreset": "studio-crisp",
       "accentColor": "#ef4444",
@@ -147,20 +148,20 @@
         "closing": ["KESELAMATAN OTOMOTIF", "LEDAKAN PENYELAMAT NYAWA"]
       },
       "beats": [
-        "Di dalam setir mobilmu tersembunyi pemicu bahan peledak kecil yang bekerja sepuluh kali lebih cepat dari kedipan mata.",
-        "Saat mobil menghantam dinding, sensor akselerometer membaca perlambatan ekstrem hanya dalam lima milidetik pertama.",
-        "Sinyal listrik langsung memicu pelet kimia di dalam setir, menciptakan gas nitrogen yang menggelembungkan kantong secepat tiga ratus kilometer per jam.",
-        "Tapi rahasia sebenarnya bukan saat airbag mengembang, melainkan lubang ventilasi kecil di bagian belakang kantong.",
-        "Tepat ketika kepala pengemudi menyentuh bantal udara, gas langsung keluar perlahan agar kepala tidak memantul keras ke belakang.",
-        "Dalam tiga puluh milidetik, ledakan terkendali itu mengubah benturan fatal menjadi pendaratan empuk."
+        "Di dalam setir mobilmu ternyata ada pemicu ledakan kecil yang kerjanya sepuluh kali lebih cepat dari kedipan mata.",
+        "Begitu mobil nabrak, sensor akselerometer langsung baca hentakan ekstrem cuma dalam lima milidetik pertama.",
+        "Sinyal listriknya langsung memicu pelet kimia di dalam setir, bikin gas nitrogen yang ngembangin kantong secepat tiga ratus kilometer per jam.",
+        "Tapi rahasia pentingnya justru bukan pas ngembang, melainkan lubang-lubang ventilasi kecil di belakang kantongnya.",
+        "Tepat pas kepala pengemudi nyentuh bantal udara, gasnya langsung keluar pelan-pelan biar kepala nggak memantul keras ke belakang.",
+        "Jadi cuma dalam tiga puluh milidetik, ledakan kecil ini berhasil ubah benturan fatal jadi pendaratan yang empuk."
       ],
-      "caption": "Apa yang sebenarnya terjadi dalam 30 milidetik saat airbag mobil meledak? Bukan cuma mengembang—lubang ventilasi inilah kunci penyelamatnya!",
+      "caption": "Airbag meledak lebih cepat dari kedipan mata, gimana cara kerjanya? Ternyata rahasianya justru di lubang ventilasi biar kepala nggak memantul!",
       "hashtags": ["#otomotif", "#airbag", "#sains", "#animasi3d", "#edukasi", "#mobil"],
       "status": "pending"
     },
     {
       "slug": "ban-pesawat-270-kmjam",
-      "title": "Kenapa Ban Pesawat Tidak Meledak Saat Mendarat 270 km/jam?",
+      "title": "Ban Pesawat Mendarat 270 km/jam, Kok Nggak Meledak?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "overcast-industrial",
       "accentColor": "#f59e0b",
@@ -173,20 +174,20 @@
         "closing": ["REKAYASA AVIASI", "AMANKAN LANDASAN PACU"]
       },
       "beats": [
-        "Beban tiga ratus ton jatuh tiba-tiba ke landasan di kecepatan dua ratus tujuh puluh kilometer per jam, tapi kenapa ban pesawat tidak meledak?",
-        "Tekanan ban pesawat menembus dua ratus PSI, enam kali lipat ban mobil biasa, dan seluruhnya diisi gas nitrogen murni.",
-        "Nitrogen dipilih karena bebas uap air dan oksigen, sehingga tidak mudah membeku di atas awan maupun terbakar saat rem membara.",
-        "Asap putih saat mendarat itu bukan ban meleleh, melainkan karet yang tergerus sepersekian detik sampai putaran roda menyamai kecepatan pesawat.",
-        "Jika rem darurat bikin ban terlalu panas, sekring logam bernama fusible plug langsung meleleh untuk mengempiskan ban perlahan tanpa meledak.",
-        "Satu sekring seukuran koin itulah yang mencegah kebakaran fatal di landasan pacu."
+        "Bayangin beban tiga ratus ton tiba-tiba mendarat di kecepatan dua ratus tujuh puluh kilometer per jam. Kok ban pesawat nggak langsung meledak?",
+        "Ternyata ban pesawat itu isinya bukan angin biasa, tapi gas nitrogen murni dengan tekanan dua ratus PSI, enam kali ban mobil.",
+        "Kenapa nitrogen? Soalnya bebas uap air dan oksigen, jadi nggak bakal beku di langit dan nggak gampang terbakar pas rem membara.",
+        "Nah, asap putih pas pesawat nyentuh landasan itu bukan ban meleleh, tapi karet yang tergerus sebentar sampai putaran roda nyamain kecepatan pesawat.",
+        "Belum lagi urusan rem yang kepanasan. Di peleknya ada sekring logam bernama fusible plug yang otomatis meleleh kalau suhu ketinggian.",
+        "Jadinya angin keluar pelan-pelan biar bannya cuma kempis, bukan meledak di tengah landasan pacu."
       ],
-      "caption": "Kenapa ban pesawat tidak pecah saat menahan 300 ton di kecepatan 270 km/jam? Lihat isi gas nitrogen & sekring Fusible Plug dalam 3D X-Ray!",
+      "caption": "Beban 300 ton mendarat 270 km/jam, kok ban pesawat nggak meledak? Ternyata isinya nitrogen 200 PSI + sekring logam yang otomatis meleleh!",
       "hashtags": ["#aviasi", "#pesawat", "#teknik", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "bendungan-lengkung-tahan-air",
-      "title": "Cara Kerja Bendungan Lengkung: Semakin Ditekan Air, Semakin Kuat!",
+      "title": "Bendungan Dibuat Melengkung, Kok Malah Makin Kuat?",
       "archetype": "maritime-pressure",
       "lightingPreset": "warm-heritage",
       "accentColor": "#38bdf8",
@@ -199,20 +200,20 @@
         "closing": ["GEOMETRI REKAYASA", "KEKUATAN BENTUK LENGKUNG"]
       },
       "beats": [
-        "Semakin kuat air mendorong bendungan ini, dinding betonnya justru semakin terkunci rapat ke tebing gunung.",
-        "Air menekan paling keras di bagian dasar, sehingga dinding lurus biasa butuh beton super tebal agar tidak patah di tengah.",
-        "Masalahnya, beton sangat kuat jika ditekan, tapi sangat rapuh jika ditarik atau melengkung ke luar.",
-        "Dengan melengkungkan dinding menghadap ke arah waduk, seluruh dorongan miliaran ton air dialihkan menyamping ke dinding batu tebing.",
-        "Gaya dorong air justru memadatkan sambungan beton ke arah dalam, membuat strukturnya makin kokoh saat volume air naik.",
-        "Itulah alasan bendungan lengkung bisa dibuat jauh lebih ramping namun sanggup menahan danau raksasa selama seabad."
+        "Pernah perhatiin bendungan raksasa yang dindingnya melengkung ke arah air? Ternyata makin keras didorong air, dindingnya malah makin kuat.",
+        "Air itu nekan paling kuat di bagian dasar. Kalau dindingnya lurus biasa, betonnya harus super tebal biar nggak patah di tengah.",
+        "Masalahnya, beton itu kuat banget kalau ditekan, tapi gampang banget retak kalau ditarik atau melengkung ke luar.",
+        "Nah, dengan melengkungkan dinding menghadap waduk, dorongan miliaran ton air tadi dibelokkan menyamping langsung ke tebing batu gunung.",
+        "Hasilnya, tekanan air justru bikin blok-blok beton makin rapat dan terkunci kuat ke arah dalam.",
+        "Makanya bendungan lengkung bisa dibuat jauh lebih ramping, tapi tetap sanggup nahan danau raksasa sampai seratus tahun."
       ],
-      "caption": "Kenapa bendungan raksasa dibuat melengkung menghadap air? Semakin kuat air mendorong, dindingnya justru semakin terkunci ke tebing batu!",
+      "caption": "Bendungan raksasa sengaja dibuat melengkung ke arah air—ternyata makin keras didorong air, betonnya justru makin terkunci rapat ke tebing!",
       "hashtags": ["#tekniksipil", "#bendungan", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "pipa-leher-angsa-ptrap",
-      "title": "Rahasia Pipa Leher Angsa: Kenapa Bau Got Tidak Masuk ke Rumah?",
+      "title": "Pipa Wastafel Bengkok Kayak Huruf U, Emang Buat Apa?",
       "archetype": "everyday-physics",
       "lightingPreset": "studio-crisp",
       "accentColor": "#22c55e",
@@ -225,20 +226,20 @@
         "closing": ["FISIKA SEHARI-HARI", "PERISAI AIR TANPA LISTRIK"]
       },
       "beats": [
-        "Hanya gara-gara satu lekukan pipa berbentuk huruf U di bawah wastafel, rumahmu terbebas dari gas beracun got setiap hari.",
-        "Saluran pembuangan kota penuh dengan gas metana dan hidrogen sulfida yang berbau menyengat dan mudah terbakar.",
-        "Saat kita melihat pipa leher angsa secara X-ray, setiap kali keran dimatikan, sedikit air bersih sengaja tertinggal di dasar lekukan.",
-        "Genangan air inilah yang menjadi segel kedap udara; gas got yang naik dari saluran utama langsung mentok tak bisa menembus air.",
-        "Tapi jika kamar mandi jarang dipakai berminggu-minggu, air segel itu menguap kering sehingga bau got langsung menerobos masuk.",
-        "Solusinya cukup siram satu gelas air untuk menghidupkan kembali perisai fisika sederhana berusia dua ratus tahun ini."
+        "Cuma gara-gara satu lekukan pipa mirip huruf U di bawah wastafel, rumahmu nggak pernah kebauan gas got tiap hari.",
+        "Padahal saluran pembuangan kota itu penuh gas metana dan hidrogen sulfida yang baunya nyengat banget dan bisa beracun.",
+        "Nah, kalau kita intip ke dalam pipa leher angsa ini, setiap keran dimatikan, selalu ada sedikit air bersih yang sengaja ngendap di bawah.",
+        "Genangan air kecil inilah yang jadi segel kedap udara. Gas got yang naik dari saluran bawah langsung mentok nggak bisa nembus air.",
+        "Tapi masalahnya muncul kalau kamar mandi lama nggak dipakai. Air segelnya menguap kering, jadinya bau got langsung naik ke dalam rumah.",
+        "Solusinya simpel banget: tinggal siram segelas air, perisai fisika sederhana berusia dua ratus tahun ini langsung aktif lagi."
       ],
-      "caption": "Pernah penasaran kenapa pipa bawah wastafel selalu bengkok seperti huruf U? Lihat cara kerja segel air P-Trap menahan gas beracun got!",
+      "caption": "Pipa bawah wastafel selalu bengkok mirip huruf U, emang buat apa? Ternyata genangan air di dalamnya itu perisai anti gas beracun got!",
       "hashtags": ["#sains", "#faktaunik", "#fisika", "#animasi3d", "#edukasi", "#rumah"],
       "status": "pending"
     },
     {
       "slug": "cara-kerja-gembok-pin-tumbler",
-      "title": "Cara Kerja Gembok: Rahasia 5 Pin Kecil di Dalam Lubang Kunci",
+      "title": "Kunci Mirip Banget, Kok Tetap Nggak Bisa Buka Gembok?",
       "archetype": "everyday-physics",
       "lightingPreset": "studio-crisp",
       "accentColor": "#eab308",
@@ -251,20 +252,20 @@
         "closing": ["MEKANIKA PRESISI", "TERBUKA DALAM 1 PUTARAN"]
       },
       "beats": [
-        "Kenapa kunci yang bentuknya hampir sama persis tetap gagal memutar gembok hanya karena beda satu milimeter?",
-        "Di dalam lubang kunci tersembunyi lima pasang pin logam bertumpuk yang terus didorong pegas kecil dari atas.",
-        "Saat dilihat secara X-ray, pin bagian atas sengaja menembus batas antara silinder putar dan bodi gembok sehingga silinder terkunci mati.",
-        "Jika kau memasukkan kunci yang salah, tinggi geriginya tidak pas, menyisakan satu saja pin yang masih mengganjal garis putar.",
-        "Begitu kunci asli masuk, setiap celah pemisah antar pin naik sejajar lurus tepat di garis batas bernama shear line.",
-        "Silinder pun bebas berputar dan menarik pengait baja—semua hanya dari lima pasang pin tanpa baterai sama sekali."
+        "Pernah coba buka gembok pakai kunci yang bentuknya mirip banget, tapi tetep macet cuma gara-gara beda satu milimeter?",
+        "Ternyata di dalam lubang kunci itu ada lima pasang pin logam bertumpuk yang terus ditekan per kecil dari atas.",
+        "Kalau dibelah X-ray, pin bagian atas sengaja nembus batas antara silinder putar dan bodi gembok. Jadinya silinder terkunci mati.",
+        "Pas kamu masukin kunci yang salah, tinggi geriginya nggak pas. Cukup satu pin aja yang masih mengganjal, gembok langsung nggak bisa diputar.",
+        "Nah, begitu kunci aslinya masuk, semua celah pemisah antar pin naik sejajar lurus tepat di garis batas bernama shear line.",
+        "Silindernya pun bebas berputar dan menarik pengait baja—semua cuma modal lima pasang pin tanpa baterai sama sekali."
       ],
-      "caption": "Kenapa kunci yang mirip tetap gagal membuka gembok? Intip mekanisme 5 pasang pin & Shear Line di dalam gembok lewat 3D X-Ray!",
+      "caption": "Kunci mirip banget tapi tetep macet pas dibuka? Intip cara kerja 5 pasang pin logam & Shear Line di dalam gembok lewat 3D X-Ray!",
       "hashtags": ["#mekanika", "#gembok", "#teknik", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "rem-abs-mobil-anti-selip",
-      "title": "Kenapa Rem ABS Bergetar Saat Injak Rem Mendadak?",
+      "title": "Pedal Rem Bergetar Pas Ngerem Mendadak, Itu Rusak?",
       "archetype": "automotive-impact",
       "lightingPreset": "overcast-industrial",
       "accentColor": "#38bdf8",
@@ -277,20 +278,20 @@
         "closing": ["TEKNIK OTOMOTIF", "GETARAN PENYELAMAT"]
       },
       "beats": [
-        "Saat mengerem mendadak di jalan basah dan pedal remmu bergetar keras, jangan sekali-kali angkat kakimu—itu sistem ABS sedang menyelamatkanmu.",
-        "Tanpa ABS, injakan rem penuh langsung mengunci roda hingga berhenti berputar, membuat ban meluncur bebas seperti di atas es.",
-        "Saat roda terkunci, sebanyak apa pun kau memutar setir, mobil tetap meluncur lurus menabrak rintangan di depan.",
-        "Di balik cakram rem, sensor kecepatan membaca roda yang mulai terkunci lalu memerintahkan katup hidrolik melepas dan menjepit rem lima belas kali per detik.",
-        "Hasilnya, roda tetap bergulir sedikit demi sedikit sehingga ban masih punya cengkeraman untuk menghindar ke samping sambil mengerem.",
-        "Jadi getaran kasar di telapak kakimu itu adalah pompa hidrolik yang bekerja jauh lebih cepat dari refleks manusia."
+        "Kalau lagi ngerem mendadak di jalan basah terus pedal remmu tiba-tiba getar keras, jangan panik dan jangan angkat kaki—itu bukan rusak!",
+        "Justru sistem ABS lagi kerja nyelametin kamu. Soalnya tanpa ABS, injakan rem penuh langsung bikin roda terkunci dan meluncur kayak di atas es.",
+        "Masalahnya kalau roda udah terkunci, sekeras apa pun kamu putar setir, mobil tetep aja nyelonong lurus nabrak depan.",
+        "Nah, di balik cakram ada sensor kecepatan. Begitu kebaca roda mau terkunci, katup hidrolik langsung lepas dan jepit rem lima belas kali per detik.",
+        "Jadinya roda tetap muter sedikit-sedikit. Ban masih punya cengkeraman buat belok menghindar sambil tetap ngerem.",
+        "Jadi getaran kasar di kaki itu sebenarnya pompa hidrolik yang kerjanya jauh lebih cepat dari refleks manusia."
       ],
-      "caption": "Pedal rem bergetar keras saat rem mendadak bukan tanda rusak! Begini cara katup hidrolik ABS melepas-jepit rem 15x per detik dalam 3D.",
+      "caption": "Pedal rem bergetar pas ngerem mendadak bukan tanda rusak! Ternyata katup hidrolik ABS lagi lepas-jepit rem 15x per detik biar setir tetap bisa belok!",
       "hashtags": ["#otomotif", "#remabs", "#mobil", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "hidung-kereta-cepat-burung-cekakak",
-      "title": "Kenapa Hidung Kereta Cepat Shinkansen Panjang Seperti Paruh Burung?",
+      "title": "Hidung Shinkansen Panjang Banget, Kok Kayak Paruh Burung?",
       "archetype": "rail-infrastructure",
       "lightingPreset": "high-altitude",
       "accentColor": "#22d3ee",
@@ -303,20 +304,20 @@
         "closing": ["BIOMIMIKRI 3D", "30% LEBIH HEMAT ENERGI"]
       },
       "beats": [
-        "Dulu kereta cepat Shinkansen menciptakan suara ledakan keras seperti meriam setiap kali keluar dari terowongan.",
-        "Di kecepatan tiga ratus kilometer per jam, hidung kereta yang tumpul mendorong udara di dalam terowongan layaknya piston raksasa.",
-        "Gelombang tekanan udara itu melesat ke ujung terowongan lalu meledak keluar hingga terdengar empat ratus meter jauhnya.",
-        "Seorang insinyur yang hobi mengamati burung meniru paruh burung cekakak yang mampu menyelam ke air tanpa menimbulkan cipratan.",
-        "Hidung kereta pun dipanjangkan lima belas meter dengan lengkungan aerodinamis yang membelah udara perlahan tanpa memampatkannya.",
-        "Hasilnya bukan cuma menghilangkan ledakan suara, tapi juga membuat kereta melaju sepuluh persen lebih cepat dan lebih hemat listrik."
+        "Dulu, setiap kereta cepat Shinkansen keluar dari terowongan, bunyinya meledak kencang kayak meriam sampai ganggu warga sekitar.",
+        "Soalnya di kecepatan tiga ratus kilometer per jam, hidung kereta yang tumpul mendorong udara di terowongan mirip piston raksasa.",
+        "Gelombang udara yang kejepit itu melesat ke ujung terowongan lalu meledak keluar sampai kedengaran empat ratus meter jauhnya.",
+        "Nah, seorang insinyur yang hobi ngamatin burung kepikiran niruin paruh burung cekakak yang bisa nyemplung ke air nyaris tanpa cipratan.",
+        "Hidung kereta pun dipanjangin lima belas meter dengan lengkungan ramping yang membelah udara pelan-pelan tanpa memampatkannya.",
+        "Hasilnya bukan cuma suara ledakannya hilang, tapi keretanya jadi sepuluh persen lebih cepat dan lebih hemat listrik."
       ],
-      "caption": "Kenapa hidung Shinkansen sepanjang 15 meter? Insinyur meniru paruh burung cekakak untuk menghentikan 'ledakan terowongan'!",
+      "caption": "Hidung kereta cepat Shinkansen panjangnya 15 meter, kok kayak paruh burung? Ternyata terinspirasi burung cekakak buat menghentikan ledakan terowongan!",
       "hashtags": ["#shinkansen", "#keretacepat", "#sains", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "sayap-pesawat-bisa-lentur-ekstrem",
-      "title": "Kenapa Sayap Pesawat Sengaja Dibuat Lentur & Bisa Melengkung ke Atas?",
+      "title": "Sayap Pesawat Melengkung Pas Turbulensi, Nggak Takut Patah?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
@@ -329,20 +330,20 @@
         "closing": ["FISIKA STRUKTUR", "LENTUR ARTINYA KUAT"]
       },
       "beats": [
-        "Kalau kau melihat sayap pesawat melengkung naik saat turbulensi, jangan panik—justru sayap yang kaku jauh lebih berbahaya.",
-        "Pada pesawat komposit modern seperti Dreamliner, ujung sayap diuji mampu melengkung ke atas hingga hampir delapan meter tanpa patah.",
-        "Bayangkan sayap yang dibuat sekaku besi cor: setiap hantaman angin vertikal langsung mengirim tegangan patah ke pangkal bodi pesawat.",
-        "Di dalam sayap secara X-ray, tulang utama bernama spar dari serat karbon dirancang melentur layaknya suspensi per raksasa.",
-        "Energi guncangan turbulensi diserap oleh kelenturan sayap sehingga kabin di dalam terasa jauh lebih stabil dan aman.",
-        "Di dunia teknik struktur, kemampuan untuk melentur bukan tanda kelemahan, melainkan cara terbaik menghindari patah."
+        "Kalau lihat sayap pesawat melengkung ke atas pas turbulensi, jangan panik dulu—justru sayap yang kaku itu jauh lebih bahaya.",
+        "Di pesawat modern kayak Dreamliner, ujung sayapnya dites sampai melengkung hampir delapan meter ke atas dan tetap nggak patah.",
+        "Bayangin aja kalau sayapnya kaku kayak besi cor. Begitu kena hantaman angin ke atas, tekanannya langsung nyamber pangkal bodi dan bikin patah.",
+        "Nah, kalau kita intip ke dalam sayap, tulang utamanya yang bernama spar dari serat karbon memang dirancang lentur mirip per suspensi mobil.",
+        "Jadi guncangan angin langsung diserap sama kelenturan sayap, bikin kabin di dalam terasa jauh lebih anteng dan aman.",
+        "Di dunia teknik, bisa melentur itu bukan berarti lemah—justru itu trik paling ampuh biar nggak patah."
       ],
-      "caption": "Pernah ngeri lihat sayap pesawat melengkung saat turbulensi? Justru kelenturan hingga 7 meter itulah yang mencegah sayap patah!",
+      "caption": "Sayap pesawat melengkung ke atas pas turbulensi, nggak takut patah? Justru kelenturan sampai 7 meter ini berfungsi kayak per mobil buat serap angin!",
       "hashtags": ["#pesawat", "#aviasi", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "beton-laut-romawi-kuno-2000-tahun",
-      "title": "Kenapa Beton Pelabuhan Romawi Kuno Makin Kuat Setelah 2.000 Tahun?",
+      "title": "Beton Romawi Kuno Kena Laut 2.000 Tahun, Kok Makin Keras?",
       "archetype": "maritime-pressure",
       "lightingPreset": "warm-heritage",
       "accentColor": "#f59e0b",
@@ -355,20 +356,20 @@
         "closing": ["SAINS SEJARAH", "BETON PENYEMBUH DIRI"]
       },
       "beats": [
-        "Dermaga beton modern biasanya mulai keropos dalam lima puluh tahun, tapi pelabuhan Romawi kuno justru makin keras setelah dua ribu tahun dihantam ombak.",
-        "Pada beton modern, air laut asin meresap lewat pori-pori lalu membuat tulangan besi di dalamnya berkarat, mengembang, dan memecahkan beton.",
-        "Bangsa Romawi tidak memakai besi; mereka mencampur abu vulkanik gunung berapi dengan serpihan kapur tohor panas dan air laut.",
-        "Saat retakan mikro muncul di dalam beton Romawi, air laut yang masuk langsung melarutkan butiran kapur putih tersebut.",
-        "Reaksi kimia otomatis menumbuhkan kristal mineral baru bernama tobermorite yang menjahit dan menutup retakan secara mandiri.",
-        "Musuh terbesar beton modern—air laut—justru diubah insinyur Romawi menjadi obat penyembuh beton mereka sendiri."
+        "Dermaga beton modern biasanya udah mulai keropos di usia lima puluh tahun. Tapi pelabuhan Romawi kuno malah makin keras setelah dua ribu tahun!",
+        "Kenapa bisa gitu? Di beton modern, air laut yang asin meresap ke pori-pori, bikin besi di dalamnya karatan, mengembang, lalu memecahkan beton.",
+        "Ternyata bangsa Romawi nggak pakai besi. Mereka campur abu gunung berapi dengan bongkahan kapur panas dan air laut.",
+        "Nah, begitu muncul retakan tipis di dalam beton Romawi, air laut yang masuk justru melarutkan butiran kapur putih tadi.",
+        "Reaksi kimianya otomatis menumbuhkan kristal mineral baru bernama tobermorite yang langsung menambal retakannya sendiri.",
+        "Air laut yang jadi musuh utama beton modern, malah disulap orang Romawi jadi obat penyembuh beton mereka."
       ],
-      "caption": "Beton modern rusak dalam 50 tahun di laut, tapi beton Romawi makin keras setelah 2.000 tahun! Ini rahasia kristal Self-Healing-nya dalam 3D.",
+      "caption": "Beton modern rusak dalam 50 tahun di laut, tapi beton Romawi malah makin keras setelah 2.000 tahun! Ini rahasia reaksi kristal self-healing-nya.",
       "hashtags": ["#sejarah", "#tekniksipil", "#sains", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "baterai-lithium-thermal-runaway",
-      "title": "Kenapa Baterai Lithium Bisa Terbakar Hebat Meski Disiram Air?",
+      "title": "Baterai Lithium Terbakar, Kok Tetap Nyala Walau Disiram Air?",
       "archetype": "everyday-physics",
       "lightingPreset": "night-neon",
       "accentColor": "#ef4444",
@@ -381,20 +382,20 @@
         "closing": ["KESELAMATAN ENERGI", "JANGAN TUSUK BATERAI KEMBUNG"]
       },
       "beats": [
-        "Kenapa kebakaran baterai lithium di HP atau kendaraan listrik tetap menyala hebat meski sudah disiram air?",
-        "Di dalam sel baterai, kutub positif dan negatif dipisahkan lembaran plastik separator super tipis, hanya seperlima tebal rambut manusia.",
-        "Jika baterai tertusuk, tertekan keras, atau kepanasan, separator langsung robek sehingga terjadi korsleting internal seketika.",
-        "Panas ekstrem memecah bahan kimia katoda yang justru melepaskan gas oksigen murni dari dalam baterai itu sendiri.",
-        "Inilah reaksi berantai thermal runaway: api punya bahan bakar dan oksigen sendiri, sehingga terus menyala sampai energinya habis total.",
-        "Karena itu, jangan pernah menekan atau menusuk baterai yang mulai mengembung sedikit pun."
+        "Kalau baterai lithium di HP atau motor listrik kebakar, kenapa apinya tetap nyala hebat padahal udah disiram air?",
+        "Ternyata di dalam sel baterai, kutub positif dan negatifnya cuma dipisahin plastik separator super tipis, seperlima tebal rambut manusia.",
+        "Masalahnya kalau baterai ketusuk, ketekan keras, atau kepanasan, plastik tipis ini langsung robek dan bikin korsleting di dalam.",
+        "Panas ekstremnya langsung memecah bahan kimia katoda, yang malah ngeluarin gas oksigen murni dari dalam baterai itu sendiri.",
+        "Nah, ini yang namanya thermal runaway. Apinya punya bahan bakar sekaligus oksigen sendiri, jadi terus menyala sampai energinya habis.",
+        "Makanya kalau lihat baterai HP mulai kembung, jangan pernah nekat ditekan apalagi ditusuk ya."
       ],
-      "caption": "Kenapa api baterai lithium sulit padam meski disiram air? Intip korsleting separator 20 mikrometer & Thermal Runaway dalam 3D X-Ray!",
+      "caption": "Baterai lithium kebakar, kok tetap nyala walau disiram air? Ternyata saat korsleting, baterai memproduksi gas oksigennya sendiri di dalam!",
       "hashtags": ["#baterai", "#sains", "#teknologi", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "jembatan-gantung-menahan-beban",
-      "title": "Bagaimana Kabel Jembatan Gantung Menahan Ribuan Mobil Sekaligus?",
+      "title": "Jembatan Gantung Nggak Ada Tiang di Tengah, Kok Kuat Banget?",
       "archetype": "rail-infrastructure",
       "lightingPreset": "golden-hour",
       "accentColor": "#f59e0b",
@@ -407,20 +408,20 @@
         "closing": ["TEKNIK SIPIL", "TARIK DAN TEKAN SEIMBANG"]
       },
       "beats": [
-        "Bagaimana jembatan gantung sepanjang dua kilometer bisa menahan ribuan mobil tanpa satu pun tiang penyangga di tengah laut?",
-        "Kabel utama yang terlihat seperti satu pipa baja sebenarnya berisi lebih dari dua puluh tujuh ribu kawat baja tipis yang dililit rapat.",
-        "Saat ribuan mobil melintas di dek jalan, beratnya ditarik ke atas oleh kabel vertikal menuju dua kabel lengkung utama.",
-        "Kabel utama menyalurkan gaya tarik raksasa ke dua puncak menara tinggi, mengubahnya menjadi gaya tekan lurus ke dasar bumi.",
-        "Sementara di kedua ujung daratan, kabel dikunci mati ke blok beton raksasa bernama anchorage yang tertanam puluhan meter di dalam batu.",
-        "Baja kuat saat ditarik dan menara kuat saat ditekan—perpaduan itulah yang membuat jembatan melayang di atas selat."
+        "Jembatan gantung panjangnya bisa dua kilometer tanpa satu pun tiang di tengah laut. Kok kuat nahan ribuan mobil sekaligus?",
+        "Ternyata kabel besar yang melengkung di atas itu bukan satu batang besi, tapi lebih dari dua puluh tujuh ribu kawat baja tipis yang dililit rapat.",
+        "Pas ribuan mobil lewat di dek jalan, beratnya ditarik ke atas lewat kabel vertikal menuju dua kabel lengkung utama.",
+        "Nah, kabel utama ini menyalurkan gaya tarik raksasa ke puncak dua menara tinggi, lalu diubah jadi gaya tekan lurus ke dasar bumi.",
+        "Belum lagi di kedua ujung daratan, kabelnya dikunci mati ke blok beton raksasa bernama anchorage yang tertanam puluhan meter di batu.",
+        "Baja jago banget ditarik, menara jago banget ditekan—kombinasi inilah yang bikin jembatan seolah melayang di atas laut."
       ],
-      "caption": "Tanpa tiang di tengah laut, bagaimana jembatan gantung menahan ribuan mobil? Lihat aliran gaya tarik & tekan di 27.000 kawat baja dalam 3D!",
+      "caption": "Nggak ada tiang di tengah laut, kok jembatan gantung kuat nahan ribuan mobil? Ternyata kabelnya berisi 27.000 kawat baja yang dikunci ke blok beton!",
       "hashtags": ["#jembatan", "#tekniksipil", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "turbocharger-mesin-mobil",
-      "title": "Cara Kerja Turbocharger: Mengubah Gas Buang Menjadi Tenaga Ekstra!",
+      "title": "Mesin Kecil Pakai Turbo, Kok Tenaganya Jadi Gede Banget?",
       "archetype": "automotive-impact",
       "lightingPreset": "studio-crisp",
       "accentColor": "#f97316",
@@ -433,20 +434,20 @@
         "closing": ["REKAYASA MESIN", "MESIN KECIL TENAGA BESAR"]
       },
       "beats": [
-        "Bagaimana mesin mobil kecil seribu cc bisa punya tenaga setara mesin besar hanya dengan menambah komponen seukuran keong bernama turbo?",
-        "Pada mesin biasa, gas buang panas hasil pembakaran terbuang percuma keluar lewat knalpot.",
-        "Di dalam turbocharger secara X-ray, gas buang panas itu dialirkan untuk memutar roda turbin hingga dua ratus ribu putaran per menit.",
-        "Turbin ini terhubung lewat satu poros baja ke roda kompresor di sebelahnya, yang langsung menghisap dan memadatkan udara segar.",
-        "Udara padat tadi didinginkan lewat intercooler lalu dipompa ke silinder—makin banyak oksigen, makin besar ledakan tenaganya.",
-        "Jadi turbocharger sebenarnya mendaur ulang energi sampah knalpot menjadi tenaga instan di bawah kap mesinmu."
+        "Mesin mobil sekarang ukurannya cuma seribu cc, tapi tenaganya bisa ngalahin mesin besar cuma gara-gara alat mirip rumah keong bernama turbo. Gimana caranya?",
+        "Di mesin biasa, gas buang panas hasil pembakaran itu langsung terbuang percuma lewat knalpot.",
+        "Nah, di dalam turbocharger, gas buang panas tadi dialirkan buat muter roda turbin sampai dua ratus ribu putaran per menit.",
+        "Turbin ini nyambung lewat satu poros ke kipas kompresor di sebelahnya, yang langsung nyedot dan memadatkan udara segar dari luar.",
+        "Udara padat tadi didinginin dulu lewat intercooler biar makin rapat, lalu dipompa ke silinder. Makin banyak oksigen, makin gede ledakan tenaganya.",
+        "Jadi turbo itu sebenarnya mendaur ulang tenaga sampah dari knalpot jadi dorongan ekstra di bawah kap mesinmu."
       ],
-      "caption": "Bagaimana mesin 1.000cc bisa bertenaga besar? Begini cara Turbocharger memutar turbin 200.000 RPM pakai gas buang knalpot dalam 3D X-Ray!",
+      "caption": "Mesin kecil 1.000cc pakai turbo, kok tenaganya jadi gede banget? Ternyata turbo mendaur ulang gas buang knalpot buat muter turbin 200.000 RPM!",
       "hashtags": ["#turbo", "#otomotif", "#mesin", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "kabel-fiber-optik-bawah-laut",
-      "title": "Bagaimana Internet Melintas 10.000 km di Dasar Laut Lewat Serat Kaca?",
+      "title": "Internet Antar Negara Lewat Dasar Laut, Emang Gimana Caranya?",
       "archetype": "everyday-physics",
       "lightingPreset": "deep-ocean",
       "accentColor": "#22d3ee",
@@ -459,20 +460,20 @@
         "closing": ["FISIKA OPTIK", "INTERNET DI DASAR SAMUDRA"]
       },
       "beats": [
-        "Hampir seluruh data internet antar benua ternyata tidak lewat satelit, melainkan melesat di kabel serat kaca di dasar samudra.",
-        "Inti kabel fiber optik terbuat dari kaca super murni setipis rambut manusia, jauh lebih jernih dari kaca jendela biasa.",
-        "Saat data dikirim sebagai kedipan laser, cahaya tidak keluar menembus dinding meski kabelnya melengkung di dasar laut.",
-        "Lapisan luar bernama cladding memantulkan cahaya kembali ke dalam inti secara sempurna lewat fenomena pemantulan internal total.",
-        "Di luar kaca tipis itu, dibungkus lapisan baja, tembaga, dan polietilen tebal agar tahan tekanan abyssal dan gigitan ikan.",
-        "Setiap kali kau membuka video dari luar negeri, jutaan pulsa cahaya baru saja memantul ribuan kilometer di bawah laut."
+        "Hampir semua internet antar benua itu ternyata nggak lewat satelit, tapi ngebut lewat kabel serat kaca di dasar samudra.",
+        "Inti kabel fiber optik itu terbuat dari kaca super murni setipis rambut manusia, jauh lebih bening dari kaca jendela biasa.",
+        "Nah, data yang kamu kirim diubah jadi kedipan sinar laser. Tapi pas kabelnya belok di dasar laut, kok cahayanya nggak bocor keluar?",
+        "Soalnya di luar inti kaca ada lapisan bernama cladding. Lapisan ini bikin cahaya mantul terus ke dalam secara zig-zag tanpa keluar sedikit pun.",
+        "Belum lagi urusan pelindungnya. Di bagian luar dibungkus kawat baja, tembaga, dan plastik tebal biar tahan tekanan laut dalam sampai gigitan ikan.",
+        "Jadi tiap kamu buka video dari luar negeri, jutaan kedipan cahaya baru aja mantul ribuan kilometer di bawah laut."
       ],
-      "caption": "99% internet dunia bukan lewat satelit, tapi kabel kaca setipis rambut di dasar laut! Lihat pemantulan cahaya Total Internal Reflection dalam 3D.",
+      "caption": "99% internet dunia ternyata lewat kabel kaca setipis rambut di dasar laut! Gimana cahaya bisa belok-belok tanpa bocor di dalam fiber optik?",
       "hashtags": ["#internet", "#fiberoptik", "#teknologi", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "pondasi-anti-gempa-base-isolation",
-      "title": "Rahasia Gedung Anti Gempa Jepang: Bangunan Melayang di Atas Karet!",
+      "title": "Gedung di Jepang Kok Tetap Anteng Pas Gempa Besar?",
       "archetype": "skyscraper-mechanics",
       "lightingPreset": "overcast-industrial",
       "accentColor": "#22d3ee",
@@ -485,20 +486,20 @@
         "closing": ["REKAYASA SEISMIK", "MEMUTUS JALUR GETARAN"]
       },
       "beats": [
-        "Bagaimana gedung bertingkat di Jepang bisa tetap berdiri utuh bahkan saat tanah di bawahnya berguncang hebat akibat gempa?",
-        "Pada gedung biasa yang pondasinya menyatu kaku dengan tanah, seluruh getaran bumi langsung merambat naik dan menggoyang lantai atas hingga retak.",
-        "Rahasia gedung anti gempa modern adalah memutus kontak langsung dengan bumi memakai bantalan raksasa bernama base isolator.",
-        "Jika dibelah X-ray, setiap bantalan tersusun dari lapisan karet lentur, pelat baja, dan inti logam timah di tengahnya.",
-        "Saat gempa menggeser tanah ke kiri dan kanan, bantalan karet itulah yang melentur mengikuti tanah, sementara gedung di atasnya tetap tenang.",
-        "Alih-alih melawan tenaga gempa dengan kekerasan, insinyur justru membiarkan bumi bergerak bebas di bawah bangunan."
+        "Gedung-gedung tinggi di Jepang sering kena gempa gede, tapi kok bangunannya tetap anteng dan nggak gampang roboh?",
+        "Di gedung biasa, pondasinya nempel kaku sama tanah. Jadi begitu tanah goyang, semua getarannya langsung naik dan bikin bangunan retak.",
+        "Nah, rahasia gedung anti gempa modern adalah memutus kontak langsung dengan bumi pakai bantalan raksasa bernama base isolator.",
+        "Kalau dibelah X-ray, setiap bantalan isinya tumpukan karet lentur, pelat baja, sama inti logam timah di tengahnya.",
+        "Pas gempa bikin tanah geser kiri kanan, bantalan karetnya yang melentur ngikutin tanah, sementara gedung di atasnya tetap diam tenang.",
+        "Jadi daripada ngelawan gempa pakai beton kaku, insinyur malah ngebiarin buminya gerak bebas di bawah bangunan."
       ],
-      "caption": "Bagaimana gedung tinggi di Jepang tetap tenang saat gempa besar? Lihat cara kerja Base Isolation (bantalan karet & baja) memutus getaran!",
+      "caption": "Gedung tinggi di Jepang kok tetap anteng pas gempa besar? Ternyata bangunannya 'melayang' di atas bantalan karet & baja bernama Base Isolator!",
       "hashtags": ["#gempa", "#jepang", "#tekniksipil", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "cara-kerja-mesin-jet-turbofan",
-      "title": "Kenapa 80% Daya Dorong Mesin Jet Bukan dari Api Pembakaran?",
+      "title": "Dorongan Mesin Jet Ternyata Bukan dari Api, Terus dari Apa?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "studio-crisp",
       "accentColor": "#38bdf8",
@@ -511,20 +512,20 @@
         "closing": ["TEKNIK DIRGANTARA", "KIPAS RAKSASA BERMESIN JET"]
       },
       "beats": [
-        "Banyak orang mengira pesawat terdorong oleh semburan api panas mesin jet, padahal delapan puluh persen tenaganya berasal dari udara dingin.",
-        "Jika selubung mesin turbofan dibuka secara X-ray, terlihat ruang inti pembakaran ternyata hanya menempati bagian kecil di tengah.",
-        "Di depan terpasang kipas titanium raksasa yang menghisap udara dalam jumlah masif setiap detiknya.",
-        "Hanya sebagian kecil udara masuk ke inti untuk dibakar; tugas utama ledakan panas itu sebenarnya cuma memutar poros kipas depan.",
-        "Sembilan puluh persen udara lainnya langsung dilempar ke belakang lewat saluran luar bernama bypass duct sebagai dorongan utama.",
-        "Konsep aliran bypass inilah yang membuat pesawat modern jauh lebih senyap dan hemat bahan bakar melintasi samudra."
+        "Banyak yang ngira pesawat bisa ngebut karena semburan api panas mesin jet. Padahal delapan puluh persen dorongannya justru dari udara dingin!",
+        "Kalau selubung mesin turbofan kita buka secara X-ray, ruang pembakaran apinya ternyata kecil banget, cuma ada di inti tengah.",
+        "Di bagian paling depan terpasang kipas titanium raksasa yang nyedot udara dalam jumlah masif setiap detik.",
+        "Nah, cuma sedikit aja udara yang masuk ke ruang bakar. Tugas utama ledakan panas di inti itu sebenarnya cuma buat muter poros kipas depan.",
+        "Sembilan puluh persen udara lainnya langsung dilempar ke belakang lewat saluran luar bernama bypass duct sebagai tenaga dorong utama.",
+        "Konsep kipas raksasa inilah yang bikin pesawat modern jauh lebih senyap dan irit bahan bakar buat nyebrang samudra."
       ],
-      "caption": "Ternyata 80% tenaga dorong pesawat bukan dari semburan api! Intip rahasia Bypass Air pada mesin jet Turbofan dalam animasi 3D X-Ray.",
+      "caption": "Ternyata 80% dorongan mesin jet pesawat bukan dari api, tapi dari udara dingin! Intip rahasia kipas raksasa & Bypass Duct dalam 3D X-Ray.",
       "hashtags": ["#mesinjet", "#pesawat", "#teknik", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "crumple-zone-mobil-sengaja-ringsek",
-      "title": "Kenapa Bagian Depan Mobil Modern Sengaja Dibuat Mudah Ringsek?",
+      "title": "Mobil Modern Gampang Ringsek Depannya, Memang Sengaja?",
       "archetype": "automotive-impact",
       "lightingPreset": "studio-crisp",
       "accentColor": "#f59e0b",
@@ -537,20 +538,20 @@
         "closing": ["FISIKA IMPULS", "KORBANKAN DEPAN, SELAMATKAN KABIN"]
       },
       "beats": [
-        "Orang sering bilang mobil jadul lebih kuat karena bodinya tidak penyok saat tabrakan—padahal secara fisika itu justru jauh lebih mematikan.",
-        "Saat mobil kaku menabrak tembok, mobil berhenti dalam seperseratus detik sehingga seluruh energi benturan langsung menghantam organ penumpang.",
-        "Mobil modern memakai zona ringsek bernama crumple zone: rangka depan yang sengaja dirancang melipat seperti akordeon saat tabrakan.",
-        "Dengan memperlambat waktu berhenti meski cuma sepersepuluh detik lebih lama, gaya hentakan ke tubuh manusia turun drastis hingga tujuh puluh persen.",
-        "Sementara tepat di belakang mesin, kabin penumpang justru dilindungi sangkar baja super keras yang tidak boleh berubah bentuk sedikit pun.",
-        "Jadi bagian depan yang ringsek parah itu sebenarnya sedang berkorban menyerap energi agar kabin di dalamnya tetap utuh."
+        "Banyak yang bilang mobil jadul lebih aman soalnya bodinya keras dan nggak penyok pas tabrakan. Padahal secara fisika, itu malah jauh lebih bahaya!",
+        "Soalnya kalau mobil kaku nabrak tembok, mobil berhenti mendadak dalam seperseratus detik. Semua tenaga benturan langsung nyamber badan penumpang.",
+        "Nah, mobil modern pakai zona ringsek bernama crumple zone. Rangka depannya memang sengaja dirancang melipat kayak akordeon pas nabrak.",
+        "Dengan bikin waktu berhentinya lebih lambat sedikit aja, gaya hentakan ke tubuh manusia turun drastis sampai tujuh puluh persen.",
+        "Sementara tepat di belakang mesin, kabin penumpang justru dibungkus sangkar baja super keras yang nggak boleh penyok sedikit pun.",
+        "Jadi bagian depan yang ringsek parah itu sebenarnya lagi berkorban nyerap benturan biar orang di dalam tetap selamat."
       ],
-      "caption": "Mobil modern mudah ringsek di depan bukan berarti kaleng! Ini alasan fisika Crumple Zone berkorban menyerap energi tabrakan demi kabin.",
+      "caption": "Mobil modern gampang ringsek depannya bukan karena kaleng—ternyata memang sengaja dirancang jadi Crumple Zone buat berkorban nyelametin kabin!",
       "hashtags": ["#otomotif", "#fisika", "#mobil", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "kapal-selam-menyelam-dan-muncul",
-      "title": "Bagaimana Kapal Selam Bisa Menyelam dan Naik Lagi ke Permukaan?",
+      "title": "Kapal Selam 10.000 Ton, Gimana Cara Tenggelam & Naik Lagi?",
       "archetype": "maritime-pressure",
       "lightingPreset": "deep-ocean",
       "accentColor": "#38bdf8",
@@ -563,20 +564,20 @@
         "closing": ["FISIKA KELAUTAN", "PARU-PARU BAJA DI LAUT"]
       },
       "beats": [
-        "Bagaimana kapal selam baja seberat sepuluh ribu ton bisa mengapung seperti kapal biasa lalu menghilang ke dasar laut dalam hitungan menit?",
-        "Rahasianya adalah tangki raksasa di antara kulit luar dan lambung dalam yang disebut tangki ballast.",
-        "Saat mengapung di permukaan, tangki ballast terisi penuh udara sehingga massa jenis total kapal lebih ringan dari air laut.",
-        "Untuk menyelam, katup atas dibuka agar udara keluar dan air laut langsung membanjiri tangki, membuat kapal lebih berat lalu tenggelam perlahan.",
-        "Saat waktunya muncul ke permukaan, tabung udara bertekanan tinggi menyemburkan udara ke tangki untuk mendorong seluruh air laut keluar lagi.",
-        "Seperti ikan dengan kantong renang, kapal selam mengendalikan kedalaman hanya dengan menukar udara dan air."
+        "Kapal selam baja beratnya bisa sepuluh ribu ton. Kok bisa ngapung kayak kapal biasa, terus tiba-tiba tenggelam dan naik lagi?",
+        "Ternyata rahasianya ada di ruang kosong antara kulit luar dan lambung dalam, yang disebut tangki ballast.",
+        "Pas lagi ngapung di permukaan, tangki ballast ini penuh sama udara, jadinya kapal lebih ringan daripada air laut di sekitarnya.",
+        "Nah, pas mau menyelam, katup atasnya dibuka biar udara keluar dan air laut langsung membanjiri tangki. Kapal jadi lebih berat lalu turun pelan-pelan.",
+        "Terus gimana cara naiknya lagi? Tabung udara bertekanan tinggi langsung nyemburin udara ke tangki buat dorong semua air laut keluar.",
+        "Mirip ikan pakai kantong renang, kapal selam ngatur naik turun cuma dengan tukar-tukar isi udara dan air."
       ],
-      "caption": "Bagaimana kapal selam 10.000 ton bisa tenggelam dan naik lagi? Lihat cara kerja Tangki Ballast & udara bertekanan dalam 3D X-Ray!",
+      "caption": "Kapal selam baja 10.000 ton, gimana cara tenggelam dan naik lagi ke permukaan? Ternyata cuma tukar udara & air di Tangki Ballast!",
       "hashtags": ["#kapalselam", "#fisika", "#sains", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "pintu-pesawat-mustahil-dibuka-di-udara",
-      "title": "Kenapa Pintu Pesawat Mustahil Dibuka Saat Terbang di Udara?",
+      "title": "Pintu Pesawat Ditarik Pas Lagi Terbang, Emang Bisa Kebuka?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "high-altitude",
       "accentColor": "#22d3ee",
@@ -589,20 +590,20 @@
         "closing": ["REKAYASA AVIASI", "DESAIN SUMBAT WASTAFEL"]
       },
       "beats": [
-        "Meski ada penumpang yang nekat menarik tuas pintu pesawat di ketinggian sepuluh kilometer, secara fisika pintu itu mustahil terbuka.",
-        "Rahasianya ada pada desain bernama plug door: ukuran pintu pesawat sengaja dibuat sedikit lebih besar daripada lubang bingkainya.",
-        "Mirip sumbat bak mandi, untuk membuka pintu pesawat, pintunya harus ditarik ke arah dalam terlebih dahulu sebelum bisa didorong keluar.",
-        "Masalahnya, di ketinggian jelajah, tekanan udara di dalam kabin jauh lebih tinggi daripada udara tipis di luar pesawat.",
-        "Perbedaan tekanan itu menekan pintu ke arah bingkai luar dengan gaya setara beban sepuluh ton—setara menarik lima mobil SUV sekaligus.",
-        "Jadi selama pesawat mengudara, tekanan udara kabin sendiri yang mengunci pintu seribu kali lebih kuat dari gembok mana pun."
+        "Kalau ada orang nekat narik tuas pintu pesawat di ketinggian sepuluh kilometer, pintunya beneran bisa kebuka nggak sih?",
+        "Ternyata mustahil banget. Rahasianya ada di desain bernama plug door—ukuran pintu pesawat sengaja dibuat sedikit lebih gede dari lubang bingkainya.",
+        "Mirip sumbat bak mandi, buat buka pintu pesawat, pintunya harus ditarik ke arah dalam dulu baru bisa didorong keluar.",
+        "Masalahnya di langit tinggi, tekanan udara di dalam kabin jauh lebih tinggi daripada udara tipis di luar pesawat.",
+        "Beda tekanan ini nekan pintu ke arah bingkai luar dengan gaya setara beban sepuluh ton. Ibarat kamu harus narik lima mobil SUV sekaligus!",
+        "Jadi selama pesawat mengudara, tekanan udara kabin sendiri yang ngunci pintu seribu kali lebih kuat dari gembok mana pun."
       ],
-      "caption": "Kenapa pintu pesawat mustahil dibuka saat terbang meski tuasnya ditarik? Ini rahasia desain Plug Door & tekanan kabin 10 ton dalam 3D!",
+      "caption": "Kalau ada yang nekat buka pintu pesawat di langit, emang bisa kebuka? Ternyata desain Plug Door + tekanan 10 ton bikin pintu terkunci mati!",
       "hashtags": ["#pesawat", "#aviasi", "#fisika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "pembangkit-listrik-tenaga-air",
-      "title": "Bagaimana Air Mengalir Bisa Berubah Menjadi Listrik untuk Satu Kota?",
+      "title": "Air Jatuh dari Waduk, Kok Bisa Jadi Listrik Buat Satu Kota?",
       "archetype": "maritime-pressure",
       "lightingPreset": "overcast-industrial",
       "accentColor": "#22d3ee",
@@ -615,20 +616,20 @@
         "closing": ["ENERGI TERBARUKAN", "GRAVITASI JADI CAHAYA"]
       },
       "beats": [
-        "Bagaimana air yang sekadar jatuh dari waduk bisa berubah menjadi listrik yang menyalakan jutaan lampu di rumahmu?",
-        "Di balik dinding bendungan raksasa, air dari dasar waduk dialirkan jatuh melewati pipa miring super kuat bernama penstock.",
-        "Tekanan air yang melesat kencang menghantam sudu-sudu turbin baja raksasa di ruang bawah tanah, memutarnya dengan torsi dahsyat.",
-        "Poros turbin langsung memutar rotor berisi magnet raksasa di tengah lilitan kawat tembaga tebal di dalam generator.",
-        "Sesuai hukum induksi Faraday, medan magnet yang berputar memaksa elektron di dalam tembaga bergerak menciptakan arus listrik ribuan volt.",
-        "Air yang sudah memutar turbin lalu keluar kembali ke sungai dengan bersih—mengubah gravitasi bumi menjadi energi tanpa asap."
+        "Air cuma ngalir jatuh dari waduk, kok bisa berubah jadi listrik yang nyalain jutaan lampu di rumah kita?",
+        "Di balik tembok bendungan raksasa, air dari dasar waduk dialirkan jatuh ngebut lewat pipa miring super kuat bernama penstock.",
+        "Dorongan air yang kencang ini langsung menghantam bilah turbin baja raksasa di bawah tanah sampai berputar super kuat.",
+        "Nah, poros turbinnya nyambung ke generator yang isinya magnet raksasa yang berputar di tengah lilitan kawat tembaga tebal.",
+        "Sesuai hukum induksi Faraday, magnet yang berputar ini memaksa elektron di kawat tembaga mengalir dan terciptalah listrik ribuan volt.",
+        "Habis muter turbin, airnya balik lagi ke sungai dengan bersih—mengubah gravitasi bumi jadi listrik tanpa asap."
       ],
-      "caption": "Bagaimana air waduk bisa berubah jadi listrik satu kota? Intip perjalanan air lewat pipa Penstock, Turbin, dan Generator dalam 3D X-Ray!",
+      "caption": "Air cuma jatuh dari waduk, kok bisa jadi listrik satu kota? Intip perjalanan air lewat pipa Penstock, Turbin, dan Generator dalam 3D X-Ray!",
       "hashtags": ["#listrik", "#energi", "#plta", "#animasi3d", "#edukasi", "#sains"],
       "status": "pending"
     },
     {
       "slug": "rem-regeneratif-mobil-listrik",
-      "title": "Bagaimana Mobil Listrik Mengisi Baterainya Sendiri Saat Mengerem?",
+      "title": "Mobil Listrik Pas Ngerem, Kok Baterainya Malah Nambah?",
       "archetype": "automotive-impact",
       "lightingPreset": "night-neon",
       "accentColor": "#22c55e",
@@ -641,20 +642,20 @@
         "closing": ["TEKNOLOGI EV", "ENERGI GERAK DIDAUR ULANG"]
       },
       "beats": [
-        "Di mobil bensin, setiap kali kau mengerem, seluruh energi gerak mobil dibuang percuma menjadi panas di kampas rem.",
-        "Tapi di mobil listrik, melepas pedal gas justru mengubah motor penggeraknya bekerja terbalik menjadi generator listrik.",
-        "Saat pedal gas diangkat, putaran roda yang masih melaju memutar magnet di dalam motor listrik melawan medan magnet kumparan.",
-        "Hambatan magnetik itu langsung memperlambat mobil secara halus tanpa menyentuh kampas rem sama sekali.",
-        "Di saat bersamaan, arus listrik yang dihasilkan mengalir balik melewati inverter untuk mengisi ulang baterai di lantai mobil.",
-        "Hasilnya bukan cuma menambah jarak tempuh hingga tiga puluh persen, tapi juga membuat kampas rem mobil listrik awet bertahun-tahun."
+        "Di mobil bensin, tiap kali kamu ngerem, semua tenaga gerak mobil terbuang percuma jadi panas di kampas rem.",
+        "Tapi di mobil listrik, begitu kamu lepas pedal gas, baterainya justru bisa ngecas sendiri. Kok bisa?",
+        "Ternyata motor listrik di rodanya langsung dibalik fungsinya—dari penggerak berubah jadi generator listrik.",
+        "Putaran roda yang masih melaju sekarang gantian muter magnet di dalam motor melawan kumparan. Hambatan magnetik ini bikin mobil melambat halus tanpa nyentuh kampas rem.",
+        "Di saat yang sama, listrik yang muncul langsung dialirkan balik lewat inverter buat ngisi baterai di lantai mobil.",
+        "Jadinya bukan cuma jarak tempuh nambah sampai tiga puluh persen, tapi kampas rem mobil listrik juga awet bertahun-tahun."
       ],
-      "caption": "Kenapa mobil listrik bisa ngecas baterainya sendiri saat melambat? Lihat cara kerja Regenerative Braking membalik motor jadi generator!",
+      "caption": "Mobil listrik pas ngerem, kok baterainya malah nambah? Ternyata motor listriknya langsung balik fungsi jadi generator lewat Regenerative Braking!",
       "hashtags": ["#mobillistrik", "#ev", "#teknologi", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "cara-kerja-eskalator-tangga-berjalan",
-      "title": "Apa yang Ada di Bawah Tangga Eskalator Saat Anak Tangga Menghilang?",
+      "title": "Anak Tangga Eskalator Hilang ke Bawah Lantai, Perginya ke Mana?",
       "archetype": "skyscraper-mechanics",
       "lightingPreset": "studio-crisp",
       "accentColor": "#38bdf8",
@@ -667,20 +668,20 @@
         "closing": ["MEKANIKA CERDAS", "GEOMETRI 2 REL TERSEMBUNYI"]
       },
       "beats": [
-        "Pernah penasaran ke mana perginya anak tangga eskalator yang tiba-tiba berubah rata lalu menghilang ke bawah lantai mal?",
-        "Di balik pelat logam di ujung atas dan bawah, eskalator sebenarnya adalah rantai raksasa melingkar tanpa putus yang diputar motor listrik.",
-        "Rahasia anak tangga bisa naik bertingkat lalu kembali datar terletak pada dua pasang roda di setiap anak tangga yang berjalan di dua rel terpisah.",
-        "Di bagian tanjakan, kedua rel sengaja diberi jarak vertikal sehingga setiap anak tangga membentuk undakan datar yang nyaman dipijak.",
-        "Begitu mendekati ujung atas, kedua rel kembali sejajar menyatu sehingga semua anak tangga merata masuk ke bawah pelat sisir pengaman.",
-        "Tidak ada bagian yang terlipat atau menghilang—semua anak tangga hanya berputar balik terbalik di kolong bawah eskalator."
+        "Pernah kepikiran nggak, anak tangga eskalator yang tiba-tiba rata terus masuk ke bawah lantai mal itu sebenarnya pergi ke mana?",
+        "Ternyata di balik pelat logam ujung atas dan bawah, eskalator itu satu rantai raksasa melingkar tanpa putus yang diputar motor listrik.",
+        "Nah, rahasia tangganya bisa naik bertingkat terus rata lagi ada di dua pasang roda pada tiap anak tangga yang jalan di dua rel terpisah.",
+        "Di bagian tanjakan, kedua rel sengaja dibikin beda tinggi, jadinya tiap anak tangga kebentuk undakan datar yang nyaman diinjak.",
+        "Begitu sampai ujung atas, kedua relnya nyatu sejajar lagi, bikin semua anak tangga langsung rata dan nyelip masuk ke bawah pelat sisir pengaman.",
+        "Jadi nggak ada tangga yang dilipat atau hilang—semuanya cuma muter balik dalam posisi terbalik di kolong bawah eskalator."
       ],
-      "caption": "Ke mana perginya anak tangga eskalator yang menghilang di bawah lantai? Intip rahasia 2 rel pemandu tersembunyi di bawah eskalator dalam 3D!",
+      "caption": "Anak tangga eskalator hilang ke bawah lantai, perginya ke mana? Intip rahasia 2 rel tersembunyi di bawah eskalator lewat 3D X-Ray!",
       "hashtags": ["#eskalator", "#mekanika", "#teknik", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "kereta-maglev-melayang-600-kmjam",
-      "title": "Bagaimana Kereta Maglev Melaju 600 km/jam Tanpa Menyentuh Rel?",
+      "title": "Kereta Maglev Ngebut 600 km/jam Tanpa Roda, Gimana Cara Jalannya?",
       "archetype": "rail-infrastructure",
       "lightingPreset": "night-neon",
       "accentColor": "#22d3ee",
@@ -693,20 +694,20 @@
         "closing": ["TRANSPORTASI MASA DEPAN", "TERBANG DI ATAS MAGNET"]
       },
       "beats": [
-        "Kereta biasa mentok di sekitar tiga ratus lima puluh kilometer per jam karena gesekan roda baja, tapi Maglev melesat menembus enam ratus kilometer per jam tanpa roda.",
-        "Maglev singkatan dari Magnetic Levitation—kereta ini melayang sepuluh sentimeter di udara berkat magnet superkonduktor super dingin.",
-        "Di dinding jalur rel berbentuk huruf U, terpasang ribuan kumparan elektromagnet yang kutub utara dan selatannya berganti arah ratusan kali per detik.",
-        "Kutub yang berlawanan di depan terus menarik kereta maju, sementara kutub yang sama di belakang mendorongnya makin kencang.",
-        "Pada saat yang sama, medan magnet kiri dan kanan otomatis menahan bodi kereta tetap berada persis di tengah jalur tanpa pernah menyentuh dinding.",
-        "Tanpa gesekan mekanis, satu-satunya musuh Maglev hanyalah hambatan udara—membuatnya meluncur senyap seperti pesawat di permukaan bumi."
+        "Kereta biasa mentok di tiga ratus lima puluh kilometer per jam gara-gara gesekan roda. Tapi Maglev bisa tembus enam ratus kilometer per jam tanpa nyentuh rel!",
+        "Maglev itu singkatan dari Magnetic Levitation. Keretanya beneran melayang sepuluh senti di udara pakai magnet superkonduktor super dingin.",
+        "Nah, di dinding rel berbentuk huruf U, ada ribuan kumparan elektromagnet yang kutub utara dan selatannya gonta-ganti ratusan kali per detik.",
+        "Kutub yang berlawanan di depan terus narik kereta maju, sementara kutub yang sama di belakang dorong keretanya makin kencang.",
+        "Belum lagi medan magnet kiri dan kanan otomatis jaga bodi kereta tetap di tengah jalur tanpa pernah nyenggol dinding.",
+        "Karena nggak ada gesekan roda sama sekali, Maglev meluncur senyap kayak pesawat yang terbang rendah di atas bumi."
       ],
-      "caption": "Bagaimana kereta Maglev melaju 600 km/jam sambil melayang tanpa roda? Lihat cara kutub magnet menarik & mendorong kereta dalam 3D X-Ray!",
+      "caption": "Kereta Maglev ngebut 600 km/jam sambil melayang tanpa roda, gimana caranya? Lihat permainan kutub magnet tarik-dorong dalam 3D X-Ray!",
       "hashtags": ["#maglev", "#kereta", "#fisika", "#teknologi", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "microwave-panaskan-makanan-tanpa-api",
-      "title": "Bagaimana Microwave Memanaskan Makanan Tanpa Api dari Dalam?",
+      "title": "Microwave Nggak Pakai Api, Kok Makanan Panas tapi Piring Dingin?",
       "archetype": "everyday-physics",
       "lightingPreset": "studio-crisp",
       "accentColor": "#f97316",
@@ -719,20 +720,20 @@
         "closing": ["FISIKA DAPUR", "JARING KACA PENAHAN GELOMBANG"]
       },
       "beats": [
-        "Bagaimana microwave bisa membuat makanan panas mengepul dalam tiga puluh detik padahal tidak ada api dan piringnya tetap dingin?",
-        "Di sisi kanan mesin tersembunyi tabung magnetron yang menembakkan gelombang mikro berfrekuensi dua koma empat lima gigahertz.",
-        "Gelombang ini menembus piring keramik tanpa bereaksi, tapi langsung menggetarkan molekul air di dalam makanan karena sifat magnetisnya.",
-        "Medan gelombang membalik arah molekul air lebih dari dua miliar kali setiap detik sehingga jutaan molekul saling bergesekan hebat.",
-        "Gesekan antar molekul air itulah yang menciptakan panas merata, sementara piring kering tanpa air tetap dingin.",
-        "Dan lubang-lubang kecil di kaca pintu microwave ukurannya jauh lebih kecil dari panjang gelombang mikro, sehingga radiasinya terkunci aman di dalam."
+        "Kok bisa ya microwave bikin makanan panas ngepul cuma dalam tiga puluh detik, padahal nggak ada api dan piringnya tetap dingin?",
+        "Ternyata di sisi kanan mesin ada tabung bernama magnetron yang nembakin gelombang mikro berfrekuensi dua koma empat lima gigahertz.",
+        "Gelombang ini lewat gitu aja nembus piring keramik kering. Tapi begitu ketemu molekul air di dalam makanan, ceritanya beda.",
+        "Gelombangnya membalik arah molekul air lebih dari dua miliar kali setiap detik! Jutaan molekul air pun langsung bergesekan super cepat.",
+        "Nah, gesekan antar molekul air inilah yang bikin makanan panas merata, sementara piring yang nggak punya air tetap adem.",
+        "Terus lubang kecil di kaca pintunya? Ukurannya jauh lebih kecil dari gelombang mikro, jadi radiasinya terkunci aman di dalam."
       ],
-      "caption": "Kenapa makanan panas tapi piring tetap dingin di microwave? Lihat molekul air berputar 2,4 miliar kali per detik dalam animasi 3D!",
+      "caption": "Microwave nggak pakai api, kok makanan panas tapi piring tetap dingin? Ternyata molekul airnya diputar 2,4 miliar kali per detik!",
       "hashtags": ["#microwave", "#fisika", "#sains", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "winglet-ujung-sayap-pesawat",
-      "title": "Kenapa Ujung Sayap Pesawat Modern Melengkung ke Atas? (Winglet)",
+      "title": "Ujung Sayap Pesawat Melengkung ke Atas, Emang Cuma Hiasan?",
       "archetype": "aerospace-lightning",
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
@@ -745,20 +746,20 @@
         "closing": ["AERODINAMIKA 3D", "INSPIRASI SAYAP ELANG"]
       },
       "beats": [
-        "Lekukan kecil di ujung sayap pesawat ini ternyata mampu menghemat ratusan ribu liter bahan bakar setiap tahunnya untuk satu pesawat saja.",
-        "Saat terbang, tekanan udara di bawah sayap jauh lebih tinggi daripada di atas sayap—itulah yang mengangkat pesawat ke langit.",
-        "Masalahnya, di ujung sayap yang rata, udara bertekanan tinggi dari bawah selalu melompat memutar ke atas menciptakan pusaran angin raksasa.",
-        "Pusaran bernama wingtip vortex ini menarik pesawat ke belakang seperti rem tak terlihat yang memboroskan bahan bakar.",
-        "Meniru ujung bulu sayap burung elang yang terangkat, insinyur memasang winglet melengkung untuk memblokir kebocoran udara tersebut.",
-        "Pusaran angin melemah drastis, hambatan udara turun hingga lima persen, dan pesawat bisa melaju lebih jauh dengan bahan bakar lebih sedikit."
+        "Lekukan kecil di ujung sayap pesawat ini kelihatannya cuma gaya-gayaan, padahal bisa hemat ratusan ribu liter bahan bakar tiap tahun!",
+        "Pas pesawat terbang, tekanan udara di bawah sayap lebih tinggi daripada di atasnya. Beda tekanan itulah yang ngangkat pesawat.",
+        "Masalahnya kalau ujung sayapnya rata, udara dari bawah selalu bocor melingkar ke atas dan bikin pusaran angin raksasa.",
+        "Pusaran bernama wingtip vortex ini narik pesawat ke belakang kayak rem tak terlihat, jadinya bahan bakar boros banget.",
+        "Nah, niruin ujung bulu sayap burung elang yang agak naik, insinyur pasang winglet melengkung buat ngeblok kebocoran udara tadi.",
+        "Pusaran anginnya langsung melemah, hambatan turun lima persen, dan pesawat bisa terbang jauh lebih hemat."
       ],
-      "caption": "Bukan cuma hiasan—lekukan Winglet di ujung sayap pesawat ternyata meniru sayap elang untuk memecah pusaran angin penghambat!",
+      "caption": "Ujung sayap pesawat melengkung ke atas, emang cuma hiasan? Ternyata terinspirasi bulu sayap elang buat mecah pusaran angin penghambat!",
       "hashtags": ["#aviasi", "#pesawat", "#aerodinamika", "#animasi3d", "#edukasi"],
       "status": "pending"
     },
     {
       "slug": "terowongan-bawah-laut-tbm",
-      "title": "Bagaimana Mesin Bor Raksasa Menggali Terowongan di Bawah Laut Tanpa Banjir?",
+      "title": "Bikin Terowongan di Bawah Laut, Kok Nggak Kebanjiran?",
       "archetype": "rail-infrastructure",
       "lightingPreset": "deep-ocean",
       "accentColor": "#f59e0b",
@@ -771,14 +772,14 @@
         "closing": ["MEGA PROYEK 3D", "GALI & BETON SEKALIGUS"]
       },
       "beats": [
-        "Bagaimana insinyur menggali terowongan kereta sepanjang lima puluh kilometer di bawah dasar laut tanpa pernah kebanjiran air samudra?",
-        "Mereka memakai mesin bor raksasa bernama Tunnel Boring Machine yang panjangnya bisa menyamai lapangan sepak bola.",
-        "Di bagian depan, kepala bor baja raksasa menggerus batu dasar laut di dalam ruang tertutup yang tekanannya disamakan dengan tekanan air di atasnya.",
-        "Karena tekanan dari dalam mesin sama kuat dengan tekanan air laut di luar, air dan lumpur tidak bisa menerobos masuk ke terowongan.",
-        "Begitu mesin maju dua meter, lengan robot di belakang langsung menyusun cincin beton kedap air bersegel karet secara otomatis.",
-        "Jadi di bawah dasar laut, mesin ini sebenarnya menggali sekaligus membangun dinding beton anti bocor di saat yang sama."
+        "Gali terowongan kereta sepanjang lima puluh kilometer tepat di bawah dasar laut—kok nggak langsung bocor dan kebanjiran air samudra?",
+        "Ternyata mereka pakai mesin bor raksasa bernama Tunnel Boring Machine yang panjangnya bisa nyamain lapangan bola.",
+        "Di depan, kepala bor baja raksasa menggerus batu di dalam ruang tertutup yang tekanannya sengaja disamain sama tekanan air laut di atasnya.",
+        "Nah, karena tekanan dari dalam mesin sama kuatnya sama tekanan air laut di luar, air dan lumpur nggak bisa nerobos masuk.",
+        "Begitu mesin maju dua meter, lengan robot di belakang langsung nyusun cincin beton kedap air bersegel karet secara otomatis.",
+        "Jadi di bawah dasar laut, mesin ini beneran nggali sekaligus bangun tembok beton anti bocor di saat yang sama."
       ],
-      "caption": "Bagaimana mesin bor raksasa TBM menggali terowongan di bawah laut tanpa banjir? Lihat ruang penyeimbang tekanan & robot cincin beton dalam 3D!",
+      "caption": "Gali terowongan tepat di bawah laut, kok nggak kebanjiran? Ternyata mesin bor TBM menyeimbangkan tekanan air sekaligus pasang beton otomatis!",
       "hashtags": ["#terowongan", "#tekniksipil", "#megaproyek", "#animasi3d", "#edukasi"],
       "status": "pending"
     }
