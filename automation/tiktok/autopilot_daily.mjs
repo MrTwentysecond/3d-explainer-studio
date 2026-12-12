@@ -102,50 +102,60 @@ function parseElevenLabsAlignment(alignment) {
 
 async function generateElevenLabsVo(text, outMp3) {
   const apiKey = process.env.ELEVENLABS_API_KEY;
-  if (!apiKey) return { ok: false, exactWords: null };
-  const voiceId = process.env.ELEVENLABS_VOICE_ID || "CwhRBWXzGAHq8TQ4Fs17"; // Roger resonant narrator
-  try {
-    const res = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
-      {
-        method: "POST",
-        headers: {
-          "xi-api-key": apiKey,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          text,
-          model_id: "eleven_multilingual_v2",
-          voice_settings: {
-            stability: 0.40,
-            similarity_boost: 0.80,
-            style: 0.45,
-            use_speaker_boost: true,
+  if (!apiKey || process.env.TTS_ENGINE === "edge-tts") return { ok: false, exactWords: null };
+
+  // Default: Revan — Native Casual Indonesian Narrator (matches @kalbotau / @kitabedah.idn tone)
+  const primaryVoiceId = process.env.ELEVENLABS_VOICE_ID || "toWytqkL4Tt9Zea5MVqE";
+  const allowEnglishFallback = process.env.ELEVENLABS_ALLOW_ENGLISH_FALLBACK === "true";
+  const candidateIds = allowEnglishFallback ? [primaryVoiceId, "CwhRBWXzGAHq8TQ4Fs17"] : [primaryVoiceId];
+
+  for (const voiceId of candidateIds) {
+    try {
+      const res = await fetch(
+        `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
+        {
+          method: "POST",
+          headers: {
+            "xi-api-key": apiKey,
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
-        }),
+          body: JSON.stringify({
+            text,
+            model_id: "eleven_multilingual_v2",
+            voice_settings: {
+              stability: 0.42,
+              similarity_boost: 0.82,
+              style: 0.48,
+              use_speaker_boost: true,
+            },
+          }),
+        }
+      );
+      if (!res.ok) {
+        const errSnippet = (await res.text()).slice(0, 140);
+        console.warn(
+          `ElevenLabs voice ${voiceId} HTTP ${res.status} (${errSnippet}) — switching to native Indonesian Edge Neural TTS.`
+        );
+        continue;
       }
-    );
-    if (!res.ok) {
-      console.warn(`ElevenLabs HTTP ${res.status} — falling back to free Edge Neural TTS.`);
-      return { ok: false, exactWords: null };
+      const payload = await res.json();
+      if (!payload.audio_base64) {
+        console.warn("ElevenLabs response missing audio_base64 — trying fallback.");
+        continue;
+      }
+      fs.writeFileSync(outMp3, Buffer.from(payload.audio_base64, "base64"));
+      const alignment = payload.alignment || payload.normalized_alignment;
+      const exactWords = parseElevenLabsAlignment(alignment);
+      console.log(
+        `VO generated via ElevenLabs voice=${voiceId} /with-timestamps (${exactWords ? exactWords.length + " exact word timestamps" : "no alignment"}).`
+      );
+      return { ok: true, exactWords, voiceId };
+    } catch (err) {
+      console.warn(`ElevenLabs error (${err.message}) — trying fallback.`);
     }
-    const payload = await res.json();
-    if (!payload.audio_base64) {
-      console.warn("ElevenLabs response missing audio_base64 — falling back to Edge Neural TTS.");
-      return { ok: false, exactWords: null };
-    }
-    fs.writeFileSync(outMp3, Buffer.from(payload.audio_base64, "base64"));
-    const alignment = payload.alignment || payload.normalized_alignment;
-    const exactWords = parseElevenLabsAlignment(alignment);
-    console.log(
-      `VO generated via ElevenLabs /with-timestamps (${exactWords ? exactWords.length + " exact word timestamps" : "no alignment"}).`
-    );
-    return { ok: true, exactWords };
-  } catch (err) {
-    console.warn(`ElevenLabs error (${err.message}) — falling back to free Edge Neural TTS.`);
-    return { ok: false, exactWords: null };
   }
+  return { ok: false, exactWords: null };
 }
 
 function parseVttTimestamp(ts) {
@@ -223,36 +233,44 @@ function parseSubtitleFile(subPath, beats) {
 
 function generateEdgeTtsVo(text, beats, outMp3) {
   const voice = process.env.EDGE_TTS_VOICE || "id-ID-ArdiNeural";
-  const rate = process.env.EDGE_TTS_RATE || "+10%";
-  const pitch = process.env.EDGE_TTS_PITCH || "+1Hz";
+  const rate = process.env.EDGE_TTS_RATE || "+11%";
+  const pitch = process.env.EDGE_TTS_PITCH || "+2Hz";
   const tmpTxt = path.join(os.tmpdir(), "daily-vo-script.txt");
+  const tmpWordsJson = path.join(os.tmpdir(), "daily-vo-words.json");
   const tmpSub = path.join(os.tmpdir(), "daily-vo-subs.srt");
+  const pyHelper = path.join(STUDIO_ROOT, "automation/audio/edge_tts_words.py");
+
   fs.writeFileSync(tmpTxt, text, "utf8");
+  fs.rmSync(tmpWordsJson, { force: true });
   fs.rmSync(tmpSub, { force: true });
 
-  const baseArgs = [
-    "--voice",
-    voice,
-    `--rate=${rate}`,
-    `--pitch=${pitch}`,
-    "--file",
-    tmpTxt,
-    "--write-media",
-    outMp3,
-    "--write-subtitles",
-    tmpSub,
-  ];
-
   try {
-    try {
-      // Newer edge-tts supports exact 1-word-per-cue WordBoundary subtitles
-      execFileSync("edge-tts", [...baseArgs, "--words-in-cue", "1"], { stdio: "inherit" });
-    } catch {
-      execFileSync("edge-tts", baseArgs, { stdio: "inherit" });
+    if (fs.existsSync(pyHelper)) {
+      execFileSync(
+        "python3",
+        [pyHelper, tmpTxt, outMp3, tmpWordsJson, voice, rate, pitch],
+        { stdio: "inherit" }
+      );
+      if (fs.existsSync(tmpWordsJson)) {
+        const exactWords = JSON.parse(fs.readFileSync(tmpWordsJson, "utf8"));
+        if (Array.isArray(exactWords) && exactWords.length > 0) {
+          console.log(
+            `VO generated via Native Indonesian Edge Neural TTS (${voice}, ${exactWords.length} exact WordBoundary timestamps).`
+          );
+          return { ok: true, exactWords };
+        }
+      }
     }
+
+    // CLI fallback if python helper didn't produce JSON
+    execFileSync(
+      "edge-tts",
+      ["--voice", voice, `--rate=${rate}`, `--pitch=${pitch}`, "--file", tmpTxt, "--write-media", outMp3, "--write-subtitles", tmpSub],
+      { stdio: "inherit" }
+    );
     const exactWords = parseSubtitleFile(tmpSub, beats);
     console.log(
-      `VO generated via Edge Neural TTS (${voice}, rate=${rate}, ${exactWords ? exactWords.length + " synced subtitle words" : "no subtitles"}).`
+      `VO generated via Edge Neural TTS CLI (${voice}, rate=${rate}, ${exactWords ? exactWords.length + " synced subtitle words" : "no subtitles"}).`
     );
     return { ok: true, exactWords };
   } catch (err) {
@@ -260,6 +278,7 @@ function generateEdgeTtsVo(text, beats, outMp3) {
     return { ok: false, exactWords: null };
   } finally {
     fs.rmSync(tmpTxt, { force: true });
+    fs.rmSync(tmpWordsJson, { force: true });
     fs.rmSync(tmpSub, { force: true });
   }
 }

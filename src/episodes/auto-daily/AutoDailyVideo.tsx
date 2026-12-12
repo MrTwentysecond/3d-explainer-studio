@@ -1,6 +1,8 @@
 import React, { useLayoutEffect } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
+import { EffectComposer, Bloom, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import {
   AbsoluteFill,
   Audio,
@@ -16,72 +18,170 @@ import { ThreeCanvas } from "@remotion/three";
 import { LightingRig } from "../../shared/LightingRig";
 import { WordCaptions } from "../../shared/WordCaptions";
 import { ArchetypeHeroSwitch, AutoWorldFloor } from "./ArchetypeModels";
-import { ActiveEpisodeConfig } from "./types";
+import { CalloutPinSpec, KitaBedahCalloutPins } from "./CalloutPins";
+import { ActiveEpisodeConfig, ArchetypeId } from "./types";
 import activeEpisodeRaw from "./activeEpisode.json";
 
 export const ACTIVE_EPISODE = activeEpisodeRaw as unknown as ActiveEpisodeConfig;
 
-const AutoCameraController: React.FC<{
+/**
+ * Hard-Cut Multi-Scene Camera Director:
+ * Each beat snaps cleanly to its own tailored camera shot (with snappy whip-zoom-in settle
+ * and kinetic micro-recoil on lightning impact) instead of dull linear orbiting!
+ */
+const MultiSceneCameraDirector: React.FC<{
   frame: number;
-  beatFrames: number[];
+  fps: number;
+  sceneIndex: number;
+  beatStart: number;
+  beatEnd: number;
   isVertical: boolean;
-}> = ({ frame, beatFrames, isVertical }) => {
+  archetype: ArchetypeId;
+}> = ({ frame, fps, sceneIndex, beatStart, beatEnd, isVertical, archetype }) => {
   const { camera } = useThree();
 
   useLayoutEffect(() => {
-    const poses: Array<{ pos: [number, number, number]; target: [number, number, number] }> = [
-      { pos: [5.4, 2.6, 6.2], target: [0, 1.1, 0] }, // Hook
-      { pos: [4.2, 3.4, 5.8], target: [0, 1.1, 0] }, // Scale
-      { pos: [0.8, 2.2, 5.6], target: [0, 1.1, 0] }, // Cutaway front-side
-      { pos: [-3.8, 2.1, 4.8], target: [0, 1.1, 0] }, // Conflict macro
-      { pos: [3.6, 2.0, 4.9], target: [0, 1.1, 0] }, // Resolution reveal
-      { pos: [7.6, 3.6, 8.2], target: [0, 1.1, 0] }, // Closing pull-back
-    ];
+    const isAero = archetype === "aerospace-lightning";
+    // Each scene has an ENTRY pose (snappy whip-zoom start) -> SETTLE/DRIFT pose (kinetic finish)
+    const shots: Array<{
+      startPos: [number, number, number];
+      endPos: [number, number, number];
+      target: [number, number, number];
+      vertPull: number;
+    }> = isAero
+      ? [
+          // Scene 0: Staggered Blender Airliner Assembly + Lightning Hit
+          {
+            startPos: [6.8, 3.6, 8.0],
+            endPos: [5.4, 2.7, 6.2],
+            target: [0.35, 1.35, 0],
+            vertPull: 1.48,
+          },
+          // Scene 1: 3D Thermal Scale Showdown (Sun 5.500°C vs Lightning 30.000°C)
+          {
+            startPos: [0.0, 2.4, 8.4],
+            endPos: [0.5, 2.15, 6.9],
+            target: [0.0, 1.25, 0],
+            vertPull: 1.42,
+          },
+          // Scene 2: Kita Bedah 3-Layer Faraday Material Cross-Section Macro (Blender GLB)
+          {
+            startPos: [4.2, 4.1, 4.9],
+            endPos: [3.2, 3.3, 4.0],
+            target: [0.0, 1.05, 0],
+            vertPull: 1.38,
+          },
+          // Scene 3: Blender Airliner Thick-Walled Cutaway + Protected Fuel Tank
+          {
+            startPos: [3.2, 4.0, 5.8],
+            endPos: [1.4, 3.1, 4.9],
+            target: [0.05, 1.35, 0],
+            vertPull: 1.44,
+          },
+          // Scene 4: Tight Wingtip Macro — Static Wicks Discharging into Sky
+          {
+            startPos: [-2.4, 2.1, 6.8],
+            endPos: [-3.1, 1.85, 5.5],
+            target: [-0.95, 1.15, 3.25],
+            vertPull: 1.28,
+          },
+          // Scene 5: Heroic Re-Assembly Click-Shut & Clear-Sky Orbit
+          {
+            startPos: [5.0, 2.8, 5.8],
+            endPos: [6.8, 3.4, 7.4],
+            target: [0.1, 1.25, 0],
+            vertPull: 1.48,
+          },
+        ]
+      : [
+          { startPos: [6.4, 3.4, 7.2], endPos: [5.2, 2.8, 6.0], target: [0, 1.1, 0], vertPull: 1.45 },
+          { startPos: [4.8, 3.8, 6.0], endPos: [3.8, 3.2, 5.2], target: [0, 1.15, 0], vertPull: 1.42 },
+          { startPos: [2.8, 3.6, 5.4], endPos: [1.6, 3.0, 4.6], target: [0, 1.25, 0], vertPull: 1.38 },
+          { startPos: [-3.2, 2.6, 5.0], endPos: [-2.2, 2.2, 4.2], target: [0, 1.05, 0], vertPull: 1.38 },
+          { startPos: [3.8, 2.4, 5.0], endPos: [2.8, 2.0, 4.3], target: [0, 1.05, 0], vertPull: 1.38 },
+          { startPos: [5.2, 2.9, 5.8], endPos: [6.6, 3.5, 7.0], target: [0, 1.1, 0], vertPull: 1.48 },
+        ];
 
-    let seg = 0;
-    for (let i = 0; i < 5; i++) {
-      if (frame >= beatFrames[i] && frame <= beatFrames[i + 1]) {
-        seg = i;
-        break;
-      }
-      if (frame > beatFrames[5]) seg = 5;
-    }
+    const shot = shots[Math.min(sceneIndex, shots.length - 1)];
+    const localF = Math.max(0, frame - beatStart);
+    const beatDur = Math.max(30, beatEnd - beatStart);
 
-    const f0 = beatFrames[seg] ?? 0;
-    const f1 = beatFrames[seg + 1] ?? f0 + 180;
-    const a = poses[seg];
-    const b = poses[Math.min(seg + 1, poses.length - 1)];
-
-    const t = interpolate(frame, [f0, f1], [0, 1], {
-      easing: Easing.inOut(Easing.cubic),
+    // Snappy whip-ease-out in first 0.55s followed by smooth kinetic drift (never stiff/linear!)
+    const whip = interpolate(localF, [0, Math.round(fps * 0.55)], [0, 0.52], {
+      easing: Easing.out(Easing.cubic),
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
+    const drift = interpolate(localF, [Math.round(fps * 0.55), beatDur], [0, 0.48], {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const progress = whip + drift;
 
-    const target = new THREE.Vector3(
-      THREE.MathUtils.lerp(a.target[0], b.target[0], t),
-      THREE.MathUtils.lerp(a.target[1], b.target[1], t),
-      THREE.MathUtils.lerp(a.target[2], b.target[2], t)
-    );
+    // Impact micro-recoil right when lightning bolt strikes in Scene 0 (frame ~40..68 @30fps)
+    const strikeRecoil =
+      isAero && sceneIndex === 0 && localF > 38 && localF < 64
+        ? Math.sin(localF * 2.6) * Math.exp(-(localF - 38) * 0.12) * 0.14
+        : 0;
+
+    const target = new THREE.Vector3(...shot.target);
     const pos = new THREE.Vector3(
-      THREE.MathUtils.lerp(a.pos[0], b.pos[0], t),
-      THREE.MathUtils.lerp(a.pos[1], b.pos[1], t),
-      THREE.MathUtils.lerp(a.pos[2], b.pos[2], t)
+      THREE.MathUtils.lerp(shot.startPos[0], shot.endPos[0], progress) + strikeRecoil,
+      THREE.MathUtils.lerp(shot.startPos[1], shot.endPos[1], progress) + Math.abs(strikeRecoil) * 0.5,
+      THREE.MathUtils.lerp(shot.startPos[2], shot.endPos[2], progress)
     );
 
     if (isVertical) {
-      const offset = pos.clone().sub(target).multiplyScalar(1.58);
+      const offset = pos.clone().sub(target).multiplyScalar(shot.vertPull);
       pos.copy(target).add(offset);
     }
-    pos.y = Math.max(pos.y, -1.6);
+    pos.y = Math.max(pos.y, -1.0);
 
     camera.position.copy(pos);
     camera.lookAt(target);
     camera.updateMatrixWorld();
-  }, [camera, frame, beatFrames, isVertical]);
+  }, [camera, frame, fps, sceneIndex, beatStart, beatEnd, isVertical, archetype]);
 
   return null;
 };
+
+/**
+ * Kita Bedah Numbered Anatomy Callout Pin Configurations per Scene (Ep 2 Aerospace + Generic Fallback).
+ */
+function getSceneCalloutPins(archetype: ArchetypeId, sceneIndex: number): CalloutPinSpec[] {
+  if (archetype === "aerospace-lightning") {
+    switch (sceneIndex) {
+      case 0:
+        return [
+          { num: 1, label: "Sambaran Hidung", sub: "Radar Radome", xPct: 72, yPct: 43, delayFrames: 42, align: "right" },
+        ];
+      case 1:
+        return [
+          { num: 1, label: "Matahari", sub: "5.500°C", xPct: 26, yPct: 58, delayFrames: 14, align: "left" },
+          { num: 2, label: "Petir 200.000 A", sub: "30.000°C (5×!)", xPct: 74, yPct: 33, delayFrames: 26, align: "right" },
+        ];
+      case 2:
+        return [
+          { num: 1, label: "Kulit Aluminium", sub: "Penghantar Luar", xPct: 68, yPct: 34, delayFrames: 14, align: "right" },
+          { num: 2, label: "Jaring Tembaga", sub: "Sangkar Faraday", xPct: 26, yPct: 48, delayFrames: 26, align: "left" },
+          { num: 3, label: "Kabin Dalam", sub: "0 Volt • Aman", xPct: 68, yPct: 62, delayFrames: 38, align: "right" },
+        ];
+      case 3:
+        return [
+          { num: 1, label: "Arus di Kulit Luar", sub: "Mengelilingi Kabin", xPct: 30, yPct: 35, delayFrames: 16, align: "left" },
+          { num: 2, label: "Tangki BBM", sub: "Nol Percikan!", xPct: 68, yPct: 57, delayFrames: 30, align: "right" },
+        ];
+      case 4:
+        return [
+          { num: 1, label: "Static Wicks", sub: "Buang Listrik ke Udara", xPct: 32, yPct: 56, delayFrames: 14, align: "left" },
+        ];
+      default:
+        return [];
+    }
+  }
+  return [];
+}
 
 export const AutoDailyExplainerVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -98,21 +198,31 @@ export const AutoDailyExplainerVideo: React.FC = () => {
     if (frame >= bf[i]) sceneIndex = i;
   }
 
+  const beatStart = bf[sceneIndex] ?? 0;
+  const beatEnd = bf[sceneIndex + 1] ?? durationInFrames;
+  const beatLocalFrame = Math.max(0, frame - beatStart);
+  const beatLocalFrame60 = (beatLocalFrame / fps) * 60;
+
   const hudKeys = ["hook", "scale", "cutaway", "conflict", "resolution", "closing"] as const;
   const [hudLabel, hudValue] = ep.hud[hudKeys[sceneIndex]];
-  const beatStart = bf[sceneIndex] ?? 0;
 
   const hudEnter = spring({
-    frame: Math.max(0, frame - beatStart),
+    frame: beatLocalFrame,
     fps,
-    config: { damping: 16, stiffness: 180 },
+    config: { damping: 13, stiffness: 230 },
   });
 
-  // Smooth X-Ray Cutaway active across Scenes 3, 4, and start of 5
+  // Subtle snappy 3-frame hard-cut flash pulse on scene transitions (Beats 1..5)
+  const cutFlashOpacity =
+    sceneIndex > 0 && beatLocalFrame < 5
+      ? interpolate(beatLocalFrame, [0, 4], [0.22, 0], { extrapolateRight: "clamp" })
+      : 0;
+
+  // Smooth Cutaway for non-aerospace archetypes
   const cutaway = interpolate(
     frame,
-    [bf[2], bf[2] + 24, bf[4] + 45, bf[5] + 20],
-    [0, 1, 0.9, 0],
+    [bf[2] - 8, bf[2] + 22, bf[5] - 12, bf[5] + 18],
+    [0, 1, 1, 0],
     {
       easing: Easing.inOut(Easing.cubic),
       extrapolateLeft: "clamp",
@@ -120,103 +230,177 @@ export const AutoDailyExplainerVideo: React.FC = () => {
     }
   );
 
-  // Peak mechanical / physics action intensity during Scenes 4 & 5
   const actionIntensity = interpolate(
     frame,
-    [bf[0], bf[1], bf[3], bf[4], bf[5]],
-    [0.4, 0.25, 1.0, 0.85, 0.2],
+    [bf[0], bf[1], bf[2], bf[3], bf[4], bf[5]],
+    [0.6, 0.75, 0.85, 1.0, 0.92, 0.3],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
   const masterOpacity = interpolate(
     frame,
-    [0, 12, durationInFrames - 15, durationInFrames],
+    [0, 8, durationInFrames - 10, durationInFrames],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
+  // Use crisp Kita Bedah warm-studio lighting on Scene 1 (Thermal) & Scene 2 (Material Macro)
+  const activeLightingPreset =
+    ep.archetype === "aerospace-lightning" && (sceneIndex === 1 || sceneIndex === 2)
+      ? "overcast-industrial"
+      : ep.lightingPreset;
+
+  const activePins = getSceneCalloutPins(ep.archetype, sceneIndex);
+
+  const bracketSize = Math.round(28 * uiScale);
+  const bracketPadX = Math.round(42 * uiScale);
+  const bracketTop = Math.round(height * (isVertical ? 0.175 : 0.14));
+  const bracketBottom = Math.round(height * (isVertical ? 0.285 : 0.15));
+  const bracketStroke = `${Math.max(2, Math.round(3 * uiScale))}px solid rgba(15, 23, 42, 0.38)`;
+
   return (
-    <AbsoluteFill style={{ backgroundColor: "#061320" }}>
+    <AbsoluteFill style={{ backgroundColor: "#dce8f5" }}>
       <AbsoluteFill style={{ opacity: masterOpacity }}>
         <ThreeCanvas
           width={width}
           height={height}
           shadows
           dpr={1}
-          gl={{ antialias: false, preserveDrawingBuffer: true }}
-          camera={{ fov: isVertical ? 46 : 38, near: 0.1, far: 300 }}
+          gl={{ antialias: true, preserveDrawingBuffer: true }}
+          camera={{ fov: isVertical ? 45 : 37, near: 0.1, far: 260 }}
         >
-          <LightingRig preset={ep.lightingPreset} />
-          <AutoCameraController frame={frame} beatFrames={bf} isVertical={isVertical} />
-          <AutoWorldFloor accentColor={ep.accentColor} frame60={frame60} />
+          <LightingRig preset={activeLightingPreset} shadowMapSize={1024} />
+          <MultiSceneCameraDirector
+            frame={frame}
+            fps={fps}
+            sceneIndex={sceneIndex}
+            beatStart={beatStart}
+            beatEnd={beatEnd}
+            isVertical={isVertical}
+            archetype={ep.archetype}
+          />
+          <AutoWorldFloor
+            accentColor={ep.accentColor}
+            frame60={frame60}
+            archetype={ep.archetype}
+            sceneIndex={sceneIndex}
+          />
           <ArchetypeHeroSwitch
             archetype={ep.archetype}
             frame60={frame60}
             sceneIndex={sceneIndex}
+            beatLocalFrame60={beatLocalFrame60}
             cutaway={cutaway}
             actionIntensity={actionIntensity}
             accentColor={ep.accentColor}
           />
+          {/* Three.js Pro Postprocessing: Selective HDR Bloom on lightning/sparks + ACES Filmic ToneMapping */}
+          <EffectComposer multisampling={0}>
+            <Bloom
+              intensity={0.55}
+              luminanceThreshold={1.15}
+              luminanceSmoothing={0.25}
+              mipmapBlur
+            />
+            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          </EffectComposer>
         </ThreeCanvas>
 
-        {/* Subtle Cinematic Vignette */}
+        {/* Subtle Editorial Edge Vignette */}
         <AbsoluteFill
           style={{
             background:
-              "radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 48%, rgba(2,10,20,0.68) 100%)",
+              "radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 62%, rgba(15,23,42,0.2) 100%)",
             pointerEvents: "none",
           }}
         />
 
-        {/* Top Engineering HUD Pill */}
+        {/* Snappy Hard-Cut White Flash Pulse */}
+        {cutFlashOpacity > 0.01 && (
+          <AbsoluteFill
+            style={{
+              backgroundColor: "#ffffff",
+              opacity: cutFlashOpacity,
+              pointerEvents: "none",
+            }}
+          />
+        )}
+
+        {/* Kita Bedah Lab Viewfinder Corner Brackets */}
+        <div style={{ position: "absolute", top: bracketTop, left: bracketPadX, width: bracketSize, height: bracketSize, borderTop: bracketStroke, borderLeft: bracketStroke, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", top: bracketTop, right: bracketPadX, width: bracketSize, height: bracketSize, borderTop: bracketStroke, borderRight: bracketStroke, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: bracketBottom, left: bracketPadX, width: bracketSize, height: bracketSize, borderBottom: bracketStroke, borderLeft: bracketStroke, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: bracketBottom, right: bracketPadX, width: bracketSize, height: bracketSize, borderBottom: bracketStroke, borderRight: bracketStroke, pointerEvents: "none" }} />
+
+        {/* Kita Bedah Interactive-Style Numbered Callout Pins (1, 2, 3) */}
+        <KitaBedahCalloutPins pins={activePins} beatStartFrame={beatStart} />
+
+        {/* Top Kita Bedah Numbered Anatomy Header Pill */}
         <div
           style={{
             position: "absolute",
-            top: isVertical ? "9%" : "6%",
+            top: isVertical ? "8.2%" : "5.5%",
             left: "50%",
             transform: `translateX(-50%) translateY(${(1 - hudEnter) * -18 * uiScale}px) scale(${0.92 + hudEnter * 0.08})`,
             opacity: hudEnter,
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            gap: Math.round(6 * uiScale),
-            padding: `${Math.round(14 * uiScale)}px ${Math.round(28 * uiScale)}px`,
-            borderRadius: Math.round(18 * uiScale),
-            background: "rgba(4, 15, 28, 0.82)",
-            border: `1.5px solid ${ep.accentColor}99`,
-            boxShadow: `0 10px 30px rgba(0,0,0,0.5), 0 0 22px ${ep.accentColor}33`,
+            gap: Math.round(16 * uiScale),
+            padding: `${Math.round(12 * uiScale)}px ${Math.round(24 * uiScale)}px ${Math.round(12 * uiScale)}px ${Math.round(14 * uiScale)}px`,
+            borderRadius: Math.round(16 * uiScale),
+            background: "rgba(15, 23, 42, 0.92)",
+            border: "2px solid rgba(250, 204, 21, 0.78)",
+            boxShadow: "0 10px 28px rgba(15, 23, 42, 0.35)",
             fontFamily: "Inter, system-ui, sans-serif",
             pointerEvents: "none",
             whiteSpace: "nowrap",
           }}
         >
-          <span
+          <div
             style={{
-              fontSize: Math.round((isVertical ? 22 : 18) * uiScale),
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              color: "#94a3b8",
-            }}
-          >
-            {hudLabel}
-          </span>
-          <span
-            style={{
-              fontSize: Math.round((isVertical ? 33 : 28) * uiScale),
+              width: Math.round(48 * uiScale),
+              height: Math.round(48 * uiScale),
+              borderRadius: Math.round(12 * uiScale),
+              background: "#facc15",
+              color: "#0f172a",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               fontWeight: 900,
-              color: ep.accentColor,
-              textShadow: "0 2px 10px rgba(0,0,0,0.7)",
+              fontSize: Math.round(24 * uiScale),
+              flexShrink: 0,
             }}
           >
-            {hudValue}
-          </span>
+            {String(sceneIndex + 1).padStart(2, "0")}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: Math.round(2 * uiScale) }}>
+            <span
+              style={{
+                fontSize: Math.round((isVertical ? 19 : 16) * uiScale),
+                fontWeight: 700,
+                letterSpacing: "0.12em",
+                color: "#cbd5e1",
+              }}
+            >
+              {hudLabel}
+            </span>
+            <span
+              style={{
+                fontSize: Math.round((isVertical ? 30 : 25) * uiScale),
+                fontWeight: 900,
+                color: "#facc15",
+              }}
+            >
+              {hudValue}
+            </span>
+          </div>
         </div>
 
-        {/* Word-Synced High-Contrast Captions */}
-        <WordCaptions words={ep.words} accentColor={ep.accentColor} />
+        {/* Millisecond-Synced Word Captions */}
+        <WordCaptions words={ep.words} accentColor="#facc15" />
       </AbsoluteFill>
 
-      {/* Audio Mix (VO + Ducked BGM + Transition SFX) */}
+      {/* === PRO AUDIO MIX: NATIVE INDONESIAN VO + DUCKED BGM + 18 TIMED MICRO-SFX CUES === */}
       {ep.hasVoAudio && ep.voAudioRelPath && (
         <Audio src={staticFile(ep.voAudioRelPath)} volume={1.0} />
       )}
@@ -224,31 +408,65 @@ export const AutoDailyExplainerVideo: React.FC = () => {
         <Audio
           src={staticFile(ep.bgmAudioRelPath)}
           volume={(f) =>
-            interpolate(f, [0, 20, durationInFrames - 25, durationInFrames], [0, 0.22, 0.22, 0], {
+            interpolate(f, [0, 18, durationInFrames - 24, durationInFrames], [0, 0.17, 0.17, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             })
           }
         />
       )}
-      <Sequence from={0} durationInFrames={75}>
-        <Audio
-          src={staticFile("episodes/submarine-implosion/audio/sfx/sfx-hook-boom.wav")}
-          volume={0.38}
-        />
+
+      {/* 5 Tactile Part-Snap Clicks during Staggered Opening Assembly */}
+      {[4, 11, 18, 25, 32].map((fStart, i) => (
+        <Sequence key={`snap-${i}`} from={fStart} durationInFrames={8}>
+          <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.34} />
+        </Sequence>
+      ))}
+
+      {/* Lightning Strike Electric Zap on Nose (Scene 0) */}
+      <Sequence from={39} durationInFrames={24}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.44} />
       </Sequence>
-      <Sequence from={Math.max(1, bf[2])} durationInFrames={55}>
-        <Audio
-          src={staticFile("episodes/submarine-implosion/audio/sfx/sfx-xray-whoosh.wav")}
-          volume={0.34}
-        />
+
+      {/* 5 Crisp Whip-Whoosh Cues on Every Scene Hard-Cut */}
+      {[1, 2, 3, 4, 5].map((bi) => (
+        <Sequence key={`whoosh-${bi}`} from={Math.max(1, bf[bi] - 2)} durationInFrames={14}>
+          <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
+        </Sequence>
+      ))}
+
+      {/* Scene 1: Thermal Boom (200.000A vs Sun) */}
+      <Sequence from={Math.max(1, bf[1] + 4)} durationInFrames={22}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.42} />
       </Sequence>
-      <Sequence from={Math.max(1, bf[4])} durationInFrames={70}>
-        <Audio
-          src={staticFile("episodes/submarine-implosion/audio/sfx/sfx-titanium-chime.wav")}
-          volume={0.34}
-        />
+
+      {/* Scene 2 & 3: Hydraulic Cutaway Slide-Open */}
+      <Sequence from={Math.max(1, bf[2] + 5)} durationInFrames={20}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.38} />
       </Sequence>
+      <Sequence from={Math.max(1, bf[3] + 4)} durationInFrames={20}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.36} />
+      </Sequence>
+
+      {/* Scene 4: Static Wicks Electric Corona Discharge Zap */}
+      <Sequence from={Math.max(1, bf[4] + 8)} durationInFrames={24}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.4} />
+      </Sequence>
+
+      {/* Scene 5: Satisfying Pneumatic Lock-Close + Safe Shield Chime */}
+      <Sequence from={Math.max(1, bf[5] + 4)} durationInFrames={16}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.4} />
+      </Sequence>
+      <Sequence from={Math.max(1, bf[5] + 18)} durationInFrames={25}>
+        <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.34} />
+      </Sequence>
+
+      {/* Kita Bedah Callout Pin Pop Micro-SFX */}
+      {[bf[1] + 14, bf[1] + 26, bf[2] + 14, bf[2] + 26, bf[3] + 16, bf[4] + 14].map((pf, idx) => (
+        <Sequence key={`pin-${idx}`} from={Math.max(1, pf)} durationInFrames={8}>
+          <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.32} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

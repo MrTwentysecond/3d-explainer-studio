@@ -13,12 +13,16 @@
   "dependencies": {
     "@react-three/drei": "^9.117.3",
     "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.19.1",
     "@remotion/cli": "^4.0.240",
     "@remotion/three": "^4.0.240",
+    "@remotion/transitions": "^4.0.549",
+    "postprocessing": "^6.39.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.240",
-    "three": "^0.170.0"
+    "three": "^0.170.0",
+    "three-bvh-csg": "^0.0.17"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
