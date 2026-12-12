@@ -22,14 +22,30 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   const frame60 = (rawFrame / fps) * 60;
   const uiScale = isVertical ? width / 1080 : width / 1920;
 
-  // Group into chunks of 3 words
+  // Group into chunks of up to 3 words, breaking cleanly on sentence ends or natural pauses (>0.45s)
   const chunks: CaptionWord[][] = [];
-  for (let i = 0; i < words.length; i += 3) {
-    chunks.push(words.slice(i, i + 3));
+  let curChunk: CaptionWord[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (curChunk.length > 0) {
+      const prev = curChunk[curChunk.length - 1];
+      const gapFrames60 = w.startFrame - prev.endFrame;
+      if (gapFrames60 > 27) {
+        chunks.push(curChunk);
+        curChunk = [];
+      }
+    }
+    curChunk.push(w);
+    const endsSentence = /[.!?]$/.test(w.word);
+    if (curChunk.length >= 3 || endsSentence) {
+      chunks.push(curChunk);
+      curChunk = [];
+    }
   }
+  if (curChunk.length > 0) chunks.push(curChunk);
 
   const activeChunk = chunks.find(
-    (c) => frame60 >= c[0].startFrame && frame60 <= c[c.length - 1].endFrame
+    (c) => frame60 >= c[0].startFrame - 2 && frame60 <= c[c.length - 1].endFrame + 4
   );
   if (!activeChunk) return null;
 
@@ -54,7 +70,9 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
       }}
     >
       {activeChunk.map((item, idx) => {
-        const isActive = frame60 >= item.startFrame && frame60 <= item.endFrame;
+        const nextWord = activeChunk[idx + 1];
+        const wordEndWindow = nextWord ? nextWord.startFrame : item.endFrame + 4;
+        const isActive = frame60 >= item.startFrame - 1 && frame60 < wordEndWindow;
         const pop = isActive
           ? spring({
               frame: Math.max(0, Math.round(((frame60 - item.startFrame) / 60) * fps)),

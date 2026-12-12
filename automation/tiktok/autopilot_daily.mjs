@@ -4,9 +4,11 @@
  *
  * Runs every day on GitHub Actions (18:00 WIB / 11:00 UTC):
  *   1. Picks the next "pending" episode from automation/tiktok/topics.json
- *   2. Synthesizes natural Indonesian VO via ElevenLabs (if ELEVENLABS_API_KEY is set)
- *      with automatic 100% FREE fallback to Microsoft Edge Neural TTS (id-ID-ArdiNeural)
- *   3. Trims silence & normalizes VO via ffmpeg, computes exact 30 FPS beat & word timings
+ *   2. Synthesizes natural conversational Indonesian VO with EXACT millisecond word timestamps:
+ *      - Primary: ElevenLabs /with-timestamps (character-level acoustic alignment)
+ *      - Fallback (100% free): Microsoft Edge Neural TTS (--write-subtitles WebVTT alignment)
+ *   3. Normalizes VO loudness via ffmpeg WITHOUT destructive middle silence-cutting
+ *      (scaling timestamps mathematically by 1/atempo so audio & text stay 100% locked in sync)
  *   4. Writes src/episodes/auto-daily/activeEpisode.json
  *   5. Renders the 720x1280 @ 30 FPS Three.js + Remotion MP4 into /tmp/daily-out/<slug>.mp4
  *   6. Uploads directly to Official TikTok Content Posting API v2 (inbox or direct)
@@ -38,19 +40,79 @@ function loadJson(p, fallback) {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : fallback;
 }
 
+/**
+ * Reconstruct exact word-level timestamps from ElevenLabs character alignment.
+ * Beats are joined by "\n", allowing exact beatIndex tracking for 3D scene cues.
+ */
+function parseElevenLabsAlignment(alignment) {
+  if (
+    !alignment ||
+    !Array.isArray(alignment.characters) ||
+    !Array.isArray(alignment.character_start_times_seconds) ||
+    !Array.isArray(alignment.character_end_times_seconds)
+  ) {
+    return null;
+  }
+
+  const chars = alignment.characters;
+  const starts = alignment.character_start_times_seconds;
+  const ends = alignment.character_end_times_seconds;
+  const words = [];
+
+  let curWord = "";
+  let curStart = -1;
+  let curEnd = -1;
+  let beatIndex = 0;
+
+  const flush = () => {
+    if (curWord.length > 0 && curStart >= 0) {
+      words.push({
+        word: curWord,
+        startSec: curStart,
+        endSec: Math.max(curStart + 0.04, curEnd),
+        beatIndex,
+      });
+    }
+    curWord = "";
+    curStart = -1;
+    curEnd = -1;
+  };
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === "\n") {
+      flush();
+      beatIndex++;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      flush();
+      continue;
+    }
+    if (curWord.length === 0) {
+      curStart = starts[i];
+    }
+    curWord += ch;
+    curEnd = ends[i];
+  }
+  flush();
+
+  return words.length > 0 ? words : null;
+}
+
 async function generateElevenLabsVo(text, outMp3) {
   const apiKey = process.env.ELEVENLABS_API_KEY;
-  if (!apiKey) return false;
+  if (!apiKey) return { ok: false, exactWords: null };
   const voiceId = process.env.ELEVENLABS_VOICE_ID || "CwhRBWXzGAHq8TQ4Fs17"; // Roger resonant narrator
   try {
     const res = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
       {
         method: "POST",
         headers: {
           "xi-api-key": apiKey,
           "Content-Type": "application/json",
-          Accept: "audio/mpeg",
+          Accept: "application/json",
         },
         body: JSON.stringify({
           text,
@@ -66,51 +128,157 @@ async function generateElevenLabsVo(text, outMp3) {
     );
     if (!res.ok) {
       console.warn(`ElevenLabs HTTP ${res.status} — falling back to free Edge Neural TTS.`);
-      return false;
+      return { ok: false, exactWords: null };
     }
-    fs.writeFileSync(outMp3, Buffer.from(await res.arrayBuffer()));
-    console.log("VO generated via ElevenLabs (eleven_multilingual_v2, conversational preset).");
-    return true;
+    const payload = await res.json();
+    if (!payload.audio_base64) {
+      console.warn("ElevenLabs response missing audio_base64 — falling back to Edge Neural TTS.");
+      return { ok: false, exactWords: null };
+    }
+    fs.writeFileSync(outMp3, Buffer.from(payload.audio_base64, "base64"));
+    const alignment = payload.alignment || payload.normalized_alignment;
+    const exactWords = parseElevenLabsAlignment(alignment);
+    console.log(
+      `VO generated via ElevenLabs /with-timestamps (${exactWords ? exactWords.length + " exact word timestamps" : "no alignment"}).`
+    );
+    return { ok: true, exactWords };
   } catch (err) {
     console.warn(`ElevenLabs error (${err.message}) — falling back to free Edge Neural TTS.`);
-    return false;
+    return { ok: false, exactWords: null };
   }
 }
 
-function generateEdgeTtsVo(text, outMp3) {
+function parseVttTimestamp(ts) {
+  const clean = ts.trim().replace(",", ".");
+  const parts = clean.split(":").map(Number);
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return Number(clean) || 0;
+}
+
+/**
+ * Parse WebVTT/SRT subtitle cues generated by edge-tts into exact word timings.
+ * Supports both 1-word-per-cue and multi-word phrase cues.
+ */
+function parseSubtitleFile(subPath, beats) {
+  if (!fs.existsSync(subPath)) return null;
+  const raw = fs.readFileSync(subPath, "utf8").replace(/\r\n/g, "\n");
+  const blocks = raw.split(/\n{2,}/);
+  const rawWords = [];
+
+  for (const block of blocks) {
+    const lines = block
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const timeIdx = lines.findIndex((l) => l.includes("-->"));
+    if (timeIdx === -1) continue;
+    const [startStr, endStr] = lines[timeIdx].split("-->");
+    const cueStart = parseVttTimestamp(startStr);
+    const cueEnd = Math.max(cueStart + 0.05, parseVttTimestamp(endStr.split(" ")[0]));
+    const cueText = lines
+      .slice(timeIdx + 1)
+      .join(" ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cueText) continue;
+
+    const cueWords = cueText.split(" ").filter(Boolean);
+    if (cueWords.length === 1) {
+      rawWords.push({ word: cueWords[0], startSec: cueStart, endSec: cueEnd });
+    } else {
+      const weights = cueWords.map((w) => Math.max(2, w.replace(/[^a-zA-Z0-9]/g, "").length));
+      const total = weights.reduce((a, b) => a + b, 0);
+      let cursor = cueStart;
+      for (let i = 0; i < cueWords.length; i++) {
+        const dur = (weights[i] / total) * (cueEnd - cueStart);
+        rawWords.push({
+          word: cueWords[i],
+          startSec: cursor,
+          endSec: Math.min(cueEnd, cursor + dur),
+        });
+        cursor += dur;
+      }
+    }
+  }
+
+  if (rawWords.length === 0) return null;
+
+  // Map words to beatIndex proportionally by beat word count so 3D scene cues match spoken beats
+  const beatCounts = beats.map((b) => b.trim().split(/\s+/).filter(Boolean).length);
+  const totalExpected = beatCounts.reduce((a, b) => a + b, 0) || 1;
+  let runningExpected = 0;
+  const beatThresholds = beatCounts.map((c) => {
+    runningExpected += c;
+    return (runningExpected / totalExpected) * rawWords.length;
+  });
+
+  return rawWords.map((item, idx) => {
+    let beatIndex = beatThresholds.findIndex((th) => idx < th);
+    if (beatIndex === -1) beatIndex = beats.length - 1;
+    return { ...item, beatIndex };
+  });
+}
+
+function generateEdgeTtsVo(text, beats, outMp3) {
   const voice = process.env.EDGE_TTS_VOICE || "id-ID-ArdiNeural";
   const rate = process.env.EDGE_TTS_RATE || "+10%";
   const pitch = process.env.EDGE_TTS_PITCH || "+1Hz";
   const tmpTxt = path.join(os.tmpdir(), "daily-vo-script.txt");
+  const tmpSub = path.join(os.tmpdir(), "daily-vo-subs.srt");
   fs.writeFileSync(tmpTxt, text, "utf8");
+  fs.rmSync(tmpSub, { force: true });
+
+  const baseArgs = [
+    "--voice",
+    voice,
+    `--rate=${rate}`,
+    `--pitch=${pitch}`,
+    "--file",
+    tmpTxt,
+    "--write-media",
+    outMp3,
+    "--write-subtitles",
+    tmpSub,
+  ];
+
   try {
-    execFileSync(
-      "edge-tts",
-      ["--voice", voice, `--rate=${rate}`, `--pitch=${pitch}`, "--file", tmpTxt, "--write-media", outMp3],
-      { stdio: "inherit" }
+    try {
+      // Newer edge-tts supports exact 1-word-per-cue WordBoundary subtitles
+      execFileSync("edge-tts", [...baseArgs, "--words-in-cue", "1"], { stdio: "inherit" });
+    } catch {
+      execFileSync("edge-tts", baseArgs, { stdio: "inherit" });
+    }
+    const exactWords = parseSubtitleFile(tmpSub, beats);
+    console.log(
+      `VO generated via Edge Neural TTS (${voice}, rate=${rate}, ${exactWords ? exactWords.length + " synced subtitle words" : "no subtitles"}).`
     );
-    console.log(`VO generated via free Edge Neural TTS (${voice}, rate=${rate}, pitch=${pitch}).`);
-    return true;
+    return { ok: true, exactWords };
   } catch (err) {
     console.warn(`edge-tts unavailable (${err.message}).`);
-    return false;
+    return { ok: false, exactWords: null };
   } finally {
     fs.rmSync(tmpTxt, { force: true });
+    fs.rmSync(tmpSub, { force: true });
   }
 }
 
-function trimVoAudio(rawPath, cleanWavPath, speedMultiplier = 1.0) {
-  const filters = [
-    "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-38dB:stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB",
-  ];
+function normalizeVoAudio(rawPath, cleanWavPath, { speedMultiplier = 1.0, trimSilence = false } = {}) {
+  const filters = [];
+  if (trimSilence) {
+    filters.push(
+      "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-38dB:stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB"
+    );
+  }
   if (speedMultiplier !== 1.0) {
     filters.push(`atempo=${speedMultiplier}`);
   }
   filters.push("loudnorm=I=-16:TP=-1.5:LRA=11");
-  const filter = filters.join(",");
+
   execFileSync(
     "ffmpeg",
-    ["-y", "-v", "error", "-i", rawPath, "-af", filter, "-ar", "48000", "-ac", "1", cleanWavPath],
+    ["-y", "-v", "error", "-i", rawPath, "-af", filters.join(","), "-ar", "48000", "-ac", "1", cleanWavPath],
     { stdio: "inherit" }
   );
   const durRaw = execFileSync(
@@ -129,7 +297,43 @@ function trimVoAudio(rawPath, cleanWavPath, speedMultiplier = 1.0) {
   return Number(durRaw);
 }
 
-function computeTimings(beats, durationSec, fps) {
+function computeTimings(beats, durationSec, fps, exactWords = null, speedMultiplier = 1.0) {
+  const durationInFrames = Math.ceil(durationSec * fps) + Math.round(fps * 0.45);
+
+  // Path A: True acoustic millisecond-synced timestamps (ElevenLabs alignment or Edge TTS subtitles)
+  if (Array.isArray(exactWords) && exactWords.length > 0) {
+    const words = exactWords.map((item) => {
+      const startSec = Math.max(0, item.startSec / speedMultiplier);
+      const endSec = Math.min(durationSec, Math.max(startSec + 0.04, item.endSec / speedMultiplier));
+      const startFrame = Math.round(startSec * 60);
+      const endFrame = Math.max(startFrame + 2, Math.round(endSec * 60));
+      return {
+        word: item.word,
+        startFrame,
+        endFrame,
+        beatIndex: item.beatIndex,
+      };
+    });
+
+    // Derive exact 6 beat scene boundaries directly from spoken beat transitions
+    const beatFrames = [0];
+    for (let b = 0; b < beats.length; b++) {
+      const beatWords = words.filter((w) => w.beatIndex === b);
+      if (beatWords.length > 0) {
+        const last = beatWords[beatWords.length - 1];
+        beatFrames.push(Math.max(beatFrames[beatFrames.length - 1] + 15, Math.round((last.endFrame / 60) * fps)));
+      } else {
+        const fallbackSec = ((b + 1) / beats.length) * durationSec;
+        beatFrames.push(Math.round(fallbackSec * fps));
+      }
+    }
+    beatFrames[beatFrames.length - 1] = durationInFrames;
+
+    const cleanWords = words.map(({ word, startFrame, endFrame }) => ({ word, startFrame, endFrame }));
+    return { words: cleanWords, beatFrames, durationInFrames, syncMode: "acoustic-exact" };
+  }
+
+  // Path B: Weighted fallback estimator (used only if no TTS engine is available)
   const allWords = beats
     .join(" ")
     .replace(/\s+/g, " ")
@@ -145,7 +349,6 @@ function computeTimings(beats, durationSec, fps) {
   const totalWeight = weights.reduce((a, b) => a + b, 0);
 
   let cursor = 0;
-  // Caption words always indexed at 60 FPS reference timeline (for WordCaptions.tsx)
   const words = allWords.map((word, idx) => {
     const dur = (weights[idx] / totalWeight) * durationSec;
     const startSec = cursor;
@@ -158,7 +361,6 @@ function computeTimings(beats, durationSec, fps) {
     };
   });
 
-  // Compute exact 6 beat boundaries in composition FPS (30 FPS)
   const beatFrames = [0];
   let wordCursor = 0;
   for (let b = 0; b < beats.length; b++) {
@@ -168,10 +370,9 @@ function computeTimings(beats, durationSec, fps) {
     const sec = lastWord ? lastWord.endFrame / 60 : durationSec;
     beatFrames.push(Math.round(sec * fps));
   }
-  const durationInFrames = Math.ceil(durationSec * fps) + Math.round(fps * 0.5);
   beatFrames[beatFrames.length - 1] = durationInFrames;
 
-  return { words, beatFrames, durationInFrames };
+  return { words, beatFrames, durationInFrames, syncMode: "estimated" };
 }
 
 async function main() {
@@ -197,19 +398,30 @@ async function main() {
   const cleanWav = path.join(AUTO_AUDIO_DIR, "vo-clean.wav");
 
   let voSource = "";
-  let hasVo = await generateElevenLabsVo(fullScript, rawMp3);
-  if (hasVo) {
+  let exactWords = null;
+  let hasVo = false;
+
+  const elRes = await generateElevenLabsVo(fullScript, rawMp3);
+  if (elRes.ok) {
+    hasVo = true;
     voSource = "elevenlabs";
+    exactWords = elRes.exactWords;
   } else {
-    hasVo = generateEdgeTtsVo(fullScript, rawMp3);
-    if (hasVo) voSource = "edge-tts";
+    const edgeRes = generateEdgeTtsVo(fullScript, ep.beats, rawMp3);
+    if (edgeRes.ok) {
+      hasVo = true;
+      voSource = "edge-tts";
+      exactWords = edgeRes.exactWords;
+    }
   }
 
-  let durationSec = 48;
+  const speedMultiplier = voSource === "elevenlabs" ? 1.06 : 1.0;
+  let durationSec = 44;
   if (hasVo && fs.existsSync(rawMp3)) {
-    const speedMultiplier = voSource === "elevenlabs" ? 1.06 : 1.0;
-    durationSec = trimVoAudio(rawMp3, cleanWav, speedMultiplier);
-    console.log(`Trimmed VO duration (${voSource}): ${durationSec.toFixed(2)}s`);
+    // Never run destructive middle silence-trimming when we have exact acoustic word timestamps
+    const trimSilence = !exactWords;
+    durationSec = normalizeVoAudio(rawMp3, cleanWav, { speedMultiplier, trimSilence });
+    console.log(`Normalized VO duration (${voSource}, trimSilence=${trimSilence}): ${durationSec.toFixed(2)}s`);
   } else {
     const wc = fullScript.split(/\s+/).filter(Boolean).length;
     durationSec = Math.max(36, Math.round(wc / 2.4));
@@ -217,7 +429,14 @@ async function main() {
   }
 
   const fps = 30;
-  const { words, beatFrames, durationInFrames } = computeTimings(ep.beats, durationSec, fps);
+  const { words, beatFrames, durationInFrames, syncMode } = computeTimings(
+    ep.beats,
+    durationSec,
+    fps,
+    exactWords,
+    speedMultiplier
+  );
+  console.log(`Caption Sync Mode: ${syncMode} (${words.length} words, beatFrames=${JSON.stringify(beatFrames)})`);
 
   const activeConfig = {
     slug: ep.slug,
@@ -322,6 +541,7 @@ async function main() {
     title: ep.title,
     publishedAt: ep.publishedAt,
     archetype: ep.archetype,
+    syncMode,
     result: pubRes,
   });
 
