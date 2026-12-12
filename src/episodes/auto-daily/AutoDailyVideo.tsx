@@ -147,19 +147,24 @@ const MultiSceneCameraDirector: React.FC<{
 };
 
 /**
- * Kita Bedah Numbered Anatomy Callout Pin Configurations per Scene (Ep 2 Aerospace + Generic Fallback).
+ * Kita Bedah Numbered Anatomy Callout Pin Configurations for ALL 6 Archetypes & ALL 30 Episodes!
+ * Dynamically incorporates the active episode's HUD labels so every daily video gets crisp 1-2-3 pins.
  */
-function getSceneCalloutPins(archetype: ArchetypeId, sceneIndex: number): CalloutPinSpec[] {
+function getSceneCalloutPins(
+  archetype: ArchetypeId,
+  sceneIndex: number,
+  hud: ActiveEpisodeConfig["hud"]
+): CalloutPinSpec[] {
   if (archetype === "aerospace-lightning") {
     switch (sceneIndex) {
       case 0:
         return [
-          { num: 1, label: "Sambaran Hidung", sub: "Radar Radome", xPct: 72, yPct: 43, delayFrames: 42, align: "right" },
+          { num: 1, label: "Sambaran Hidung", sub: hud.hook[1], xPct: 72, yPct: 43, delayFrames: 42, align: "right" },
         ];
       case 1:
         return [
           { num: 1, label: "Matahari", sub: "5.500°C", xPct: 26, yPct: 58, delayFrames: 14, align: "left" },
-          { num: 2, label: "Petir 200.000 A", sub: "30.000°C (5×!)", xPct: 74, yPct: 33, delayFrames: 26, align: "right" },
+          { num: 2, label: hud.scale[0], sub: hud.scale[1], xPct: 74, yPct: 33, delayFrames: 26, align: "right" },
         ];
       case 2:
         return [
@@ -170,17 +175,45 @@ function getSceneCalloutPins(archetype: ArchetypeId, sceneIndex: number): Callou
       case 3:
         return [
           { num: 1, label: "Arus di Kulit Luar", sub: "Mengelilingi Kabin", xPct: 30, yPct: 35, delayFrames: 16, align: "left" },
-          { num: 2, label: "Tangki BBM", sub: "Nol Percikan!", xPct: 68, yPct: 57, delayFrames: 30, align: "right" },
+          { num: 2, label: hud.conflict[0], sub: hud.conflict[1], xPct: 68, yPct: 57, delayFrames: 30, align: "right" },
         ];
       case 4:
         return [
-          { num: 1, label: "Static Wicks", sub: "Buang Listrik ke Udara", xPct: 32, yPct: 56, delayFrames: 14, align: "left" },
+          { num: 1, label: hud.resolution[0], sub: hud.resolution[1], xPct: 32, yPct: 56, delayFrames: 14, align: "left" },
         ];
       default:
         return [];
     }
   }
-  return [];
+
+  // Dynamic Kita Bedah 1-2-3 Pins for ALL other 5 Archetypes (Episodes 3 through 30!)
+  switch (sceneIndex) {
+    case 0:
+      return [
+        { num: 1, label: hud.hook[0], sub: hud.hook[1], xPct: 70, yPct: 40, delayFrames: 38, align: "right" },
+      ];
+    case 1:
+      return [
+        { num: 1, label: "Kondisi Biasa", sub: "Beban Dasar 1×", xPct: 26, yPct: 58, delayFrames: 14, align: "left" },
+        { num: 2, label: hud.scale[0], sub: hud.scale[1], xPct: 74, yPct: 34, delayFrames: 26, align: "right" },
+      ];
+    case 2:
+      return [
+        { num: 1, label: hud.cutaway[0], sub: hud.cutaway[1], xPct: 68, yPct: 36, delayFrames: 14, align: "right" },
+        { num: 2, label: "Struktur Inti", sub: "Lapisan Pelindung", xPct: 28, yPct: 56, delayFrames: 28, align: "left" },
+      ];
+    case 3:
+      return [
+        { num: 1, label: hud.conflict[0], sub: hud.conflict[1], xPct: 30, yPct: 36, delayFrames: 16, align: "left" },
+        { num: 2, label: "Mekanisme Aktif", sub: "Bekerja Otomatis", xPct: 68, yPct: 56, delayFrames: 30, align: "right" },
+      ];
+    case 4:
+      return [
+        { num: 1, label: hud.resolution[0], sub: hud.resolution[1], xPct: 32, yPct: 54, delayFrames: 14, align: "left" },
+      ];
+    default:
+      return [];
+  }
 }
 
 export const AutoDailyExplainerVideo: React.FC = () => {
@@ -244,13 +277,11 @@ export const AutoDailyExplainerVideo: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
-  // Use crisp Kita Bedah warm-studio lighting on Scene 1 (Thermal) & Scene 2 (Material Macro)
+  // Use crisp Kita Bedah bright studio lighting on Scene 1 (Comparison) & Scene 2 (Macro Anatomy) for ALL episodes!
   const activeLightingPreset =
-    ep.archetype === "aerospace-lightning" && (sceneIndex === 1 || sceneIndex === 2)
-      ? "overcast-industrial"
-      : ep.lightingPreset;
+    sceneIndex === 1 || sceneIndex === 2 ? "overcast-industrial" : ep.lightingPreset;
 
-  const activePins = getSceneCalloutPins(ep.archetype, sceneIndex);
+  const activePins = getSceneCalloutPins(ep.archetype, sceneIndex, ep.hud);
 
   const bracketSize = Math.round(28 * uiScale);
   const bracketPadX = Math.round(42 * uiScale);

@@ -14,7 +14,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-OUT_DIR = "/home/antigravity/3d-explainer-studio/public/models"
+OUT_DIR = os.environ.get("STUDIO_MODELS_DIR", os.path.join(os.getcwd(), "public", "models"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

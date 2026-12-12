@@ -2,28 +2,22 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { ArchetypeId } from "./types";
 import { BlenderAirlinerScenes } from "./models/BlenderAirlinerScenes";
-import {
-  AutomotiveAssembly,
-  EverydayPhysicsAssembly,
-  MaritimeAssembly,
-  RailAssembly,
-  SkyscraperAssembly,
-} from "./models/EngineeringAssemblies";
+import { UniversalProScenes } from "./models/UniversalProScenes";
 import { createBlueprintGridTexture, mulberry32 } from "./studioTextures";
 
 interface ArchetypeSceneProps {
   archetype: ArchetypeId;
   frame60: number;
-  sceneIndex: number; // 0..5 (6 distinct beats/scenes)
-  beatLocalFrame60: number; // frames elapsed in current beat (60fps reference)
-  cutaway: number; // 0..1
-  actionIntensity: number; // 0..1
+  sceneIndex: number; // 0..5 (6 distinct hard-cut scenes across ALL 30 episodes!)
+  beatLocalFrame60: number;
+  cutaway: number;
+  actionIntensity: number;
   accentColor: string;
 }
 
 /**
  * Clean Kita Bedah technical drafting / blueprint studio ground plane
- * with subtle architectural grid, calibrated reference ring, and crisp contact shadows.
+ * switching seamlessly between warm architectural paper grid & cool sky blueprint.
  */
 export const AutoWorldFloor: React.FC<{
   accentColor: string;
@@ -31,8 +25,6 @@ export const AutoWorldFloor: React.FC<{
   archetype?: ArchetypeId;
   sceneIndex?: number;
 }> = ({ accentColor, frame60, archetype, sceneIndex = 0 }) => {
-  // Warm Kita Bedah architectural paper grid for macro dissection / comparison scenes,
-  // crisp cool blueprint sky-deck grid for full aircraft scenes
   const useWarmPaper = archetype !== "aerospace-lightning" || sceneIndex === 1 || sceneIndex === 2;
   const gridTex = useMemo(
     () =>
@@ -54,7 +46,7 @@ export const AutoWorldFloor: React.FC<{
   }, []);
 
   const t = frame60 / 60;
-  const floorY = archetype === "aerospace-lightning" && sceneIndex !== 1 ? -2.25 : -1.85;
+  const floorY = archetype === "aerospace-lightning" && sceneIndex !== 1 ? -2.25 : -1.95;
 
   return (
     <>
@@ -67,7 +59,6 @@ export const AutoWorldFloor: React.FC<{
           metalness={0.02}
         />
       </mesh>
-      {/* Crisp Technical Calibration Turntable Ring */}
       <mesh position={[0, floorY + 0.02, 0]} rotation={[-Math.PI / 2, 0, t * 0.1]}>
         <ringGeometry args={[3.55, 3.68, 64]} />
         <meshBasicMaterial color={accentColor} transparent opacity={0.42} side={THREE.DoubleSide} />
@@ -76,7 +67,6 @@ export const AutoWorldFloor: React.FC<{
         <ringGeometry args={[4.45, 4.5, 64]} />
         <meshBasicMaterial color="#0f172a" transparent opacity={0.18} side={THREE.DoubleSide} />
       </mesh>
-      {/* Subtle Ambient Air Motes */}
       <points position={[0, Math.sin(t * 0.5) * 0.25, 0]} rotation={[0, t * 0.04, 0]}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" count={70} array={particles} itemSize={3} />
@@ -98,70 +88,25 @@ export const ArchetypeHeroSwitch: React.FC<ArchetypeSceneProps> = ({
   frame60,
   sceneIndex,
   beatLocalFrame60,
-  cutaway,
-  actionIntensity,
   accentColor,
 }) => {
-  switch (archetype) {
-    case "aerospace-lightning":
-      return (
-        <BlenderAirlinerScenes
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          beatLocalFrame60={beatLocalFrame60}
-          accent={accentColor}
-        />
-      );
-    case "skyscraper-mechanics":
-      return (
-        <SkyscraperAssembly
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          cutaway={cutaway}
-          action={actionIntensity}
-          accent={accentColor}
-        />
-      );
-    case "maritime-pressure":
-      return (
-        <MaritimeAssembly
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          cutaway={cutaway}
-          action={actionIntensity}
-          accent={accentColor}
-        />
-      );
-    case "automotive-impact":
-      return (
-        <AutomotiveAssembly
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          cutaway={cutaway}
-          action={actionIntensity}
-          accent={accentColor}
-        />
-      );
-    case "rail-infrastructure":
-      return (
-        <RailAssembly
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          cutaway={cutaway}
-          action={actionIntensity}
-          accent={accentColor}
-        />
-      );
-    case "everyday-physics":
-    default:
-      return (
-        <EverydayPhysicsAssembly
-          frame60={frame60}
-          sceneIndex={sceneIndex}
-          cutaway={cutaway}
-          action={actionIntensity}
-          accent={accentColor}
-        />
-      );
+  if (archetype === "aerospace-lightning") {
+    return (
+      <BlenderAirlinerScenes
+        frame60={frame60}
+        sceneIndex={sceneIndex}
+        beatLocalFrame60={beatLocalFrame60}
+        accent={accentColor}
+      />
+    );
   }
+  return (
+    <UniversalProScenes
+      archetype={archetype}
+      frame60={frame60}
+      sceneIndex={sceneIndex}
+      beatLocalFrame60={beatLocalFrame60}
+      accent={accentColor}
+    />
+  );
 };

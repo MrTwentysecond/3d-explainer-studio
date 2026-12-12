@@ -17,7 +17,7 @@ import struct
 import wave
 
 SR = 48000
-OUT_DIR = "/home/antigravity/3d-explainer-studio/public/audio/sfx-kit"
+OUT_DIR = os.environ.get("STUDIO_SFX_DIR", os.path.join(os.getcwd(), "public", "audio", "sfx-kit"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

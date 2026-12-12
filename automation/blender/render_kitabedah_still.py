@@ -9,8 +9,8 @@ import math
 import os
 import bpy
 
-GLB_PATH = "/home/antigravity/3d-explainer-studio/public/models/airliner-kitabedah.glb"
-OUT_IMG = "/home/antigravity/3d-explainer-studio/out/pesawat-disambar-petir/ep2-v3-blender-kitabedah-thumbnail.png"
+GLB_PATH = os.environ.get("STUDIO_GLB_PATH", os.path.join(os.getcwd(), "public", "models", "airliner-kitabedah.glb"))
+OUT_IMG = os.environ.get("STUDIO_OUT_IMG", os.path.join(os.getcwd(), "out", "kitabedah-thumbnail.png"))
 os.makedirs(os.path.dirname(OUT_IMG), exist_ok=True)
 
 
