@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Authorization Callback — 3D Explainer Studio</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: Inter, system-ui, sans-serif;
+        background: #07111e;
+        color: #e2e8f0;
+      }
+      .card {
+        max-width: 580px;
+        width: 100%;
+        background: #0e1c2f;
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      code {
+        display: block;
+        word-break: break-all;
+        background: #07111e;
+        padding: 12px;
+        border-radius: 10px;
+        margin: 12px 0;
+        color: #7dd3fc;
+        font-size: 13px;
+      }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .btn-primary { background: #38bdf8; color: #051322; }
+      .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.35); }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2 style="margin-top: 0" id="heading">TikTok Authorization Complete</h2>
+      <p id="desc" style="color: #94a3b8; font-size: 14px">
+        TikTok redirected back with an OAuth authorization code.
+      </p>
+      <code id="codeBox">Reading authorization response...</code>
+      <div id="scopeLine" style="font-size: 13px; color: #94a3b8"></div>
+      <div class="row">
+        <button class="btn btn-primary" id="copyBtn" type="button">Copy Code</button>
+        <a class="btn btn-outline" href="./index.html">Return to 3D Explainer Studio</a>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const scopes = params.get("scopes");
+      const error = params.get("error");
+      const codeBox = document.getElementById("codeBox");
+
+      if (error) {
+        document.getElementById("heading").textContent = "Authorization Cancelled or Failed";
+        codeBox.textContent = error + (params.get("error_description") ? ": " + params.get("error_description") : "");
+      } else if (code) {
+        sessionStorage.setItem("tiktok_oauth_code", code);
+        if (scopes) sessionStorage.setItem("tiktok_oauth_scope", scopes);
+        codeBox.textContent = code;
+        document.getElementById("scopeLine").textContent = "Granted scopes: " + (scopes || "N/A");
+      } else {
+        codeBox.textContent = "No authorization code found in URL parameters.";
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        if (!code) return;
+        await navigator.clipboard.writeText(code);
+        document.getElementById("copyBtn").textContent = "Copied!";
+      });
+    </script>
+  </body>
+</html>

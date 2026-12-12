@@ -14,6 +14,11 @@ import {
 import { SubmarineImplosionVideo } from "./episodes/submarine-implosion/SubmarineVideo";
 import { SubmarineThumbnail } from "./episodes/submarine-implosion/Thumbnail";
 
+import {
+  ACTIVE_EPISODE,
+  AutoDailyExplainerVideo,
+} from "./episodes/auto-daily/AutoDailyVideo";
+
 const DEMO_WORDS = [
   { word: "Tekanan", startFrame: 15, endFrame: 50 },
   { word: "hidrolik", startFrame: 51, endFrame: 95 },
@@ -47,6 +52,14 @@ const DemoValveComp: React.FC = () => {
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="AutoDailyExplainerHD30"
+      component={AutoDailyExplainerVideo}
+      durationInFrames={ACTIVE_EPISODE.durationInFrames}
+      fps={ACTIVE_EPISODE.fps || 30}
+      width={720}
+      height={1280}
+    />
     <Composition
       id="SubmarineImplosionVertical"
       component={SubmarineImplosionVideo}

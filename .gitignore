@@ -3,3 +3,4 @@ node_modules/
 *.log
 out/**/qa_*.png
 public/**/vo-raw.*
+public/episodes/auto-daily/

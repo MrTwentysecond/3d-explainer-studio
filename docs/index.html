@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Explainer Studio — Educational 3D Video Creator for TikTok</title>
+    <style>
+      :root {
+        --bg: #07111e;
+        --panel: #0e1c2f;
+        --border: rgba(56, 189, 248, 0.22);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --danger: #fb7185;
+        --ok: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at 20% 0%, #0d2542 0%, var(--bg) 60%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      header {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      nav { display: flex; gap: 20px; font-size: 14px; }
+      main { max-width: 1040px; margin: 0 auto; padding: 36px 24px 64px; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+      h1 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; }
+      .sub { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--accent);
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .btn:hover { opacity: 0.9; }
+      .btn-tiktok { background: #fe2c55; color: #fff; }
+      .btn-primary { background: var(--accent); color: #051322; }
+      .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .creator-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        margin-bottom: 18px;
+      }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+      input[type="text"], textarea, select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #081322;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .checks { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
+      .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; margin: 0; color: var(--text); }
+      .notice {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid var(--border);
+        margin: 14px 0;
+      }
+      .status {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        display: none;
+      }
+      .status.ok { display: block; background: rgba(52, 211, 153, 0.14); border: 1px solid var(--ok); color: #a7f3d0; }
+      .status.err { display: block; background: rgba(251, 113, 133, 0.14); border: 1px solid var(--danger); color: #fecdd3; }
+      footer {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .preview-box {
+        aspect-ratio: 9 / 16;
+        max-height: 320px;
+        width: auto;
+        margin: 0 auto 14px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: linear-gradient(160deg, #06283d, #0b1829);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px;
+        overflow: hidden;
+      }
+      .preview-box video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./assets/app-icon.png" alt="3D Explainer Studio Icon" />
+        <span>3D Explainer Studio</span>
+      </div>
+      <nav>
+        <a href="./index.html">Studio</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <!-- Left: Product Info & TikTok Login Kit -->
+        <div>
+          <span class="badge">Three.js + Remotion • Official TikTok API v2</span>
+          <h1>Create & Publish 3D Science Explainer Videos to TikTok</h1>
+          <p class="sub">
+            3D Explainer Studio helps educators and creators render procedural 3D physics and
+            engineering cutaway videos, review them visually, and publish directly to TikTok Drafts
+            or Profile using TikTok's official Login Kit and Content Posting API.
+          </p>
+
+          <div class="card">
+            <h3 style="margin-top: 0">1. Connect TikTok Account (Login Kit)</h3>
+            <div class="creator-bar" id="creatorBar">
+              <div>
+                <div id="creatorName" style="font-weight: 700">Not connected</div>
+                <div id="creatorScope" style="font-size: 12px; color: var(--muted)">
+                  Scopes: user.info.basic, video.upload, video.publish
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn btn-tiktok" id="loginBtn" type="button">
+                  Login with TikTok
+                </button>
+                <button class="btn btn-outline" id="disconnectBtn" type="button" style="display: none">
+                  Disconnect
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clientKeyInput">TikTok Client Key (Sandbox / Production)</label>
+              <input
+                id="clientKeyInput"
+                type="text"
+                value="sbawzivmrqc0frxgy3"
+                placeholder="Enter TikTok Client Key"
+              />
+            </div>
+
+            <div class="notice">
+              <strong>How OAuth Works:</strong> Clicking <em>Login with TikTok</em> opens TikTok's
+              official OAuth 2.0 consent page. After approval, TikTok redirects back to
+              <code>/callback.html</code>. No credentials are stored on third-party servers.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: TikTok Content Sharing Guidelines Compliant Upload Composer -->
+        <div class="card">
+          <h3 style="margin-top: 0">2. TikTok Post Composer (Content Posting API)</h3>
+
+          <div class="preview-box" id="previewBox">
+            <div style="font-weight: 700; margin-bottom: 6px">9:16 3D Video Preview</div>
+            <div style="font-size: 12px; color: var(--muted)">
+              Select a rendered MP4 below to preview before posting
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="videoFile">Select Rendered 3D Explainer Video (.mp4)</label>
+            <input id="videoFile" type="file" accept="video/mp4,video/quicktime" />
+          </div>
+
+          <div class="field">
+            <label for="captionInput">
+              Caption / Title (<span id="charCount">0</span> / 2200)
+            </label>
+            <textarea
+              id="captionInput"
+              rows="3"
+              maxlength="2200"
+              placeholder="Write your TikTok video caption and hashtags..."
+            ></textarea>
+          </div>
+
+          <!-- Strict TikTok Audit Rule: NO pre-selected privacy default -->
+          <div class="field">
+            <label for="privacySelect">Who can view this video? *</label>
+            <select id="privacySelect" required>
+              <option value="">-- Select privacy level (required) --</option>
+              <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+              <option value="SELF_ONLY">Only me (Private)</option>
+            </select>
+          </div>
+
+          <!-- Strict TikTok Audit Rule: Interaction toggles start UNCHECKED -->
+          <div class="field">
+            <label>Allow users to:</label>
+            <div class="checks">
+              <label><input type="checkbox" id="allowComment" /> Comment</label>
+              <label><input type="checkbox" id="allowDuet" /> Duet</label>
+              <label><input type="checkbox" id="allowStitch" /> Stitch</label>
+            </div>
+          </div>
+
+          <!-- Strict TikTok Audit Rule: Commercial content disclosure toggle -->
+          <div class="field">
+            <div class="checks">
+              <label>
+                <input type="checkbox" id="discloseToggle" />
+                <strong>Disclose video content</strong> (indicate if promoting a brand or product)
+              </label>
+            </div>
+            <div id="discloseOptions" class="checks" style="margin: 8px 0 0 22px; display: none">
+              <label><input type="checkbox" id="yourBrand" /> Your brand (promoting yourself or your own business)</label>
+              <label><input type="checkbox" id="brandedContent" /> Branded content (paid partnership with a third party)</label>
+            </div>
+          </div>
+
+          <div class="notice" id="musicNotice">
+            By posting, you agree to
+            <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">
+              TikTok's Music Usage Confirmation
+            </a>.
+          </div>
+
+          <div class="row">
+            <button class="btn btn-outline" id="draftBtn" type="button">
+              Send to TikTok Drafts
+            </button>
+            <button class="btn btn-primary" id="publishBtn" type="button">
+              Publish to TikTok
+            </button>
+          </div>
+
+          <div id="statusBox" class="status"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div>© 2026 3D Explainer Studio. Independent creator tool — not affiliated with TikTok.</div>
+      <div class="row">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+
+    <script>
+      const redirectUri = new URL("./callback.html", window.location.href).href;
+      const loginBtn = document.getElementById("loginBtn");
+      const disconnectBtn = document.getElementById("disconnectBtn");
+      const creatorName = document.getElementById("creatorName");
+      const clientKeyInput = document.getElementById("clientKeyInput");
+      const captionInput = document.getElementById("captionInput");
+      const charCount = document.getElementById("charCount");
+      const privacySelect = document.getElementById("privacySelect");
+      const discloseToggle = document.getElementById("discloseToggle");
+      const discloseOptions = document.getElementById("discloseOptions");
+      const videoFile = document.getElementById("videoFile");
+      const previewBox = document.getElementById("previewBox");
+      const statusBox = document.getElementById("statusBox");
+
+      function renderAuthState() {
+        const savedCode = sessionStorage.getItem("tiktok_oauth_code");
+        const savedScope = sessionStorage.getItem("tiktok_oauth_scope");
+        if (savedCode) {
+          creatorName.textContent = "Connected via TikTok OAuth ✓";
+          document.getElementById("creatorScope").textContent =
+            "Granted scopes: " + (savedScope || "user.info.basic, video.upload, video.publish");
+          loginBtn.style.display = "none";
+          disconnectBtn.style.display = "inline-flex";
+        } else {
+          creatorName.textContent = "Not connected";
+          document.getElementById("creatorScope").textContent =
+            "Scopes: user.info.basic, video.upload, video.publish";
+          loginBtn.style.display = "inline-flex";
+          disconnectBtn.style.display = "none";
+        }
+      }
+
+      loginBtn.addEventListener("click", () => {
+        const key = clientKeyInput.value.trim();
+        if (!key) return;
+        const state = Math.random().toString(36).slice(2, 14);
+        const url = new URL("https://www.tiktok.com/v2/auth/authorize/");
+        url.searchParams.set("client_key", key);
+        url.searchParams.set("scope", "user.info.basic,video.upload,video.publish");
+        url.searchParams.set("response_type", "code");
+        url.searchParams.set("redirect_uri", redirectUri);
+        url.searchParams.set("state", state);
+        window.location.href = url.toString();
+      });
+
+      disconnectBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("tiktok_oauth_code");
+        sessionStorage.removeItem("tiktok_oauth_scope");
+        renderAuthState();
+        showStatus("Disconnected TikTok account session.", "ok");
+      });
+
+      captionInput.addEventListener("input", () => {
+        charCount.textContent = String(captionInput.value.length);
+      });
+
+      discloseToggle.addEventListener("change", () => {
+        discloseOptions.style.display = discloseToggle.checked ? "flex" : "none";
+      });
+
+      videoFile.addEventListener("change", () => {
+        const f = videoFile.files && videoFile.files[0];
+        if (!f) return;
+        const objUrl = URL.createObjectURL(f);
+        previewBox.innerHTML = `<video src="${objUrl}" controls playsinline></video>`;
+      });
+
+      function showStatus(msg, type) {
+        statusBox.className = "status " + type;
+        statusBox.textContent = msg;
+      }
+
+      function validateForm(mode) {
+        if (!videoFile.files || !videoFile.files[0]) {
+          showStatus("Please select a rendered MP4 video to preview first.", "err");
+          return false;
+        }
+        if (mode === "direct" && !privacySelect.value) {
+          showStatus("Please select a Privacy Level before publishing.", "err");
+          return false;
+        }
+        if (
+          discloseToggle.checked &&
+          !document.getElementById("yourBrand").checked &&
+          !document.getElementById("brandedContent").checked
+        ) {
+          showStatus("Select at least one commercial disclosure option.", "err");
+          return false;
+        }
+        if (
+          document.getElementById("brandedContent").checked &&
+          privacySelect.value === "SELF_ONLY"
+        ) {
+          showStatus("Branded content visibility cannot be set to private (Only me).", "err");
+          return false;
+        }
+        return true;
+      }
+
+      document.getElementById("draftBtn").addEventListener("click", () => {
+        if (!validateForm("inbox")) return;
+        showStatus(
+          "Validated! Ready to upload to TikTok Drafts (/v2/post/publish/inbox/video/init/) via 3D Explainer Studio worker.",
+          "ok"
+        );
+      });
+
+      document.getElementById("publishBtn").addEventListener("click", () => {
+        if (!validateForm("direct")) return;
+        showStatus(
+          `Validated! Ready to Direct Post (/v2/post/publish/video/init/) with privacy=${privacySelect.value}. Processing may take a few minutes before appearing on your TikTok profile.`,
+          "ok"
+        );
+      });
+
+      renderAuthState();
+    </script>
+  </body>
+</html>

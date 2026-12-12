@@ -2,30 +2,23 @@ name: Daily TikTok 3D Explainer Upload (18:00 WIB)
 
 on:
   schedule:
-    # 11:00 UTC = 18:00 WIB (Prime-time TikTok Indonesia)
+    # 11:00 UTC = 18:00 WIB (Prime-time TikTok Indonesia — 100% Autopilot Every Day!)
     - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Test without uploading (true/false)"
-        required: false
-        default: "true"
-        type: boolean
-      force_next:
-        description: "Force upload next pending item regardless of date"
+        description: "Dry run (generate VO + 1 QA still only, do not upload)"
         required: false
         default: "false"
         type: boolean
       mode:
-        description: "Upload mode: auto | tiktok_api | webhook | both"
+        description: "autopilot (generate new 3D video daily) | queue (upload pre-rendered from queue.json)"
         required: false
-        default: "auto"
+        default: "autopilot"
         type: choice
         options:
-          - auto
-          - tiktok_api
-          - webhook
-          - both
+          - autopilot
+          - queue
 
 permissions:
   contents: write
@@ -33,6 +26,7 @@ permissions:
 jobs:
   daily-upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout studio repository
         uses: actions/checkout@v4
@@ -41,29 +35,54 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
-      - name: Run Daily TikTok Publisher
+      - name: Install Studio dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install ffmpeg & free Indonesian Edge Neural TTS
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts || python3 -m pip install --break-system-packages --quiet edge-tts
+
+      - name: Run 3D Explainer Daily Autopilot Factory & TikTok Upload
         env:
-          UPLOAD_MODE: ${{ inputs.mode || 'auto' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_PUBLISH_TARGET: ${{ vars.TIKTOK_PUBLISH_TARGET || 'inbox' }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'SELF_ONLY' }}
           AUTOMATION_WEBHOOK_URL: ${{ secrets.AUTOMATION_WEBHOOK_URL }}
           AUTOMATION_WEBHOOK_SECRET: ${{ secrets.AUTOMATION_WEBHOOK_SECRET }}
         run: |
-          FLAGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
-          if [ "${{ inputs.force_next }}" = "true" ]; then FLAGS="$FLAGS --force-next"; fi
-          node automation/tiktok/daily_publish.mjs $FLAGS
+          MODE="${{ inputs.mode || 'autopilot' }}"
+          if [ "$MODE" = "queue" ]; then
+            FLAGS="--force-next"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+            node automation/tiktok/daily_publish.mjs $FLAGS
+          else
+            FLAGS=""
+            if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+            node automation/tiktok/autopilot_daily.mjs $FLAGS
+          fi
 
-      - name: Persist updated queue.json and history.json
+      - name: Upload rendered video backup as Actions Artifact (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-3d-explainer-output
+          path: /tmp/daily-out/*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Persist updated topics.json, queue.json & history.json
         if: inputs.dry_run != true
         run: |
-          git config user.name "3D Explainer Bot"
+          git config user.name "3D Explainer Autopilot Bot"
           git config user.email "bot@users.noreply.github.com"
-          if ! git diff --quiet automation/tiktok/queue.json automation/tiktok/history.json; then
-            git add automation/tiktok/queue.json automation/tiktok/history.json
-            git commit -m "chore(tiktok): mark daily episode published [skip ci]"
+          if ! git diff --quiet automation/tiktok/topics.json automation/tiktok/queue.json automation/tiktok/history.json; then
+            git add automation/tiktok/topics.json automation/tiktok/queue.json automation/tiktok/history.json
+            git commit -m "chore(autopilot): publish daily 3D explainer to TikTok [skip ci]"
             git push
           fi
