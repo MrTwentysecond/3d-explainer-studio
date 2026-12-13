@@ -10,12 +10,30 @@
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["KETINGGIAN 10.000 M", "SAMBARAN 200.000 AMPERE"],
-        "scale": ["SANGKAR FARADAY", "5× LEBIH PANAS DARI MATAHARI"],
-        "cutaway": ["X-RAY BODI PESAWAT", "ARUS MENGALIR DI KULIT LUAR"],
-        "conflict": ["TANGKI BAHAN BAKAR", "NOL PERCIKAN DI DALAM"],
-        "resolution": ["STATIC WICKS SAYAP", "LISTRIK DIBUANG KE UDARA"],
-        "closing": ["FISIKA PENERBANGAN", "TERBANG AMAN DI BADAI"]
+        "hook": [
+          "KETINGGIAN 10.000 M",
+          "SAMBARAN 200.000 AMPERE"
+        ],
+        "scale": [
+          "SANGKAR FARADAY",
+          "5× LEBIH PANAS DARI MATAHARI"
+        ],
+        "cutaway": [
+          "X-RAY BODI PESAWAT",
+          "ARUS MENGALIR DI KULIT LUAR"
+        ],
+        "conflict": [
+          "TANGKI BAHAN BAKAR",
+          "NOL PERCIKAN DI DALAM"
+        ],
+        "resolution": [
+          "STATIC WICKS SAYAP",
+          "LISTRIK DIBUANG KE UDARA"
+        ],
+        "closing": [
+          "FISIKA PENERBANGAN",
+          "TERBANG AMAN DI BADAI"
+        ]
       },
       "beats": [
         "Pesawat itu ternyata sering banget disambar petir, rata-rata dua kali setahun. Tapi kok penumpangnya nggak kenapa-napa?",
@@ -26,8 +44,21 @@
         "Jadi bukan karena pesawatnya kebal petir, tapi listriknya memang sengaja diarahkan biar cuma lewat di luar."
       ],
       "caption": "Pesawat sering banget disambar petir, tapi kok nggak meledak? Ternyata listriknya cuma numpang lewat di kulit luar lewat Sangkar Faraday & Static Wicks!",
-      "hashtags": ["#sains", "#pesawat", "#petir", "#fisika", "#animasi3d", "#edukasi"],
-      "status": "pending"
+      "hashtags": [
+        "#sains",
+        "#pesawat",
+        "#petir",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-13T03:33:54.372Z",
+      "publishResult": {
+        "publishId": "v_inbox_file~v2.7718626005107214343",
+        "status": "SEND_TO_USER_INBOX",
+        "target": "inbox"
+      }
     },
     {
       "slug": "rem-darurat-lift",
@@ -36,12 +67,30 @@
       "lightingPreset": "night-neon",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["GEDUNG 50 LANTAI", "MITOS KABEL LIFT PUTUS"],
-        "scale": ["8 KABEL BAJA", "1 KABEL KUAT TAHAN PENUH"],
-        "cutaway": ["X-RAY POROS LIFT", "OVERSPEED GOVERNOR"],
-        "conflict": ["KECEPATAN BERLEBIH", "CAKAR REM BAJA AKTIF"],
-        "resolution": ["JEPITAN REL MEKANIS", "BERHENTI TANPA LISTRIK"],
-        "closing": ["REKAYASA KESELAMATAN", "REM OTOMATIS 1852"]
+        "hook": [
+          "GEDUNG 50 LANTAI",
+          "MITOS KABEL LIFT PUTUS"
+        ],
+        "scale": [
+          "8 KABEL BAJA",
+          "1 KABEL KUAT TAHAN PENUH"
+        ],
+        "cutaway": [
+          "X-RAY POROS LIFT",
+          "OVERSPEED GOVERNOR"
+        ],
+        "conflict": [
+          "KECEPATAN BERLEBIH",
+          "CAKAR REM BAJA AKTIF"
+        ],
+        "resolution": [
+          "JEPITAN REL MEKANIS",
+          "BERHENTI TANPA LISTRIK"
+        ],
+        "closing": [
+          "REKAYASA KESELAMATAN",
+          "REM OTOMATIS 1852"
+        ]
       },
       "beats": [
         "Adegan film pas kabel lift putus terus kabinnya langsung jatuh bebas, beneran bisa kejadian nggak sih?",
@@ -52,7 +101,14 @@
         "Gara-gara penemuan rem mekanis seratus tujuh puluh tahun lalu ini, gedung pencakar langit akhirnya berani dibangun."
       ],
       "caption": "Kabel lift putus semua, beneran langsung jatuh bebas kayak di film? Ternyata ada roda sensor & cakar rem mekanis yang langsung jepit rel tanpa listrik!",
-      "hashtags": ["#teknik", "#lift", "#fisika", "#animasi3d", "#edukasi", "#faktaunik"],
+      "hashtags": [
+        "#teknik",
+        "#lift",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi",
+        "#faktaunik"
+      ],
       "status": "pending"
     },
     {
@@ -62,12 +118,30 @@
       "lightingPreset": "golden-hour",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["TINGGI 18 LANTAI", "MENGAPUNG DI SAMUDRA"],
-        "scale": ["BERAT 230.000 TON", "BAGIAN BAWAH SUPER BERAT"],
-        "cutaway": ["X-RAY LAMBUNG KAPAL", "TANGKI BALLAST & MESIN"],
-        "conflict": ["HANTAMAN OMBAK", "TORSI PENYEIMBANG OTOMATIS"],
-        "resolution": ["SIRIP STABILIZER", "MELAWAN KEMIRINGAN"],
-        "closing": ["FISIKA KELAUTAN", "PRINSIP BONEKA GOYANG"]
+        "hook": [
+          "TINGGI 18 LANTAI",
+          "MENGAPUNG DI SAMUDRA"
+        ],
+        "scale": [
+          "BERAT 230.000 TON",
+          "BAGIAN BAWAH SUPER BERAT"
+        ],
+        "cutaway": [
+          "X-RAY LAMBUNG KAPAL",
+          "TANGKI BALLAST & MESIN"
+        ],
+        "conflict": [
+          "HANTAMAN OMBAK",
+          "TORSI PENYEIMBANG OTOMATIS"
+        ],
+        "resolution": [
+          "SIRIP STABILIZER",
+          "MELAWAN KEMIRINGAN"
+        ],
+        "closing": [
+          "FISIKA KELAUTAN",
+          "PRINSIP BONEKA GOYANG"
+        ]
       },
       "beats": [
         "Kapal pesiar itu tingginya kayak gedung delapan belas lantai yang ngapung di laut. Kok nggak langsung kebalik pas dihantam ombak?",
@@ -78,7 +152,14 @@
         "Jadinya makin tinggi kapal pesiar kelihatan di atas air, makin berat juga pemberat yang nahan dia di bawah."
       ],
       "caption": "Kapal pesiar setinggi 18 lantai ngapung di laut, kok nggak kebalik? Ternyata prinsipnya mirip mainan boneka goyang + sirip stabilizer di bawah air!",
-      "hashtags": ["#kapalpesiar", "#fisika", "#maritim", "#animasi3d", "#edukasi", "#sains"],
+      "hashtags": [
+        "#kapalpesiar",
+        "#fisika",
+        "#maritim",
+        "#animasi3d",
+        "#edukasi",
+        "#sains"
+      ],
       "status": "pending"
     },
     {
@@ -88,12 +169,30 @@
       "lightingPreset": "golden-hour",
       "accentColor": "#f97316",
       "hud": {
-        "hook": ["SUHU BAJA 60°C", "REL BISA MELENGKUNG!"],
-        "scale": ["PEMUAIAN TERMAL", "GAYA DORONG PULUHAN TON"],
-        "cutaway": ["BEFORE: SUN KINK", "REL TANPA PENAHAN"],
-        "conflict": ["BATU BALAS TAJAM", "MENGUNCI BANTALAN BETON"],
-        "resolution": ["AFTER: SAMBUNGAN EKSPANSI", "TEGANGAN DITARIK AWAL"],
-        "closing": ["TEKNIK PERKERETAAPIAN", "BATU KERIKIL PENYELAMAT"]
+        "hook": [
+          "SUHU BAJA 60°C",
+          "REL BISA MELENGKUNG!"
+        ],
+        "scale": [
+          "PEMUAIAN TERMAL",
+          "GAYA DORONG PULUHAN TON"
+        ],
+        "cutaway": [
+          "BEFORE: SUN KINK",
+          "REL TANPA PENAHAN"
+        ],
+        "conflict": [
+          "BATU BALAS TAJAM",
+          "MENGUNCI BANTALAN BETON"
+        ],
+        "resolution": [
+          "AFTER: SAMBUNGAN EKSPANSI",
+          "TEGANGAN DITARIK AWAL"
+        ],
+        "closing": [
+          "TEKNIK PERKERETAAPIAN",
+          "BATU KERIKIL PENYELAMAT"
+        ]
       },
       "beats": [
         "Kalau cuaca lagi panas banget, rel baja yang lurus itu ternyata bisa tiba-tiba bengkok kayak ular cuma dalam hitungan jam.",
@@ -104,7 +203,13 @@
         "Jadi batu kerikil yang sering kamu lihat di pinggir rel itu sebenarnya rem raksasa buat nahan baja biar nggak bengkok."
       ],
       "caption": "Rel kereta kepanasan 45°C, kok nggak bengkok? Ternyata batu kerikil tajam di pinggir rel bukan hiasan, tapi pengunci gaya pemuaian baja!",
-      "hashtags": ["#keretaapi", "#tekniksipil", "#fisika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#keretaapi",
+        "#tekniksipil",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -114,12 +219,30 @@
       "lightingPreset": "overcast-industrial",
       "accentColor": "#eab308",
       "hud": {
-        "hook": ["TINGGI 508 METER", "BOLA EMAS 660 TON"],
-        "scale": ["TAIPEI 101", "LANTAI 87 SAMPAI 92"],
-        "cutaway": ["X-RAY PENCAKAR LANGIT", "TUNED MASS DAMPER"],
-        "conflict": ["BADAI TOPAN & GEMPA", "GEDUNG BERAYUN KERAS"],
-        "resolution": ["8 PISTON HIDROLIK", "REDAM GOYANGAN 40%"],
-        "closing": ["REKAYASA STRUKTUR", "BANDUL PENYELAMAT GEDUNG"]
+        "hook": [
+          "TINGGI 508 METER",
+          "BOLA EMAS 660 TON"
+        ],
+        "scale": [
+          "TAIPEI 101",
+          "LANTAI 87 SAMPAI 92"
+        ],
+        "cutaway": [
+          "X-RAY PENCAKAR LANGIT",
+          "TUNED MASS DAMPER"
+        ],
+        "conflict": [
+          "BADAI TOPAN & GEMPA",
+          "GEDUNG BERAYUN KERAS"
+        ],
+        "resolution": [
+          "8 PISTON HIDROLIK",
+          "REDAM GOYANGAN 40%"
+        ],
+        "closing": [
+          "REKAYASA STRUKTUR",
+          "BANDUL PENYELAMAT GEDUNG"
+        ]
       },
       "beats": [
         "Di puncak gedung setinggi lima ratus meter, insinyur malah sengaja gantung bola baja seberat enam ratus enam puluh ton. Emang nggak takut roboh?",
@@ -130,7 +253,13 @@
         "Uniknya, justru beban ratusan ton yang berayun bebas inilah yang bikin gedung pencakar langit tetap tenang di tengah badai."
       ],
       "caption": "Kenapa ada bola baja 660 ton digantung di lantai 87 gedung pencakar langit? Ternyata bandul raksasa ini meredam goyangan topan & gempa sampai 40%!",
-      "hashtags": ["#arsitektur", "#tekniksipil", "#taipei101", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#arsitektur",
+        "#tekniksipil",
+        "#taipei101",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -140,12 +269,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#ef4444",
       "hud": {
-        "hook": ["30 MILIDETIK", "10× LEBIH CEPAT DARI KEDIPAN"],
-        "scale": ["DETONASI MIKRO", "KECEPATAN 320 KM/JAM"],
-        "cutaway": ["X-RAY SETIR MOBIL", "SENSOR AKSELEROMETER"],
-        "conflict": ["PELET GAS MENYALA", "KANTONG MENGEMBANG PENUH"],
-        "resolution": ["LUBANG VENTILASI", "MENGEMPIS SAAT KEPALA MENYENTUH"],
-        "closing": ["KESELAMATAN OTOMOTIF", "LEDAKAN PENYELAMAT NYAWA"]
+        "hook": [
+          "30 MILIDETIK",
+          "10× LEBIH CEPAT DARI KEDIPAN"
+        ],
+        "scale": [
+          "DETONASI MIKRO",
+          "KECEPATAN 320 KM/JAM"
+        ],
+        "cutaway": [
+          "X-RAY SETIR MOBIL",
+          "SENSOR AKSELEROMETER"
+        ],
+        "conflict": [
+          "PELET GAS MENYALA",
+          "KANTONG MENGEMBANG PENUH"
+        ],
+        "resolution": [
+          "LUBANG VENTILASI",
+          "MENGEMPIS SAAT KEPALA MENYENTUH"
+        ],
+        "closing": [
+          "KESELAMATAN OTOMOTIF",
+          "LEDAKAN PENYELAMAT NYAWA"
+        ]
       },
       "beats": [
         "Di dalam setir mobilmu ternyata ada pemicu ledakan kecil yang kerjanya sepuluh kali lebih cepat dari kedipan mata.",
@@ -156,7 +303,14 @@
         "Jadi cuma dalam tiga puluh milidetik, ledakan kecil ini berhasil ubah benturan fatal jadi pendaratan yang empuk."
       ],
       "caption": "Airbag meledak lebih cepat dari kedipan mata, gimana cara kerjanya? Ternyata rahasianya justru di lubang ventilasi biar kepala nggak memantul!",
-      "hashtags": ["#otomotif", "#airbag", "#sains", "#animasi3d", "#edukasi", "#mobil"],
+      "hashtags": [
+        "#otomotif",
+        "#airbag",
+        "#sains",
+        "#animasi3d",
+        "#edukasi",
+        "#mobil"
+      ],
       "status": "pending"
     },
     {
@@ -166,12 +320,30 @@
       "lightingPreset": "overcast-industrial",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["SENTUH LANDASAN", "270 KM/JAM • 300 TON"],
-        "scale": ["TEKANAN 200 PSI", "6× TEKANAN BAN MOBIL"],
-        "cutaway": ["X-RAY BAN PESAWAT", "LAPISAN NILON & GAS NITROGEN"],
-        "conflict": ["REM PANAS MEMBARA", "RISIKO LEDAKAN BAN"],
-        "resolution": ["FUSIBLE PLUG", "SEKRING PELELEH TEKANAN"],
-        "closing": ["REKAYASA AVIASI", "AMANKAN LANDASAN PACU"]
+        "hook": [
+          "SENTUH LANDASAN",
+          "270 KM/JAM • 300 TON"
+        ],
+        "scale": [
+          "TEKANAN 200 PSI",
+          "6× TEKANAN BAN MOBIL"
+        ],
+        "cutaway": [
+          "X-RAY BAN PESAWAT",
+          "LAPISAN NILON & GAS NITROGEN"
+        ],
+        "conflict": [
+          "REM PANAS MEMBARA",
+          "RISIKO LEDAKAN BAN"
+        ],
+        "resolution": [
+          "FUSIBLE PLUG",
+          "SEKRING PELELEH TEKANAN"
+        ],
+        "closing": [
+          "REKAYASA AVIASI",
+          "AMANKAN LANDASAN PACU"
+        ]
       },
       "beats": [
         "Bayangin beban tiga ratus ton tiba-tiba mendarat di kecepatan dua ratus tujuh puluh kilometer per jam. Kok ban pesawat nggak langsung meledak?",
@@ -182,7 +354,13 @@
         "Jadinya angin keluar pelan-pelan biar bannya cuma kempis, bukan meledak di tengah landasan pacu."
       ],
       "caption": "Beban 300 ton mendarat 270 km/jam, kok ban pesawat nggak meledak? Ternyata isinya nitrogen 200 PSI + sekring logam yang otomatis meleleh!",
-      "hashtags": ["#aviasi", "#pesawat", "#teknik", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#aviasi",
+        "#pesawat",
+        "#teknik",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -192,12 +370,30 @@
       "lightingPreset": "warm-heritage",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["DINDING TIPIS", "TAHAN MILIARAN TON AIR"],
-        "scale": ["TEKANAN HIDROSTATIS", "MAKIN DALAM MAKIN KUAT"],
-        "cutaway": ["BEFORE: DINDING LURUS", "LENTUR & RETAK DI TENGAH"],
-        "conflict": ["AFTER: BENDUNGAN LENGKUNG", "GAYA DIALIRKAN KE TEBING"],
-        "resolution": ["KOMPRESI BETON", "TERKUNCI KE BATU GUNUNG"],
-        "closing": ["GEOMETRI REKAYASA", "KEKUATAN BENTUK LENGKUNG"]
+        "hook": [
+          "DINDING TIPIS",
+          "TAHAN MILIARAN TON AIR"
+        ],
+        "scale": [
+          "TEKANAN HIDROSTATIS",
+          "MAKIN DALAM MAKIN KUAT"
+        ],
+        "cutaway": [
+          "BEFORE: DINDING LURUS",
+          "LENTUR & RETAK DI TENGAH"
+        ],
+        "conflict": [
+          "AFTER: BENDUNGAN LENGKUNG",
+          "GAYA DIALIRKAN KE TEBING"
+        ],
+        "resolution": [
+          "KOMPRESI BETON",
+          "TERKUNCI KE BATU GUNUNG"
+        ],
+        "closing": [
+          "GEOMETRI REKAYASA",
+          "KEKUATAN BENTUK LENGKUNG"
+        ]
       },
       "beats": [
         "Pernah perhatiin bendungan raksasa yang dindingnya melengkung ke arah air? Ternyata makin keras didorong air, dindingnya malah makin kuat.",
@@ -208,7 +404,13 @@
         "Makanya bendungan lengkung bisa dibuat jauh lebih ramping, tapi tetap sanggup nahan danau raksasa sampai seratus tahun."
       ],
       "caption": "Bendungan raksasa sengaja dibuat melengkung ke arah air—ternyata makin keras didorong air, betonnya justru makin terkunci rapat ke tebing!",
-      "hashtags": ["#tekniksipil", "#bendungan", "#fisika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#tekniksipil",
+        "#bendungan",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -218,12 +420,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#22c55e",
       "hud": {
-        "hook": ["SATU LEKUKAN PIPA", "TAHAN GAS BERACUN GOT"],
-        "scale": ["P-TRAP WASTAFEL", "PENEMUAN TAHUN 1775"],
-        "cutaway": ["X-RAY PIPA BAWAH", "GENANGAN SEGEL AIR"],
-        "conflict": ["GAS METANA & H2S", "TERBLOKIR TOTAL OLEH AIR"],
-        "resolution": ["JIKA KERING", "BAU LANGSUNG NAIK KE RUMAH"],
-        "closing": ["FISIKA SEHARI-HARI", "PERISAI AIR TANPA LISTRIK"]
+        "hook": [
+          "SATU LEKUKAN PIPA",
+          "TAHAN GAS BERACUN GOT"
+        ],
+        "scale": [
+          "P-TRAP WASTAFEL",
+          "PENEMUAN TAHUN 1775"
+        ],
+        "cutaway": [
+          "X-RAY PIPA BAWAH",
+          "GENANGAN SEGEL AIR"
+        ],
+        "conflict": [
+          "GAS METANA & H2S",
+          "TERBLOKIR TOTAL OLEH AIR"
+        ],
+        "resolution": [
+          "JIKA KERING",
+          "BAU LANGSUNG NAIK KE RUMAH"
+        ],
+        "closing": [
+          "FISIKA SEHARI-HARI",
+          "PERISAI AIR TANPA LISTRIK"
+        ]
       },
       "beats": [
         "Cuma gara-gara satu lekukan pipa mirip huruf U di bawah wastafel, rumahmu nggak pernah kebauan gas got tiap hari.",
@@ -234,7 +454,14 @@
         "Solusinya simpel banget: tinggal siram segelas air, perisai fisika sederhana berusia dua ratus tahun ini langsung aktif lagi."
       ],
       "caption": "Pipa bawah wastafel selalu bengkok mirip huruf U, emang buat apa? Ternyata genangan air di dalamnya itu perisai anti gas beracun got!",
-      "hashtags": ["#sains", "#faktaunik", "#fisika", "#animasi3d", "#edukasi", "#rumah"],
+      "hashtags": [
+        "#sains",
+        "#faktaunik",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi",
+        "#rumah"
+      ],
       "status": "pending"
     },
     {
@@ -244,12 +471,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#eab308",
       "hud": {
-        "hook": ["5 PIN LOGAM", "PENJAGA SILINDER GEMBOK"],
-        "scale": ["PIN-TUMBLER LOCK", "PRESISI MILIMETER"],
-        "cutaway": ["X-RAY DALAM GEMBOK", "KEY PIN & DRIVER PIN"],
-        "conflict": ["KUNCI SALAH", "PIN MENGUNCI GARIS PUTAR"],
-        "resolution": ["KUNCI COCOK", "SEMUA CELAH SEJAJAR LURUS"],
-        "closing": ["MEKANIKA PRESISI", "TERBUKA DALAM 1 PUTARAN"]
+        "hook": [
+          "5 PIN LOGAM",
+          "PENJAGA SILINDER GEMBOK"
+        ],
+        "scale": [
+          "PIN-TUMBLER LOCK",
+          "PRESISI MILIMETER"
+        ],
+        "cutaway": [
+          "X-RAY DALAM GEMBOK",
+          "KEY PIN & DRIVER PIN"
+        ],
+        "conflict": [
+          "KUNCI SALAH",
+          "PIN MENGUNCI GARIS PUTAR"
+        ],
+        "resolution": [
+          "KUNCI COCOK",
+          "SEMUA CELAH SEJAJAR LURUS"
+        ],
+        "closing": [
+          "MEKANIKA PRESISI",
+          "TERBUKA DALAM 1 PUTARAN"
+        ]
       },
       "beats": [
         "Pernah coba buka gembok pakai kunci yang bentuknya mirip banget, tapi tetep macet cuma gara-gara beda satu milimeter?",
@@ -260,7 +505,13 @@
         "Silindernya pun bebas berputar dan menarik pengait baja—semua cuma modal lima pasang pin tanpa baterai sama sekali."
       ],
       "caption": "Kunci mirip banget tapi tetep macet pas dibuka? Intip cara kerja 5 pasang pin logam & Shear Line di dalam gembok lewat 3D X-Ray!",
-      "hashtags": ["#mekanika", "#gembok", "#teknik", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#mekanika",
+        "#gembok",
+        "#teknik",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -270,12 +521,30 @@
       "lightingPreset": "overcast-industrial",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["INJAK REM PENUH", "KENAPA PEDAL BERGETAR?"],
-        "scale": ["15 KALI PER DETIK", "LEPAS-JEPIT OTOMATIS"],
-        "cutaway": ["BEFORE: TANPA ABS", "RODA TERKUNCI & MELUNCUR"],
-        "conflict": ["SENSOR KECEPATAN RODA", "DETEKSI SELIP MILIDETIK"],
-        "resolution": ["AFTER: DENGAN ABS", "SETIR TETAP BISA DIBELOKKAN"],
-        "closing": ["TEKNIK OTOMOTIF", "GETARAN PENYELAMAT"]
+        "hook": [
+          "INJAK REM PENUH",
+          "KENAPA PEDAL BERGETAR?"
+        ],
+        "scale": [
+          "15 KALI PER DETIK",
+          "LEPAS-JEPIT OTOMATIS"
+        ],
+        "cutaway": [
+          "BEFORE: TANPA ABS",
+          "RODA TERKUNCI & MELUNCUR"
+        ],
+        "conflict": [
+          "SENSOR KECEPATAN RODA",
+          "DETEKSI SELIP MILIDETIK"
+        ],
+        "resolution": [
+          "AFTER: DENGAN ABS",
+          "SETIR TETAP BISA DIBELOKKAN"
+        ],
+        "closing": [
+          "TEKNIK OTOMOTIF",
+          "GETARAN PENYELAMAT"
+        ]
       },
       "beats": [
         "Kalau lagi ngerem mendadak di jalan basah terus pedal remmu tiba-tiba getar keras, jangan panik dan jangan angkat kaki—itu bukan rusak!",
@@ -286,7 +555,13 @@
         "Jadi getaran kasar di kaki itu sebenarnya pompa hidrolik yang kerjanya jauh lebih cepat dari refleks manusia."
       ],
       "caption": "Pedal rem bergetar pas ngerem mendadak bukan tanda rusak! Ternyata katup hidrolik ABS lagi lepas-jepit rem 15x per detik biar setir tetap bisa belok!",
-      "hashtags": ["#otomotif", "#remabs", "#mobil", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#otomotif",
+        "#remabs",
+        "#mobil",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -296,12 +571,30 @@
       "lightingPreset": "high-altitude",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["320 KM/JAM", "LEDAKAN SUARA DI TEROWONGAN"],
-        "scale": ["TUNNEL BOOM", "GELOMBANG TEKANAN UDARA"],
-        "cutaway": ["BEFORE: HIDUNG TUMPUL", "DORONG PISTON UDARA"],
-        "conflict": ["INSPIRASI ALAM", "PARUH BURUNG KINGFISHER"],
-        "resolution": ["AFTER: HIDUNG 15 METER", "MEMBELAH UDARA HALUS"],
-        "closing": ["BIOMIMIKRI 3D", "30% LEBIH HEMAT ENERGI"]
+        "hook": [
+          "320 KM/JAM",
+          "LEDAKAN SUARA DI TEROWONGAN"
+        ],
+        "scale": [
+          "TUNNEL BOOM",
+          "GELOMBANG TEKANAN UDARA"
+        ],
+        "cutaway": [
+          "BEFORE: HIDUNG TUMPUL",
+          "DORONG PISTON UDARA"
+        ],
+        "conflict": [
+          "INSPIRASI ALAM",
+          "PARUH BURUNG KINGFISHER"
+        ],
+        "resolution": [
+          "AFTER: HIDUNG 15 METER",
+          "MEMBELAH UDARA HALUS"
+        ],
+        "closing": [
+          "BIOMIMIKRI 3D",
+          "30% LEBIH HEMAT ENERGI"
+        ]
       },
       "beats": [
         "Dulu, setiap kereta cepat Shinkansen keluar dari terowongan, bunyinya meledak kencang kayak meriam sampai ganggu warga sekitar.",
@@ -312,7 +605,13 @@
         "Hasilnya bukan cuma suara ledakannya hilang, tapi keretanya jadi sepuluh persen lebih cepat dan lebih hemat listrik."
       ],
       "caption": "Hidung kereta cepat Shinkansen panjangnya 15 meter, kok kayak paruh burung? Ternyata terinspirasi burung cekakak buat menghentikan ledakan terowongan!",
-      "hashtags": ["#shinkansen", "#keretacepat", "#sains", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#shinkansen",
+        "#keretacepat",
+        "#sains",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -322,12 +621,30 @@
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["TURBULENSI HEBAT", "SAYAP MELENGKUNG 7 METER"],
-        "scale": ["UJI 150% BEBAN", "KOMPOSIT SERAT KARBON"],
-        "cutaway": ["BEFORE: SAYAP KAKU", "RETAK & PATAH SAAT GUNCANG"],
-        "conflict": ["AFTER: SAYAP FLEKSIBEL", "BERFUNGSI SEPERTI PER MOBIL"],
-        "resolution": ["STRUKTUR SPAR", "SERAP ENERGI ANGIN"],
-        "closing": ["FISIKA STRUKTUR", "LENTUR ARTINYA KUAT"]
+        "hook": [
+          "TURBULENSI HEBAT",
+          "SAYAP MELENGKUNG 7 METER"
+        ],
+        "scale": [
+          "UJI 150% BEBAN",
+          "KOMPOSIT SERAT KARBON"
+        ],
+        "cutaway": [
+          "BEFORE: SAYAP KAKU",
+          "RETAK & PATAH SAAT GUNCANG"
+        ],
+        "conflict": [
+          "AFTER: SAYAP FLEKSIBEL",
+          "BERFUNGSI SEPERTI PER MOBIL"
+        ],
+        "resolution": [
+          "STRUKTUR SPAR",
+          "SERAP ENERGI ANGIN"
+        ],
+        "closing": [
+          "FISIKA STRUKTUR",
+          "LENTUR ARTINYA KUAT"
+        ]
       },
       "beats": [
         "Kalau lihat sayap pesawat melengkung ke atas pas turbulensi, jangan panik dulu—justru sayap yang kaku itu jauh lebih bahaya.",
@@ -338,7 +655,13 @@
         "Di dunia teknik, bisa melentur itu bukan berarti lemah—justru itu trik paling ampuh biar nggak patah."
       ],
       "caption": "Sayap pesawat melengkung ke atas pas turbulensi, nggak takut patah? Justru kelenturan sampai 7 meter ini berfungsi kayak per mobil buat serap angin!",
-      "hashtags": ["#pesawat", "#aviasi", "#fisika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#pesawat",
+        "#aviasi",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -348,12 +671,30 @@
       "lightingPreset": "warm-heritage",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["USIA 2.000 TAHUN", "BETON MODERN RUSAK 50 TAHUN"],
-        "scale": ["AIR LAUT ASIN", "KOROSI BAJA BETON MODERN"],
-        "cutaway": ["X-RAY BETON ROMAWI", "ABU VULKANIK & KAPUR PANAS"],
-        "conflict": ["RETAK MIKRO MUNCUL", "AIR LAUT MEMICU REAKSI"],
-        "resolution": ["SELF-HEALING KRISTAL", "MENUTUP RETAK OTOMATIS"],
-        "closing": ["SAINS SEJARAH", "BETON PENYEMBUH DIRI"]
+        "hook": [
+          "USIA 2.000 TAHUN",
+          "BETON MODERN RUSAK 50 TAHUN"
+        ],
+        "scale": [
+          "AIR LAUT ASIN",
+          "KOROSI BAJA BETON MODERN"
+        ],
+        "cutaway": [
+          "X-RAY BETON ROMAWI",
+          "ABU VULKANIK & KAPUR PANAS"
+        ],
+        "conflict": [
+          "RETAK MIKRO MUNCUL",
+          "AIR LAUT MEMICU REAKSI"
+        ],
+        "resolution": [
+          "SELF-HEALING KRISTAL",
+          "MENUTUP RETAK OTOMATIS"
+        ],
+        "closing": [
+          "SAINS SEJARAH",
+          "BETON PENYEMBUH DIRI"
+        ]
       },
       "beats": [
         "Dermaga beton modern biasanya udah mulai keropos di usia lima puluh tahun. Tapi pelabuhan Romawi kuno malah makin keras setelah dua ribu tahun!",
@@ -364,7 +705,13 @@
         "Air laut yang jadi musuh utama beton modern, malah disulap orang Romawi jadi obat penyembuh beton mereka."
       ],
       "caption": "Beton modern rusak dalam 50 tahun di laut, tapi beton Romawi malah makin keras setelah 2.000 tahun! Ini rahasia reaksi kristal self-healing-nya.",
-      "hashtags": ["#sejarah", "#tekniksipil", "#sains", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#sejarah",
+        "#tekniksipil",
+        "#sains",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -374,12 +721,30 @@
       "lightingPreset": "night-neon",
       "accentColor": "#ef4444",
       "hud": {
-        "hook": ["BATERAI LITHIUM", "REAKSI BERANTAI 800°C"],
-        "scale": ["SEPARATOR TIPIS", "20 MIKROMETER SAJA"],
-        "cutaway": ["X-RAY SEL BATERAI", "ANODA • SEPARATOR • KATODA"],
-        "conflict": ["TERTUSUK / OVERHEAT", "KORSLETING INTERNAL"],
-        "resolution": ["THERMAL RUNAWAY", "MEMPRODUKSI OKSIGEN SENDIRI"],
-        "closing": ["KESELAMATAN ENERGI", "JANGAN TUSUK BATERAI KEMBUNG"]
+        "hook": [
+          "BATERAI LITHIUM",
+          "REAKSI BERANTAI 800°C"
+        ],
+        "scale": [
+          "SEPARATOR TIPIS",
+          "20 MIKROMETER SAJA"
+        ],
+        "cutaway": [
+          "X-RAY SEL BATERAI",
+          "ANODA • SEPARATOR • KATODA"
+        ],
+        "conflict": [
+          "TERTUSUK / OVERHEAT",
+          "KORSLETING INTERNAL"
+        ],
+        "resolution": [
+          "THERMAL RUNAWAY",
+          "MEMPRODUKSI OKSIGEN SENDIRI"
+        ],
+        "closing": [
+          "KESELAMATAN ENERGI",
+          "JANGAN TUSUK BATERAI KEMBUNG"
+        ]
       },
       "beats": [
         "Kalau baterai lithium di HP atau motor listrik kebakar, kenapa apinya tetap nyala hebat padahal udah disiram air?",
@@ -390,7 +755,13 @@
         "Makanya kalau lihat baterai HP mulai kembung, jangan pernah nekat ditekan apalagi ditusuk ya."
       ],
       "caption": "Baterai lithium kebakar, kok tetap nyala walau disiram air? Ternyata saat korsleting, baterai memproduksi gas oksigennya sendiri di dalam!",
-      "hashtags": ["#baterai", "#sains", "#teknologi", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#baterai",
+        "#sains",
+        "#teknologi",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -400,12 +771,30 @@
       "lightingPreset": "golden-hour",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["BENTANG 2 KILOMETER", "DITOPANG KABEL BAJA"],
-        "scale": ["27.000 KAWAT BAJA", "DILILIT JADI 1 KABEL"],
-        "cutaway": ["X-RAY ALIRAN GAYA", "TARIK DI KABEL • TEKAN DI MENARA"],
-        "conflict": ["BEBAN RIBUAN MOBIL", "DISALURKAN KE JANGKAR BETON"],
-        "resolution": ["BLOK ANCHORAGE", "TERTANAM DI BATU BUMI"],
-        "closing": ["TEKNIK SIPIL", "TARIK DAN TEKAN SEIMBANG"]
+        "hook": [
+          "BENTANG 2 KILOMETER",
+          "DITOPANG KABEL BAJA"
+        ],
+        "scale": [
+          "27.000 KAWAT BAJA",
+          "DILILIT JADI 1 KABEL"
+        ],
+        "cutaway": [
+          "X-RAY ALIRAN GAYA",
+          "TARIK DI KABEL • TEKAN DI MENARA"
+        ],
+        "conflict": [
+          "BEBAN RIBUAN MOBIL",
+          "DISALURKAN KE JANGKAR BETON"
+        ],
+        "resolution": [
+          "BLOK ANCHORAGE",
+          "TERTANAM DI BATU BUMI"
+        ],
+        "closing": [
+          "TEKNIK SIPIL",
+          "TARIK DAN TEKAN SEIMBANG"
+        ]
       },
       "beats": [
         "Jembatan gantung panjangnya bisa dua kilometer tanpa satu pun tiang di tengah laut. Kok kuat nahan ribuan mobil sekaligus?",
@@ -416,7 +805,13 @@
         "Baja jago banget ditarik, menara jago banget ditekan—kombinasi inilah yang bikin jembatan seolah melayang di atas laut."
       ],
       "caption": "Nggak ada tiang di tengah laut, kok jembatan gantung kuat nahan ribuan mobil? Ternyata kabelnya berisi 27.000 kawat baja yang dikunci ke blok beton!",
-      "hashtags": ["#jembatan", "#tekniksipil", "#fisika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#jembatan",
+        "#tekniksipil",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -426,12 +821,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#f97316",
       "hud": {
-        "hook": ["200.000 RPM", "TENAGA DARI ASAP KNALPOT"],
-        "scale": ["2 RUANG BERSEBELAHAN", "TURBIN PANAS & KOMPRESOR"],
-        "cutaway": ["X-RAY TURBOCHARGER", "POROS TUNGGAL BERPUTAR"],
-        "conflict": ["GAS BUANG PANAS", "MEMUTAR BALING-BALING TURBIN"],
-        "resolution": ["INTERCOOLER DINGIN", "UDARA PADAT MASUK SILINDER"],
-        "closing": ["REKAYASA MESIN", "MESIN KECIL TENAGA BESAR"]
+        "hook": [
+          "200.000 RPM",
+          "TENAGA DARI ASAP KNALPOT"
+        ],
+        "scale": [
+          "2 RUANG BERSEBELAHAN",
+          "TURBIN PANAS & KOMPRESOR"
+        ],
+        "cutaway": [
+          "X-RAY TURBOCHARGER",
+          "POROS TUNGGAL BERPUTAR"
+        ],
+        "conflict": [
+          "GAS BUANG PANAS",
+          "MEMUTAR BALING-BALING TURBIN"
+        ],
+        "resolution": [
+          "INTERCOOLER DINGIN",
+          "UDARA PADAT MASUK SILINDER"
+        ],
+        "closing": [
+          "REKAYASA MESIN",
+          "MESIN KECIL TENAGA BESAR"
+        ]
       },
       "beats": [
         "Mesin mobil sekarang ukurannya cuma seribu cc, tapi tenaganya bisa ngalahin mesin besar cuma gara-gara alat mirip rumah keong bernama turbo. Gimana caranya?",
@@ -442,7 +855,13 @@
         "Jadi turbo itu sebenarnya mendaur ulang tenaga sampah dari knalpot jadi dorongan ekstra di bawah kap mesinmu."
       ],
       "caption": "Mesin kecil 1.000cc pakai turbo, kok tenaganya jadi gede banget? Ternyata turbo mendaur ulang gas buang knalpot buat muter turbin 200.000 RPM!",
-      "hashtags": ["#turbo", "#otomotif", "#mesin", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#turbo",
+        "#otomotif",
+        "#mesin",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -452,12 +871,30 @@
       "lightingPreset": "deep-ocean",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["99% INTERNET DUNIA", "LEWAT KABEL DASAR LAUT"],
-        "scale": ["SEUKURAN RAMBUT", "KECEPATAN CAHAYA"],
-        "cutaway": ["X-RAY FIBER OPTIK", "INTI KACA & LAPISAN CLADDING"],
-        "conflict": ["TOTAL INTERNAL REFLECTION", "CAHAYA MEMANTUL ZIG-ZAG"],
-        "resolution": ["LAPISAN BAJA & TEMBAGA", "TAHAN GIGITAN HIU & TEKANAN"],
-        "closing": ["FISIKA OPTIK", "INTERNET DI DASAR SAMUDRA"]
+        "hook": [
+          "99% INTERNET DUNIA",
+          "LEWAT KABEL DASAR LAUT"
+        ],
+        "scale": [
+          "SEUKURAN RAMBUT",
+          "KECEPATAN CAHAYA"
+        ],
+        "cutaway": [
+          "X-RAY FIBER OPTIK",
+          "INTI KACA & LAPISAN CLADDING"
+        ],
+        "conflict": [
+          "TOTAL INTERNAL REFLECTION",
+          "CAHAYA MEMANTUL ZIG-ZAG"
+        ],
+        "resolution": [
+          "LAPISAN BAJA & TEMBAGA",
+          "TAHAN GIGITAN HIU & TEKANAN"
+        ],
+        "closing": [
+          "FISIKA OPTIK",
+          "INTERNET DI DASAR SAMUDRA"
+        ]
       },
       "beats": [
         "Hampir semua internet antar benua itu ternyata nggak lewat satelit, tapi ngebut lewat kabel serat kaca di dasar samudra.",
@@ -468,7 +905,13 @@
         "Jadi tiap kamu buka video dari luar negeri, jutaan kedipan cahaya baru aja mantul ribuan kilometer di bawah laut."
       ],
       "caption": "99% internet dunia ternyata lewat kabel kaca setipis rambut di dasar laut! Gimana cahaya bisa belok-belok tanpa bocor di dalam fiber optik?",
-      "hashtags": ["#internet", "#fiberoptik", "#teknologi", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#internet",
+        "#fiberoptik",
+        "#teknologi",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -478,12 +921,30 @@
       "lightingPreset": "overcast-industrial",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["GEMPA 8 MAGNITUDO", "GEDUNG TETAP TENANG"],
-        "scale": ["BASE ISOLATION", "BANTALAN KARET & BAJA"],
-        "cutaway": ["BEFORE: PONDASI KAKU", "GUNCANGAN NAIK KE ATAS"],
-        "conflict": ["AFTER: ISOLATOR SEISMIK", "TANAH BERGESER, GEDUNG DIAM"],
-        "resolution": ["INTI TIMAH PEREDAM", "SERAP ENERGI GEMPA 70%"],
-        "closing": ["REKAYASA SEISMIK", "MEMUTUS JALUR GETARAN"]
+        "hook": [
+          "GEMPA 8 MAGNITUDO",
+          "GEDUNG TETAP TENANG"
+        ],
+        "scale": [
+          "BASE ISOLATION",
+          "BANTALAN KARET & BAJA"
+        ],
+        "cutaway": [
+          "BEFORE: PONDASI KAKU",
+          "GUNCANGAN NAIK KE ATAS"
+        ],
+        "conflict": [
+          "AFTER: ISOLATOR SEISMIK",
+          "TANAH BERGESER, GEDUNG DIAM"
+        ],
+        "resolution": [
+          "INTI TIMAH PEREDAM",
+          "SERAP ENERGI GEMPA 70%"
+        ],
+        "closing": [
+          "REKAYASA SEISMIK",
+          "MEMUTUS JALUR GETARAN"
+        ]
       },
       "beats": [
         "Gedung-gedung tinggi di Jepang sering kena gempa gede, tapi kok bangunannya tetap anteng dan nggak gampang roboh?",
@@ -494,7 +955,13 @@
         "Jadi daripada ngelawan gempa pakai beton kaku, insinyur malah ngebiarin buminya gerak bebas di bawah bangunan."
       ],
       "caption": "Gedung tinggi di Jepang kok tetap anteng pas gempa besar? Ternyata bangunannya 'melayang' di atas bantalan karet & baja bernama Base Isolator!",
-      "hashtags": ["#gempa", "#jepang", "#tekniksipil", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#gempa",
+        "#jepang",
+        "#tekniksipil",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -504,12 +971,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["MESIN TURBOFAN", "80% DORONGAN UDARA DINGIN"],
-        "scale": ["BYPASS RATIO 10:1", "KIPAS TITANIUM RAKSASA"],
-        "cutaway": ["X-RAY MESIN JET", "INTI API & SALURAN BYPASS"],
-        "conflict": ["SUCK • SQUEEZE • BANG • BLOW", "MEMUTAR KIPAS DEPAN"],
-        "resolution": ["ALIRAN BYPASS DINGIN", "HEMAT BBM & LEBIH SENYAP"],
-        "closing": ["TEKNIK DIRGANTARA", "KIPAS RAKSASA BERMESIN JET"]
+        "hook": [
+          "MESIN TURBOFAN",
+          "80% DORONGAN UDARA DINGIN"
+        ],
+        "scale": [
+          "BYPASS RATIO 10:1",
+          "KIPAS TITANIUM RAKSASA"
+        ],
+        "cutaway": [
+          "X-RAY MESIN JET",
+          "INTI API & SALURAN BYPASS"
+        ],
+        "conflict": [
+          "SUCK • SQUEEZE • BANG • BLOW",
+          "MEMUTAR KIPAS DEPAN"
+        ],
+        "resolution": [
+          "ALIRAN BYPASS DINGIN",
+          "HEMAT BBM & LEBIH SENYAP"
+        ],
+        "closing": [
+          "TEKNIK DIRGANTARA",
+          "KIPAS RAKSASA BERMESIN JET"
+        ]
       },
       "beats": [
         "Banyak yang ngira pesawat bisa ngebut karena semburan api panas mesin jet. Padahal delapan puluh persen dorongannya justru dari udara dingin!",
@@ -520,7 +1005,13 @@
         "Konsep kipas raksasa inilah yang bikin pesawat modern jauh lebih senyap dan irit bahan bakar buat nyebrang samudra."
       ],
       "caption": "Ternyata 80% dorongan mesin jet pesawat bukan dari api, tapi dari udara dingin! Intip rahasia kipas raksasa & Bypass Duct dalam 3D X-Ray.",
-      "hashtags": ["#mesinjet", "#pesawat", "#teknik", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#mesinjet",
+        "#pesawat",
+        "#teknik",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -530,12 +1021,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["MOBIL BARU RINGSEK?", "BUKAN KARENA TIPIS!"],
-        "scale": ["CRUMPLE ZONE", "SERAP ENERGI TABRAKAN"],
-        "cutaway": ["BEFORE: BODI KAKU", "GAYA HANTAM LANGSUNG KE KRU"],
-        "conflict": ["AFTER: RANGKA MELIPAT", "MEMPERPANJANG WAKTU BENTURAN"],
-        "resolution": ["SANGKAR KABIN BAJA", "PENUMPANG TETAP UTUH"],
-        "closing": ["FISIKA IMPULS", "KORBANKAN DEPAN, SELAMATKAN KABIN"]
+        "hook": [
+          "MOBIL BARU RINGSEK?",
+          "BUKAN KARENA TIPIS!"
+        ],
+        "scale": [
+          "CRUMPLE ZONE",
+          "SERAP ENERGI TABRAKAN"
+        ],
+        "cutaway": [
+          "BEFORE: BODI KAKU",
+          "GAYA HANTAM LANGSUNG KE KRU"
+        ],
+        "conflict": [
+          "AFTER: RANGKA MELIPAT",
+          "MEMPERPANJANG WAKTU BENTURAN"
+        ],
+        "resolution": [
+          "SANGKAR KABIN BAJA",
+          "PENUMPANG TETAP UTUH"
+        ],
+        "closing": [
+          "FISIKA IMPULS",
+          "KORBANKAN DEPAN, SELAMATKAN KABIN"
+        ]
       },
       "beats": [
         "Banyak yang bilang mobil jadul lebih aman soalnya bodinya keras dan nggak penyok pas tabrakan. Padahal secara fisika, itu malah jauh lebih bahaya!",
@@ -546,7 +1055,13 @@
         "Jadi bagian depan yang ringsek parah itu sebenarnya lagi berkorban nyerap benturan biar orang di dalam tetap selamat."
       ],
       "caption": "Mobil modern gampang ringsek depannya bukan karena kaleng—ternyata memang sengaja dirancang jadi Crumple Zone buat berkorban nyelametin kabin!",
-      "hashtags": ["#otomotif", "#fisika", "#mobil", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#otomotif",
+        "#fisika",
+        "#mobil",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -556,12 +1071,30 @@
       "lightingPreset": "deep-ocean",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["BERAT 10.000 TON", "NAIK TURUN SESUKA HATI"],
-        "scale": ["PRINSIP ARCHIMEDES", "ATUR MASSA JENIS LAMBUNG"],
-        "cutaway": ["X-RAY TANGKI BALLAST", "KATUP VENTILASI ATAS"],
-        "conflict": ["MODE MENYELAM", "AIR LAUT MENGISI TANGKI"],
-        "resolution": ["MODE MUNCUL", "UDARA BERTEKANAN DORONG AIR"],
-        "closing": ["FISIKA KELAUTAN", "PARU-PARU BAJA DI LAUT"]
+        "hook": [
+          "BERAT 10.000 TON",
+          "NAIK TURUN SESUKA HATI"
+        ],
+        "scale": [
+          "PRINSIP ARCHIMEDES",
+          "ATUR MASSA JENIS LAMBUNG"
+        ],
+        "cutaway": [
+          "X-RAY TANGKI BALLAST",
+          "KATUP VENTILASI ATAS"
+        ],
+        "conflict": [
+          "MODE MENYELAM",
+          "AIR LAUT MENGISI TANGKI"
+        ],
+        "resolution": [
+          "MODE MUNCUL",
+          "UDARA BERTEKANAN DORONG AIR"
+        ],
+        "closing": [
+          "FISIKA KELAUTAN",
+          "PARU-PARU BAJA DI LAUT"
+        ]
       },
       "beats": [
         "Kapal selam baja beratnya bisa sepuluh ribu ton. Kok bisa ngapung kayak kapal biasa, terus tiba-tiba tenggelam dan naik lagi?",
@@ -572,7 +1105,13 @@
         "Mirip ikan pakai kantong renang, kapal selam ngatur naik turun cuma dengan tukar-tukar isi udara dan air."
       ],
       "caption": "Kapal selam baja 10.000 ton, gimana cara tenggelam dan naik lagi ke permukaan? Ternyata cuma tukar udara & air di Tangki Ballast!",
-      "hashtags": ["#kapalselam", "#fisika", "#sains", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#kapalselam",
+        "#fisika",
+        "#sains",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -582,12 +1121,30 @@
       "lightingPreset": "high-altitude",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["KETINGGIAN 10 KM", "TEKANAN KABIN 8 PSI"],
-        "scale": ["BEBAN 10 TON", "MENEKAN PINTU DARI DALAM"],
-        "cutaway": ["X-RAY PLUG DOOR", "PINTU LEBIH BESAR DARI BINGKAI"],
-        "conflict": ["HARUS DITARIK KE DALAM", "MELAWAN TEKANAN 10 TON"],
-        "resolution": ["TERKUNCI OTOMATIS", "FISIKA MENJAGA PINTU RAPAT"],
-        "closing": ["REKAYASA AVIASI", "DESAIN SUMBAT WASTAFEL"]
+        "hook": [
+          "KETINGGIAN 10 KM",
+          "TEKANAN KABIN 8 PSI"
+        ],
+        "scale": [
+          "BEBAN 10 TON",
+          "MENEKAN PINTU DARI DALAM"
+        ],
+        "cutaway": [
+          "X-RAY PLUG DOOR",
+          "PINTU LEBIH BESAR DARI BINGKAI"
+        ],
+        "conflict": [
+          "HARUS DITARIK KE DALAM",
+          "MELAWAN TEKANAN 10 TON"
+        ],
+        "resolution": [
+          "TERKUNCI OTOMATIS",
+          "FISIKA MENJAGA PINTU RAPAT"
+        ],
+        "closing": [
+          "REKAYASA AVIASI",
+          "DESAIN SUMBAT WASTAFEL"
+        ]
       },
       "beats": [
         "Kalau ada orang nekat narik tuas pintu pesawat di ketinggian sepuluh kilometer, pintunya beneran bisa kebuka nggak sih?",
@@ -598,7 +1155,13 @@
         "Jadi selama pesawat mengudara, tekanan udara kabin sendiri yang ngunci pintu seribu kali lebih kuat dari gembok mana pun."
       ],
       "caption": "Kalau ada yang nekat buka pintu pesawat di langit, emang bisa kebuka? Ternyata desain Plug Door + tekanan 10 ton bikin pintu terkunci mati!",
-      "hashtags": ["#pesawat", "#aviasi", "#fisika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#pesawat",
+        "#aviasi",
+        "#fisika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -608,12 +1171,30 @@
       "lightingPreset": "overcast-industrial",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["AIR WADUK", "JADI LISTRIK SATU KOTA"],
-        "scale": ["PIPA PENSTOCK", "TEKANAN GRAVITASI MASIF"],
-        "cutaway": ["X-RAY PLTA", "TURBIN FRANCIS BERPUTAR"],
-        "conflict": ["MAGNET RAKSASA", "BERPUTAR DI KUMPARAN TEMBAGA"],
-        "resolution": ["INDUKSI FARADAY", "ELEKTRON MENGALIR KE RUMAH"],
-        "closing": ["ENERGI TERBARUKAN", "GRAVITASI JADI CAHAYA"]
+        "hook": [
+          "AIR WADUK",
+          "JADI LISTRIK SATU KOTA"
+        ],
+        "scale": [
+          "PIPA PENSTOCK",
+          "TEKANAN GRAVITASI MASIF"
+        ],
+        "cutaway": [
+          "X-RAY PLTA",
+          "TURBIN FRANCIS BERPUTAR"
+        ],
+        "conflict": [
+          "MAGNET RAKSASA",
+          "BERPUTAR DI KUMPARAN TEMBAGA"
+        ],
+        "resolution": [
+          "INDUKSI FARADAY",
+          "ELEKTRON MENGALIR KE RUMAH"
+        ],
+        "closing": [
+          "ENERGI TERBARUKAN",
+          "GRAVITASI JADI CAHAYA"
+        ]
       },
       "beats": [
         "Air cuma ngalir jatuh dari waduk, kok bisa berubah jadi listrik yang nyalain jutaan lampu di rumah kita?",
@@ -624,7 +1205,14 @@
         "Habis muter turbin, airnya balik lagi ke sungai dengan bersih—mengubah gravitasi bumi jadi listrik tanpa asap."
       ],
       "caption": "Air cuma jatuh dari waduk, kok bisa jadi listrik satu kota? Intip perjalanan air lewat pipa Penstock, Turbin, dan Generator dalam 3D X-Ray!",
-      "hashtags": ["#listrik", "#energi", "#plta", "#animasi3d", "#edukasi", "#sains"],
+      "hashtags": [
+        "#listrik",
+        "#energi",
+        "#plta",
+        "#animasi3d",
+        "#edukasi",
+        "#sains"
+      ],
       "status": "pending"
     },
     {
@@ -634,12 +1222,30 @@
       "lightingPreset": "night-neon",
       "accentColor": "#22c55e",
       "hud": {
-        "hook": ["INJAK REM", "BATERAI JUSTRU TERISI!"],
-        "scale": ["REGENERATIVE BRAKING", "HEMAT ENERGI HINGGA 30%"],
-        "cutaway": ["BEFORE: REM GESEKAN", "ENERGI TERBUANG JADI PANAS"],
-        "conflict": ["AFTER: MOTOR JADI GENERATOR", "RODA MEMUTAR BALIK MOTOR"],
-        "resolution": ["ALIRAN LISTRIK BALIK", "KEMBALI KE PACK BATERAI"],
-        "closing": ["TEKNOLOGI EV", "ENERGI GERAK DIDAUR ULANG"]
+        "hook": [
+          "INJAK REM",
+          "BATERAI JUSTRU TERISI!"
+        ],
+        "scale": [
+          "REGENERATIVE BRAKING",
+          "HEMAT ENERGI HINGGA 30%"
+        ],
+        "cutaway": [
+          "BEFORE: REM GESEKAN",
+          "ENERGI TERBUANG JADI PANAS"
+        ],
+        "conflict": [
+          "AFTER: MOTOR JADI GENERATOR",
+          "RODA MEMUTAR BALIK MOTOR"
+        ],
+        "resolution": [
+          "ALIRAN LISTRIK BALIK",
+          "KEMBALI KE PACK BATERAI"
+        ],
+        "closing": [
+          "TEKNOLOGI EV",
+          "ENERGI GERAK DIDAUR ULANG"
+        ]
       },
       "beats": [
         "Di mobil bensin, tiap kali kamu ngerem, semua tenaga gerak mobil terbuang percuma jadi panas di kampas rem.",
@@ -650,7 +1256,13 @@
         "Jadinya bukan cuma jarak tempuh nambah sampai tiga puluh persen, tapi kampas rem mobil listrik juga awet bertahun-tahun."
       ],
       "caption": "Mobil listrik pas ngerem, kok baterainya malah nambah? Ternyata motor listriknya langsung balik fungsi jadi generator lewat Regenerative Braking!",
-      "hashtags": ["#mobillistrik", "#ev", "#teknologi", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#mobillistrik",
+        "#ev",
+        "#teknologi",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -660,12 +1272,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["ANAK TANGGA HILANG", "KE MANA PERGINYA?"],
-        "scale": ["RANTAI LOOP TERTUTUP", "2 REL PEMANDU BERBEDA"],
-        "cutaway": ["X-RAY BAWAH LANTAI", "RODA DEPAN & BELAKANG"],
-        "conflict": ["REL BERPISAH", "TANGGA DATAR JADI BERTINGKAT"],
-        "resolution": ["SISIR PENGAMAN COMB", "SENSOR BERHENTI OTOMATIS"],
-        "closing": ["MEKANIKA CERDAS", "GEOMETRI 2 REL TERSEMBUNYI"]
+        "hook": [
+          "ANAK TANGGA HILANG",
+          "KE MANA PERGINYA?"
+        ],
+        "scale": [
+          "RANTAI LOOP TERTUTUP",
+          "2 REL PEMANDU BERBEDA"
+        ],
+        "cutaway": [
+          "X-RAY BAWAH LANTAI",
+          "RODA DEPAN & BELAKANG"
+        ],
+        "conflict": [
+          "REL BERPISAH",
+          "TANGGA DATAR JADI BERTINGKAT"
+        ],
+        "resolution": [
+          "SISIR PENGAMAN COMB",
+          "SENSOR BERHENTI OTOMATIS"
+        ],
+        "closing": [
+          "MEKANIKA CERDAS",
+          "GEOMETRI 2 REL TERSEMBUNYI"
+        ]
       },
       "beats": [
         "Pernah kepikiran nggak, anak tangga eskalator yang tiba-tiba rata terus masuk ke bawah lantai mal itu sebenarnya pergi ke mana?",
@@ -676,7 +1306,13 @@
         "Jadi nggak ada tangga yang dilipat atau hilang—semuanya cuma muter balik dalam posisi terbalik di kolong bawah eskalator."
       ],
       "caption": "Anak tangga eskalator hilang ke bawah lantai, perginya ke mana? Intip rahasia 2 rel tersembunyi di bawah eskalator lewat 3D X-Ray!",
-      "hashtags": ["#eskalator", "#mekanika", "#teknik", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#eskalator",
+        "#mekanika",
+        "#teknik",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -686,12 +1322,30 @@
       "lightingPreset": "night-neon",
       "accentColor": "#22d3ee",
       "hud": {
-        "hook": ["600 KM/JAM", "MELAYANG 10 CM DI ATAS REL"],
-        "scale": ["NOL GESEKAN RODA", "MAGNET SUPERKONDUKTOR"],
-        "cutaway": ["X-RAY REL MAGLEV", "KUTUB UTARA & SELATAN"],
-        "conflict": ["GELOMBANG MAGNET BERGERAK", "MENARIK & MENDORONG KERETA"],
-        "resolution": ["STABIL OTOMATIS", "TERPUSAT DI TENGAH JALUR"],
-        "closing": ["TRANSPORTASI MASA DEPAN", "TERBANG DI ATAS MAGNET"]
+        "hook": [
+          "600 KM/JAM",
+          "MELAYANG 10 CM DI ATAS REL"
+        ],
+        "scale": [
+          "NOL GESEKAN RODA",
+          "MAGNET SUPERKONDUKTOR"
+        ],
+        "cutaway": [
+          "X-RAY REL MAGLEV",
+          "KUTUB UTARA & SELATAN"
+        ],
+        "conflict": [
+          "GELOMBANG MAGNET BERGERAK",
+          "MENARIK & MENDORONG KERETA"
+        ],
+        "resolution": [
+          "STABIL OTOMATIS",
+          "TERPUSAT DI TENGAH JALUR"
+        ],
+        "closing": [
+          "TRANSPORTASI MASA DEPAN",
+          "TERBANG DI ATAS MAGNET"
+        ]
       },
       "beats": [
         "Kereta biasa mentok di tiga ratus lima puluh kilometer per jam gara-gara gesekan roda. Tapi Maglev bisa tembus enam ratus kilometer per jam tanpa nyentuh rel!",
@@ -702,7 +1356,14 @@
         "Karena nggak ada gesekan roda sama sekali, Maglev meluncur senyap kayak pesawat yang terbang rendah di atas bumi."
       ],
       "caption": "Kereta Maglev ngebut 600 km/jam sambil melayang tanpa roda, gimana caranya? Lihat permainan kutub magnet tarik-dorong dalam 3D X-Ray!",
-      "hashtags": ["#maglev", "#kereta", "#fisika", "#teknologi", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#maglev",
+        "#kereta",
+        "#fisika",
+        "#teknologi",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -712,12 +1373,30 @@
       "lightingPreset": "studio-crisp",
       "accentColor": "#f97316",
       "hud": {
-        "hook": ["TANPA API", "PANAS DALAM 30 DETIK"],
-        "scale": ["2,45 GIGAHERTZ", "GELOMBANG ELEKTROMAGNETIK"],
-        "cutaway": ["X-RAY MICROWAVE", "TABUNG MAGNETRON"],
-        "conflict": ["MOLEKUL AIR DIPOL", "BERPUTAR 2,4 MILIAR KALI/DETIK"],
-        "resolution": ["GESEKAN MOLEKUL", "PIRING TETAP DINGIN"],
-        "closing": ["FISIKA DAPUR", "JARING KACA PENAHAN GELOMBANG"]
+        "hook": [
+          "TANPA API",
+          "PANAS DALAM 30 DETIK"
+        ],
+        "scale": [
+          "2,45 GIGAHERTZ",
+          "GELOMBANG ELEKTROMAGNETIK"
+        ],
+        "cutaway": [
+          "X-RAY MICROWAVE",
+          "TABUNG MAGNETRON"
+        ],
+        "conflict": [
+          "MOLEKUL AIR DIPOL",
+          "BERPUTAR 2,4 MILIAR KALI/DETIK"
+        ],
+        "resolution": [
+          "GESEKAN MOLEKUL",
+          "PIRING TETAP DINGIN"
+        ],
+        "closing": [
+          "FISIKA DAPUR",
+          "JARING KACA PENAHAN GELOMBANG"
+        ]
       },
       "beats": [
         "Kok bisa ya microwave bikin makanan panas ngepul cuma dalam tiga puluh detik, padahal nggak ada api dan piringnya tetap dingin?",
@@ -728,7 +1407,13 @@
         "Terus lubang kecil di kaca pintunya? Ukurannya jauh lebih kecil dari gelombang mikro, jadi radiasinya terkunci aman di dalam."
       ],
       "caption": "Microwave nggak pakai api, kok makanan panas tapi piring tetap dingin? Ternyata molekul airnya diputar 2,4 miliar kali per detik!",
-      "hashtags": ["#microwave", "#fisika", "#sains", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#microwave",
+        "#fisika",
+        "#sains",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -738,12 +1423,30 @@
       "lightingPreset": "high-altitude",
       "accentColor": "#38bdf8",
       "hud": {
-        "hook": ["UJUNG SAYAP MELENGKUNG", "HEMAT MILIARAN RUPIAH BBM"],
-        "scale": ["WINGTIP VORTEX", "PUSARAN ANGIN PENGHAMBAT"],
-        "cutaway": ["BEFORE: SAYAP RATA", "UDARA BAWAH BOCOR KE ATAS"],
-        "conflict": ["AFTER: DENGAN WINGLET", "PUSARAN ANGIN DIPECAH"],
-        "resolution": ["DRAG TURUN 5%", "TERBANG LEBIH JAUH & STABIL"],
-        "closing": ["AERODINAMIKA 3D", "INSPIRASI SAYAP ELANG"]
+        "hook": [
+          "UJUNG SAYAP MELENGKUNG",
+          "HEMAT MILIARAN RUPIAH BBM"
+        ],
+        "scale": [
+          "WINGTIP VORTEX",
+          "PUSARAN ANGIN PENGHAMBAT"
+        ],
+        "cutaway": [
+          "BEFORE: SAYAP RATA",
+          "UDARA BAWAH BOCOR KE ATAS"
+        ],
+        "conflict": [
+          "AFTER: DENGAN WINGLET",
+          "PUSARAN ANGIN DIPECAH"
+        ],
+        "resolution": [
+          "DRAG TURUN 5%",
+          "TERBANG LEBIH JAUH & STABIL"
+        ],
+        "closing": [
+          "AERODINAMIKA 3D",
+          "INSPIRASI SAYAP ELANG"
+        ]
       },
       "beats": [
         "Lekukan kecil di ujung sayap pesawat ini kelihatannya cuma gaya-gayaan, padahal bisa hemat ratusan ribu liter bahan bakar tiap tahun!",
@@ -754,7 +1457,13 @@
         "Pusaran anginnya langsung melemah, hambatan turun lima persen, dan pesawat bisa terbang jauh lebih hemat."
       ],
       "caption": "Ujung sayap pesawat melengkung ke atas, emang cuma hiasan? Ternyata terinspirasi bulu sayap elang buat mecah pusaran angin penghambat!",
-      "hashtags": ["#aviasi", "#pesawat", "#aerodinamika", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#aviasi",
+        "#pesawat",
+        "#aerodinamika",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     },
     {
@@ -764,12 +1473,30 @@
       "lightingPreset": "deep-ocean",
       "accentColor": "#f59e0b",
       "hud": {
-        "hook": ["TEROWONGAN BAWAH LAUT", "KENAPA TIDAK BANJIR?"],
-        "scale": ["MESIN TBM 15 METER", "PABRIK BERJALAN DI BAWAH TANAH"],
-        "cutaway": ["X-RAY CUTTERHEAD", "RUANG TEKANAN LUMPUR"],
-        "conflict": ["TEKANAN AIR LAUT", "DITAHAN BALIK OLEH PERISAI"],
-        "resolution": ["CINCIN BETON PRECAST", "LANGSUNG DIPASANG KEDAP AIR"],
-        "closing": ["MEGA PROYEK 3D", "GALI & BETON SEKALIGUS"]
+        "hook": [
+          "TEROWONGAN BAWAH LAUT",
+          "KENAPA TIDAK BANJIR?"
+        ],
+        "scale": [
+          "MESIN TBM 15 METER",
+          "PABRIK BERJALAN DI BAWAH TANAH"
+        ],
+        "cutaway": [
+          "X-RAY CUTTERHEAD",
+          "RUANG TEKANAN LUMPUR"
+        ],
+        "conflict": [
+          "TEKANAN AIR LAUT",
+          "DITAHAN BALIK OLEH PERISAI"
+        ],
+        "resolution": [
+          "CINCIN BETON PRECAST",
+          "LANGSUNG DIPASANG KEDAP AIR"
+        ],
+        "closing": [
+          "MEGA PROYEK 3D",
+          "GALI & BETON SEKALIGUS"
+        ]
       },
       "beats": [
         "Gali terowongan kereta sepanjang lima puluh kilometer tepat di bawah dasar laut—kok nggak langsung bocor dan kebanjiran air samudra?",
@@ -780,7 +1507,13 @@
         "Jadi di bawah dasar laut, mesin ini beneran nggali sekaligus bangun tembok beton anti bocor di saat yang sama."
       ],
       "caption": "Gali terowongan tepat di bawah laut, kok nggak kebanjiran? Ternyata mesin bor TBM menyeimbangkan tekanan air sekaligus pasang beton otomatis!",
-      "hashtags": ["#terowongan", "#tekniksipil", "#megaproyek", "#animasi3d", "#edukasi"],
+      "hashtags": [
+        "#terowongan",
+        "#tekniksipil",
+        "#megaproyek",
+        "#animasi3d",
+        "#edukasi"
+      ],
       "status": "pending"
     }
   ]

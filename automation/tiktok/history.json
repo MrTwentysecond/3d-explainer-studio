@@ -24,5 +24,17 @@
         "target": "direct"
       }
     }
+  },
+  {
+    "slug": "pesawat-disambar-petir",
+    "title": "Pesawat Disambar Petir di Langit, Kok Nggak Meledak?",
+    "publishedAt": "2026-12-13T03:33:54.372Z",
+    "archetype": "aerospace-lightning",
+    "syncMode": "acoustic-exact",
+    "result": {
+      "publishId": "v_inbox_file~v2.7718626005107214343",
+      "status": "SEND_TO_USER_INBOX",
+      "target": "inbox"
+    }
   }
 ]
