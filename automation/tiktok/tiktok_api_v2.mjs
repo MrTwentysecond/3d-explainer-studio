@@ -14,6 +14,21 @@ const TIKTOK_API = "https://open.tiktokapis.com";
 const MAX_SINGLE_CHUNK_BYTES = 64 * 1024 * 1024; // 64 MB
 const DEFAULT_CHUNK_SIZE = 10 * 1024 * 1024; // 10 MB
 
+const ROTATED_TOKEN_FILE = process.env.TIKTOK_ROTATED_TOKEN_FILE || "/tmp/tiktok_rotated_refresh_token";
+
+function persistRotatedRefreshToken(previousToken, nextToken) {
+  if (!nextToken || nextToken === previousToken) return false;
+  try {
+    // Stored OUTSIDE /tmp/daily-out/ so actions/upload-artifact never packages it
+    fs.writeFileSync(ROTATED_TOKEN_FILE, String(nextToken).trim(), { encoding: "utf8", mode: 0o600 });
+    console.log("TikTok rotated the refresh_token — staged securely for automatic GitHub Secret update.");
+    return true;
+  } catch (err) {
+    console.warn(`Warning: failed to stage rotated refresh token: ${err.message}`);
+    return false;
+  }
+}
+
 export async function refreshTikTokAccessToken({ clientKey, clientSecret, refreshToken }) {
   const body = new URLSearchParams({
     client_key: clientKey,
@@ -35,9 +50,13 @@ export async function refreshTikTokAccessToken({ clientKey, clientSecret, refres
     );
   }
 
+  const nextRefreshToken = data.refresh_token || refreshToken;
+  const rotated = persistRotatedRefreshToken(refreshToken, nextRefreshToken);
+
   return {
     accessToken: data.access_token,
-    refreshToken: data.refresh_token || refreshToken,
+    refreshToken: nextRefreshToken,
+    rotated,
     expiresIn: data.expires_in,
     scope: data.scope,
   };

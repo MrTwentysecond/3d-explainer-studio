@@ -409,6 +409,22 @@ async function main() {
   console.log(`Title            : ${ep.title}`);
   console.log(`3D Archetype     : ${ep.archetype} (${ep.lightingPreset})`);
 
+  // Pre-flight TikTok OAuth2 refresh BEFORE 12-minute render:
+  // 1) Fails fast in 2s if refresh_token is invalid/expired (zero wasted render time)
+  // 2) Immediately captures TikTok's rotated refresh_token so GitHub Actions persists it even if later steps fail
+  let preflightToken = null;
+  if (!dryRun && !renderOnly) {
+    const clientKey = process.env.TIKTOK_CLIENT_KEY;
+    const clientSecret = process.env.TIKTOK_CLIENT_SECRET;
+    const refreshToken = process.env.TIKTOK_REFRESH_TOKEN;
+    if (!clientKey || !clientSecret || !refreshToken) {
+      throw new Error("Missing TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REFRESH_TOKEN secrets.");
+    }
+    console.log("Pre-flight: Refreshing TikTok OAuth2 token before rendering...");
+    preflightToken = await refreshTikTokAccessToken({ clientKey, clientSecret, refreshToken });
+    console.log(`TikTok OAuth2 ready (access_token valid ~${Math.round((preflightToken.expiresIn || 7200) / 60)} min).`);
+  }
+
   fs.mkdirSync(AUTO_AUDIO_DIR, { recursive: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -525,16 +541,12 @@ async function main() {
     return;
   }
 
-  // Upload straight to Official TikTok Content Posting API v2
-  const clientKey = process.env.TIKTOK_CLIENT_KEY;
-  const clientSecret = process.env.TIKTOK_CLIENT_SECRET;
-  const refreshToken = process.env.TIKTOK_REFRESH_TOKEN;
-  if (!clientKey || !clientSecret || !refreshToken) {
-    throw new Error("Missing TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REFRESH_TOKEN secrets.");
+  // Upload straight to Official TikTok Content Posting API v2 using pre-flight accessToken
+  // (never call refreshTikTokAccessToken twice because TikTok rotates & invalidates the previous refresh_token!)
+  const tok = preflightToken;
+  if (!tok || !tok.accessToken) {
+    throw new Error("Missing pre-flight TikTok OAuth2 access token.");
   }
-
-  console.log("Refreshing TikTok OAuth2 token...");
-  const tok = await refreshTikTokAccessToken({ clientKey, clientSecret, refreshToken });
 
   const publishTarget = process.env.TIKTOK_PUBLISH_TARGET || "inbox";
   const privacyLevel = process.env.TIKTOK_PRIVACY_LEVEL || "SELF_ONLY";
