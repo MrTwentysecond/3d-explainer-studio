@@ -109,7 +109,13 @@
         "#edukasi",
         "#faktaunik"
       ],
-      "status": "pending"
+      "status": "published",
+      "publishedAt": "2026-12-13T23:26:38.501Z",
+      "publishResult": {
+        "publishId": "v_inbox_file~v2.7718933682353981460",
+        "status": "SEND_TO_USER_INBOX",
+        "target": "inbox"
+      }
     },
     {
       "slug": "kapal-pesiar-tidak-terbalik",
