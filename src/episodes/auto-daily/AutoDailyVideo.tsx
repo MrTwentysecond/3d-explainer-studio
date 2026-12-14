@@ -7,6 +7,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -281,7 +282,10 @@ export const AutoDailyExplainerVideo: React.FC = () => {
   const activeLightingPreset =
     sceneIndex === 1 || sceneIndex === 2 ? "overcast-industrial" : ep.lightingPreset;
 
-  const activePins = getSceneCalloutPins(ep.archetype, sceneIndex, ep.hud);
+  const activePins =
+    ep.customCalloutPins && Array.isArray(ep.customCalloutPins[String(sceneIndex)])
+      ? ep.customCalloutPins[String(sceneIndex)]
+      : getSceneCalloutPins(ep.archetype, sceneIndex, ep.hud);
 
   const bracketSize = Math.round(28 * uiScale);
   const bracketPadX = Math.round(42 * uiScale);
@@ -292,50 +296,58 @@ export const AutoDailyExplainerVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#dce8f5" }}>
       <AbsoluteFill style={{ opacity: masterOpacity }}>
-        <ThreeCanvas
-          width={width}
-          height={height}
-          shadows
-          dpr={1}
-          gl={{ antialias: true, preserveDrawingBuffer: true }}
-          camera={{ fov: isVertical ? 45 : 37, near: 0.1, far: 260 }}
-        >
-          <LightingRig preset={activeLightingPreset} shadowMapSize={1024} />
-          <MultiSceneCameraDirector
-            frame={frame}
-            fps={fps}
-            sceneIndex={sceneIndex}
-            beatStart={beatStart}
-            beatEnd={beatEnd}
-            isVertical={isVertical}
-            archetype={ep.archetype}
+        {ep.blenderVideoRelPath ? (
+          <OffthreadVideo
+            src={staticFile(ep.blenderVideoRelPath)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            muted
           />
-          <AutoWorldFloor
-            accentColor={ep.accentColor}
-            frame60={frame60}
-            archetype={ep.archetype}
-            sceneIndex={sceneIndex}
-          />
-          <ArchetypeHeroSwitch
-            archetype={ep.archetype}
-            frame60={frame60}
-            sceneIndex={sceneIndex}
-            beatLocalFrame60={beatLocalFrame60}
-            cutaway={cutaway}
-            actionIntensity={actionIntensity}
-            accentColor={ep.accentColor}
-          />
-          {/* Three.js Pro Postprocessing: Selective HDR Bloom on lightning/sparks + ACES Filmic ToneMapping */}
-          <EffectComposer multisampling={0}>
-            <Bloom
-              intensity={0.55}
-              luminanceThreshold={1.15}
-              luminanceSmoothing={0.25}
-              mipmapBlur
+        ) : (
+          <ThreeCanvas
+            width={width}
+            height={height}
+            shadows
+            dpr={1}
+            gl={{ antialias: true, preserveDrawingBuffer: true }}
+            camera={{ fov: isVertical ? 45 : 37, near: 0.1, far: 260 }}
+          >
+            <LightingRig preset={activeLightingPreset} shadowMapSize={1024} />
+            <MultiSceneCameraDirector
+              frame={frame}
+              fps={fps}
+              sceneIndex={sceneIndex}
+              beatStart={beatStart}
+              beatEnd={beatEnd}
+              isVertical={isVertical}
+              archetype={ep.archetype}
             />
-            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          </EffectComposer>
-        </ThreeCanvas>
+            <AutoWorldFloor
+              accentColor={ep.accentColor}
+              frame60={frame60}
+              archetype={ep.archetype}
+              sceneIndex={sceneIndex}
+            />
+            <ArchetypeHeroSwitch
+              archetype={ep.archetype}
+              frame60={frame60}
+              sceneIndex={sceneIndex}
+              beatLocalFrame60={beatLocalFrame60}
+              cutaway={cutaway}
+              actionIntensity={actionIntensity}
+              accentColor={ep.accentColor}
+            />
+            {/* Three.js Pro Postprocessing: Selective HDR Bloom on lightning/sparks + ACES Filmic ToneMapping */}
+            <EffectComposer multisampling={0}>
+              <Bloom
+                intensity={0.55}
+                luminanceThreshold={1.15}
+                luminanceSmoothing={0.25}
+                mipmapBlur
+              />
+              <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+            </EffectComposer>
+          </ThreeCanvas>
+        )}
 
         {/* Subtle Editorial Edge Vignette */}
         <AbsoluteFill
@@ -447,57 +459,138 @@ export const AutoDailyExplainerVideo: React.FC = () => {
         />
       )}
 
-      {/* 5 Tactile Part-Snap Clicks during Staggered Opening Assembly */}
-      {[4, 11, 18, 25, 32].map((fStart, i) => (
-        <Sequence key={`snap-${i}`} from={fStart} durationInFrames={8}>
-          <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.34} />
-        </Sequence>
-      ))}
+      {/* === PRO MICRO-SFX CUES (TAILORED FOR ELEVATOR BRAKE BLENDER SCENES OR DEFAULT) === */}
+      {ep.sfxProfile === "elevator-brake" ? (
+        <>
+          {/* Scene 0: Cable Snap Spark + Dramatic Drop Impact */}
+          <Sequence from={Math.max(1, bf[0] + Math.round((bf[1] - bf[0]) * 0.36))} durationInFrames={22}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.48} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[0] + Math.round((bf[1] - bf[0]) * 0.40))} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.44} />
+          </Sequence>
 
-      {/* Lightning Strike Electric Zap on Nose (Scene 0) */}
-      <Sequence from={39} durationInFrames={24}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.44} />
-      </Sequence>
+          {/* 5 Crisp Whip-Whoosh Cues on Every Scene Hard-Cut */}
+          {[1, 2, 3, 4, 5].map((bi) => (
+            <Sequence key={`whoosh-${bi}`} from={Math.max(1, bf[bi] - 2)} durationInFrames={14}>
+              <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.38} />
+            </Sequence>
+          ))}
 
-      {/* 5 Crisp Whip-Whoosh Cues on Every Scene Hard-Cut */}
-      {[1, 2, 3, 4, 5].map((bi) => (
-        <Sequence key={`whoosh-${bi}`} from={Math.max(1, bf[bi] - 2)} durationInFrames={14}>
-          <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
-        </Sequence>
-      ))}
+          {/* Scene 1: 7 Cables Detaching One-by-One + 1 Cable Holds Solid Chime */}
+          {[0, 1, 2, 3, 4, 5, 6].map((ci) => (
+            <Sequence
+              key={`cab-snap-${ci}`}
+              from={Math.max(1, bf[1] + Math.round((bf[2] - bf[1]) * 0.50) + ci * 6)}
+              durationInFrames={8}
+            >
+              <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.34} />
+            </Sequence>
+          ))}
+          <Sequence from={Math.max(1, bf[1] + Math.round((bf[2] - bf[1]) * 0.82))} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.32} />
+          </Sequence>
 
-      {/* Scene 1: Thermal Boom (200.000A vs Sun) */}
-      <Sequence from={Math.max(1, bf[1] + 4)} durationInFrames={22}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.42} />
-      </Sequence>
+          {/* Scene 2: Machine Room Overspeed Governor Reveal */}
+          <Sequence from={Math.max(1, bf[2] + 5)} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.32} />
+          </Sequence>
 
-      {/* Scene 2 & 3: Hydraulic Cutaway Slide-Open */}
-      <Sequence from={Math.max(1, bf[2] + 5)} durationInFrames={20}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.38} />
-      </Sequence>
-      <Sequence from={Math.max(1, bf[3] + 4)} durationInFrames={20}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.36} />
-      </Sequence>
+          {/* Scene 3A: Governor Flyweights SLAM-LOCK into Ratchet Teeth! */}
+          <Sequence from={Math.max(1, bf[3] + Math.round((bf[4] - bf[3]) * 0.32))} durationInFrames={16}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.52} />
+          </Sequence>
+          {/* Scene 3B: Hard-cut to Under-Cabin Lever Yank */}
+          <Sequence from={Math.max(1, bf[3] + Math.round((bf[4] - bf[3]) * 0.52))} durationInFrames={14}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[3] + Math.round((bf[4] - bf[3]) * 0.64))} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.40} />
+          </Sequence>
 
-      {/* Scene 4: Static Wicks Electric Corona Discharge Zap */}
-      <Sequence from={Math.max(1, bf[4] + 8)} durationInFrames={24}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.4} />
-      </Sequence>
+          {/* Scene 4: Cutaway Cover Slides Open -> Serrated Jaws BITE T-Rail + Sparks Burst! */}
+          <Sequence from={Math.max(1, bf[4] + 4)} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.36} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.33))} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.55} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.34))} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.46} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.36))} durationInFrames={22}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.40} />
+          </Sequence>
 
-      {/* Scene 5: Satisfying Pneumatic Lock-Close + Safe Shield Chime */}
-      <Sequence from={Math.max(1, bf[5] + 4)} durationInFrames={16}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.4} />
-      </Sequence>
-      <Sequence from={Math.max(1, bf[5] + 18)} durationInFrames={25}>
-        <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.34} />
-      </Sequence>
+          {/* Scene 5: Safe Locked Skyscraper Closing Chime */}
+          <Sequence from={Math.max(1, bf[5] + 14)} durationInFrames={26}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.38} />
+          </Sequence>
 
-      {/* Kita Bedah Callout Pin Pop Micro-SFX */}
-      {[bf[1] + 14, bf[1] + 26, bf[2] + 14, bf[2] + 26, bf[3] + 16, bf[4] + 14].map((pf, idx) => (
-        <Sequence key={`pin-${idx}`} from={Math.max(1, pf)} durationInFrames={8}>
-          <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.32} />
-        </Sequence>
-      ))}
+          {/* Callout Pin Pops synced to active custom pins */}
+          {[bf[0] + 16, bf[1] + 14, bf[1] + 95, bf[2] + 16, bf[2] + 42, bf[3] + 18, bf[3] + 95, bf[4] + 24, bf[4] + 85].map(
+            (pf, idx) => (
+              <Sequence key={`pin-${idx}`} from={Math.max(1, Math.min(durationInFrames - 10, pf))} durationInFrames={8}>
+                <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.30} />
+              </Sequence>
+            )
+          )}
+        </>
+      ) : (
+        <>
+          {/* 5 Tactile Part-Snap Clicks during Staggered Opening Assembly */}
+          {[4, 11, 18, 25, 32].map((fStart, i) => (
+            <Sequence key={`snap-${i}`} from={fStart} durationInFrames={8}>
+              <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.34} />
+            </Sequence>
+          ))}
+
+          {/* Lightning Strike Electric Zap on Nose (Scene 0) */}
+          <Sequence from={39} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.44} />
+          </Sequence>
+
+          {/* 5 Crisp Whip-Whoosh Cues on Every Scene Hard-Cut */}
+          {[1, 2, 3, 4, 5].map((bi) => (
+            <Sequence key={`whoosh-${bi}`} from={Math.max(1, bf[bi] - 2)} durationInFrames={14}>
+              <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
+            </Sequence>
+          ))}
+
+          {/* Scene 1: Thermal Boom (200.000A vs Sun) */}
+          <Sequence from={Math.max(1, bf[1] + 4)} durationInFrames={22}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.42} />
+          </Sequence>
+
+          {/* Scene 2 & 3: Hydraulic Cutaway Slide-Open */}
+          <Sequence from={Math.max(1, bf[2] + 5)} durationInFrames={20}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.38} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[3] + 4)} durationInFrames={20}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.36} />
+          </Sequence>
+
+          {/* Scene 4: Static Wicks Electric Corona Discharge Zap */}
+          <Sequence from={Math.max(1, bf[4] + 8)} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-electric-zap.wav")} volume={0.4} />
+          </Sequence>
+
+          {/* Scene 5: Satisfying Pneumatic Lock-Close + Safe Shield Chime */}
+          <Sequence from={Math.max(1, bf[5] + 4)} durationInFrames={16}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.4} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[5] + 18)} durationInFrames={25}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.34} />
+          </Sequence>
+
+          {/* Kita Bedah Callout Pin Pop Micro-SFX */}
+          {[bf[1] + 14, bf[1] + 26, bf[2] + 14, bf[2] + 26, bf[3] + 16, bf[4] + 14].map((pf, idx) => (
+            <Sequence key={`pin-${idx}`} from={Math.max(1, pf)} durationInFrames={8}>
+              <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.32} />
+            </Sequence>
+          ))}
+        </>
+      )}
     </AbsoluteFill>
   );
 };

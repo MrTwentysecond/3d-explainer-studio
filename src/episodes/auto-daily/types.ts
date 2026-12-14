@@ -9,6 +9,8 @@ export type ArchetypeId =
   | "rail-infrastructure"
   | "everyday-physics";
 
+import { CalloutPinSpec } from "./CalloutPins";
+
 export interface ActiveEpisodeConfig {
   slug: string;
   title: string;
@@ -20,7 +22,10 @@ export interface ActiveEpisodeConfig {
   hasVoAudio: boolean;
   voAudioRelPath: string;
   bgmAudioRelPath: string;
-  beatFrames: [number, number, number, number, number, number, number]; // 7 boundaries for 6 beats (in 60fps ref or comp fps -> stored at comp fps!)
+  blenderVideoRelPath?: string; // When set, composites native Blender 4.0 rendered 3D MP4 instead of Three.js WebGL!
+  sfxProfile?: "aerospace" | "elevator-brake" | "default";
+  customCalloutPins?: Record<string, CalloutPinSpec[]>;
+  beatFrames: [number, number, number, number, number, number, number]; // 7 boundaries for 6 beats at comp fps
   hud: {
     hook: [string, string];
     scale: [string, string];

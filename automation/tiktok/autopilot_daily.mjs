@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { publishVideoToTikTok, refreshTikTokAccessToken } from "./tiktok_api_v2.mjs";
 
@@ -35,9 +35,95 @@ const OUT_DIR = "/tmp/daily-out";
 
 const dryRun = process.argv.includes("--dry-run");
 const renderOnly = process.argv.includes("--render-only");
+const slugArg = process.argv.find((a) => a.startsWith("--slug="));
+const targetSlug = slugArg ? slugArg.slice("--slug=".length).trim() : (process.env.TARGET_EPISODE_SLUG || "").trim();
 
 function loadJson(p, fallback) {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : fallback;
+}
+
+/**
+ * Render native Blender 4.0 EEVEE animation MP4 (Option A), splitting across parallel
+ * workers on multi-core runners (e.g. GitHub Actions 4-vCPU -> 4 workers = ~8-10 min total!).
+ */
+async function renderBlenderSceneVideo({ scriptRelPath, configPath, outMp4, fps, durationInFrames, samples = 1 }) {
+  const scriptAbs = path.join(STUDIO_ROOT, scriptRelPath);
+  if (!fs.existsSync(scriptAbs)) {
+    throw new Error(`Blender episode script not found: ${scriptAbs}`);
+  }
+  const cpus = os.cpus().length;
+  const workers = Math.min(4, Math.max(1, cpus >= 4 ? 4 : cpus >= 2 ? 2 : 1));
+  const lpThreads = String(Math.max(1, Math.floor(cpus / workers)));
+
+  const runChunk = (workerIdx, startF, endF, chunkOut) =>
+    new Promise((resolve, reject) => {
+      const displayNum = 120 + workerIdx * 5;
+      const authFile = path.join(os.tmpdir(), `xvfb-auth-${process.pid}-${workerIdx}`);
+      const args = [
+        "-a",
+        "-n",
+        String(displayNum),
+        "-f",
+        authFile,
+        "-s",
+        "-screen 0 1280x1280x24",
+        "blender",
+        "--background",
+        "--python",
+        scriptAbs,
+        "--",
+        "--config",
+        configPath,
+        "--fps",
+        String(fps),
+        "--samples",
+        String(samples),
+        "--start",
+        String(startF),
+        "--end",
+        String(endF),
+        "--out",
+        chunkOut,
+      ];
+      const child = spawn("xvfb-run", args, {
+        cwd: STUDIO_ROOT,
+        stdio: "inherit",
+        env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1", LP_NUM_THREADS: lpThreads },
+      });
+      child.on("close", (code) => {
+        fs.rmSync(authFile, { force: true });
+        if (code === 0 && fs.existsSync(chunkOut)) resolve(chunkOut);
+        else reject(new Error(`Blender worker #${workerIdx} (${startF}-${endF}) failed with exit code ${code}`));
+      });
+    });
+
+  if (workers === 1) {
+    console.log(`[Blender Option A] Rendering ${durationInFrames} frames @ ${fps} FPS (samples=${samples})...`);
+    await runChunk(0, 1, durationInFrames, outMp4);
+    return;
+  }
+
+  const chunkSize = Math.ceil(durationInFrames / workers);
+  const chunks = [];
+  for (let w = 0; w < workers; w++) {
+    const s = w * chunkSize + 1;
+    const e = Math.min(durationInFrames, (w + 1) * chunkSize);
+    if (s <= e) {
+      chunks.push({ w, s, e, file: path.join(OUT_DIR, `blender-chunk-${w}.mp4`) });
+    }
+  }
+  console.log(
+    `[Blender Option A] Rendering ${durationInFrames} frames @ ${fps} FPS across ${chunks.length} parallel workers (samples=${samples}, LP_NUM_THREADS=${lpThreads})...`
+  );
+  await Promise.all(chunks.map((c) => runChunk(c.w, c.s, c.e, c.file)));
+
+  const concatTxt = path.join(OUT_DIR, "blender-concat.txt");
+  fs.writeFileSync(concatTxt, chunks.map((c) => `file '${c.file}'`).join("\n") + "\n", "utf8");
+  execFileSync("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", concatTxt, "-c", "copy", outMp4], {
+    stdio: "inherit",
+  });
+  for (const c of chunks) fs.rmSync(c.file, { force: true });
+  fs.rmSync(concatTxt, { force: true });
 }
 
 /**
@@ -398,18 +484,25 @@ async function main() {
   const bank = loadJson(TOPICS_PATH, { episodes: [] });
   const history = loadJson(HISTORY_PATH, []);
 
-  const ep = bank.episodes.find((item) => item.status === "pending");
+  const ep = targetSlug
+    ? bank.episodes.find((item) => item.slug === targetSlug)
+    : bank.episodes.find((item) => item.status === "pending");
   if (!ep) {
-    console.log("All episodes in automation/tiktok/topics.json have already been published!");
+    console.log(
+      targetSlug
+        ? `Episode slug "${targetSlug}" not found in automation/tiktok/topics.json!`
+        : "All episodes in automation/tiktok/topics.json have already been published!"
+    );
     return;
   }
 
+  const isBlenderOptionA = Boolean(ep.blenderScript);
   console.log("=== 3D Explainer Autopilot Daily Factory ===");
   console.log(`Selected Episode : ${ep.slug}`);
   console.log(`Title            : ${ep.title}`);
-  console.log(`3D Archetype     : ${ep.archetype} (${ep.lightingPreset})`);
+  console.log(`Render Engine    : ${isBlenderOptionA ? `Native Blender 4.0 EEVEE (${ep.blenderScript})` : `Three.js (${ep.archetype})`}`);
 
-  // Pre-flight TikTok OAuth2 refresh BEFORE 12-minute render:
+  // Pre-flight TikTok OAuth2 refresh BEFORE rendering:
   // 1) Fails fast in 2s if refresh_token is invalid/expired (zero wasted render time)
   // 2) Immediately captures TikTok's rotated refresh_token so GitHub Actions persists it even if later steps fail
   let preflightToken = null;
@@ -431,6 +524,7 @@ async function main() {
   const fullScript = ep.beats.join("\n");
   const rawMp3 = path.join(OUT_DIR, `${ep.slug}-vo-raw.mp3`);
   const cleanWav = path.join(AUTO_AUDIO_DIR, "vo-clean.wav");
+  const blenderMp4 = path.join(AUTO_AUDIO_DIR, "blender-3d.mp4");
 
   let voSource = "";
   let exactWords = null;
@@ -463,7 +557,7 @@ async function main() {
     console.warn(`No TTS engine available; using estimated duration ${durationSec}s (visual + BGM/SFX).`);
   }
 
-  const fps = 30;
+  const fps = ep.renderFps || 30;
   const { words, beatFrames, durationInFrames, syncMode } = computeTimings(
     ep.beats,
     durationSec,
@@ -484,6 +578,9 @@ async function main() {
     hasVoAudio: hasVo,
     voAudioRelPath: hasVo ? "episodes/auto-daily/vo-clean.wav" : "",
     bgmAudioRelPath: "episodes/submarine-implosion/audio/sfx/bgm-abyssal.wav",
+    ...(isBlenderOptionA ? { blenderVideoRelPath: "episodes/auto-daily/blender-3d.mp4" } : {}),
+    ...(ep.sfxProfile ? { sfxProfile: ep.sfxProfile } : {}),
+    ...(ep.customCalloutPins ? { customCalloutPins: ep.customCalloutPins } : {}),
     beatFrames,
     hud: ep.hud,
     words,
@@ -493,6 +590,36 @@ async function main() {
   console.log(`Wrote ${ACTIVE_EP_PATH} (${durationInFrames} frames @ ${fps} FPS).`);
 
   if (dryRun) {
+    if (isBlenderOptionA) {
+      const qaDir = path.join(OUT_DIR, `${ep.slug}-blender-qa`);
+      const scriptAbs = path.join(STUDIO_ROOT, ep.blenderScript);
+      console.log(`[DRY RUN] Rendering native Blender 4.0 QA stills -> ${qaDir}...`);
+      execFileSync(
+        "xvfb-run",
+        [
+          "-a",
+          "-s",
+          "-screen 0 1280x1280x24",
+          "blender",
+          "--background",
+          "--python",
+          scriptAbs,
+          "--",
+          "--config",
+          ACTIVE_EP_PATH,
+          "--fps",
+          String(fps),
+          "--samples",
+          "3",
+          "--qa-stills",
+          qaDir,
+        ],
+        { cwd: STUDIO_ROOT, stdio: "inherit", env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1" } }
+      );
+      console.log(`[DRY RUN] Success! Native Blender QA stills saved to ${qaDir}. Skipping full render & TikTok upload.`);
+      return;
+    }
+
     const qaStill = path.join(OUT_DIR, `${ep.slug}-qa.png`);
     const sampleFrame = Math.min(durationInFrames - 10, beatFrames[2] + 30);
     console.log(`[DRY RUN] Rendering QA verification still at frame ${sampleFrame}...`);
@@ -514,10 +641,26 @@ async function main() {
     return;
   }
 
-  // Render full 720x1280 @ 30 FPS 3D MP4 directly on GitHub Actions Ubuntu runner
-  const mp4Out = path.join(OUT_DIR, `${ep.slug}-720p-30fps.mp4`);
+  // Option A: Render native Blender 4.0 3D scene MP4 BEFORE fast Remotion UI/Caption/SFX compositing!
+  if (isBlenderOptionA) {
+    if (process.argv.includes("--skip-blender") && fs.existsSync(blenderMp4)) {
+      console.log(`[Blender Option A] Reusing existing ${blenderMp4} (--skip-blender).`);
+    } else {
+      await renderBlenderSceneVideo({
+        scriptRelPath: ep.blenderScript,
+        configPath: ACTIVE_EP_PATH,
+        outMp4: blenderMp4,
+        fps,
+        durationInFrames,
+        samples: Number(process.env.BLENDER_SAMPLES || 1),
+      });
+    }
+  }
+
+  // Render final 720x1280 MP4 via Remotion (composites Blender 3D + Kita Bedah Header + Pins + Captions + 18 SFX)
+  const mp4Out = path.join(OUT_DIR, `${ep.slug}-720p-${fps}fps.mp4`);
   const cpus = Math.max(2, Math.min(4, os.cpus().length));
-  console.log(`Rendering ${durationInFrames} frames @ 30 FPS (720x1280) with concurrency=${cpus}...`);
+  console.log(`Compositing ${durationInFrames} frames @ ${fps} FPS (720x1280) with concurrency=${cpus}...`);
   execFileSync(
     "npx",
     [
@@ -572,14 +715,16 @@ async function main() {
     title: ep.title,
     publishedAt: ep.publishedAt,
     archetype: ep.archetype,
+    renderEngine: isBlenderOptionA ? "blender-eevee-option-a" : "threejs",
     syncMode,
     result: pubRes,
   });
 
   fs.writeFileSync(TOPICS_PATH, JSON.stringify(bank, null, 2) + "\n", "utf8");
   fs.writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + "\n", "utf8");
-  // Clean temporary VO wav so repo stays clean
+  // Clean temporary VO wav & Blender MP4 so repo stays clean
   fs.rmSync(cleanWav, { force: true });
+  fs.rmSync(blenderMp4, { force: true });
   console.log(`DONE! Episode "${ep.slug}" rendered & published to TikTok automatically.`);
 }
 

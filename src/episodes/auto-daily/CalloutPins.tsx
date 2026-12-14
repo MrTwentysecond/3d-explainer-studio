@@ -8,6 +8,7 @@ export interface CalloutPinSpec {
   xPct: number; // 0..100 screen %
   yPct: number; // 0..100 screen %
   delayFrames: number;
+  endFrames?: number; // Optional local beat frame when pin cleanly hides (for mid-beat sub-scene cuts)
   align?: "left" | "right";
 }
 
@@ -28,6 +29,8 @@ export const KitaBedahCalloutPins: React.FC<{
   return (
     <>
       {pins.map((pin) => {
+        const beatRelF = frame - beatStartFrame;
+        if (pin.endFrames !== undefined && beatRelF >= pin.endFrames) return null;
         const localF = frame - (beatStartFrame + pin.delayFrames);
         if (localF < 0) return null;
 
