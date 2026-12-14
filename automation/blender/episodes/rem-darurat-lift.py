@@ -75,8 +75,12 @@ def build_materials():
             bsdf.inputs["Emission Strength"].default_value = em_strength
         if alpha < 0.999:
             bsdf.inputs["Alpha"].default_value = alpha
-            m.blend_method = "BLEND"
-            m.shadow_method = "NONE"
+            if hasattr(m, "blend_method"):
+                m.blend_method = "BLEND"
+            if hasattr(m, "surface_render_method"):
+                m.surface_render_method = "BLENDED"
+            if hasattr(m, "shadow_method"):
+                m.shadow_method = "NONE"
 
         if bump_scale > 0 and bump_strength > 0:
             tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -112,8 +116,10 @@ def build_materials():
     make_pbr("Concrete_Dark", (0.46, 0.49, 0.53), metallic=0.05, roughness=0.78, bump_scale=10.0, bump_strength=0.12)
 
     # Studio architectural drafting paper floor & wall (receive shadows without casting self-shadows!)
-    make_pbr("Studio_Paper", (0.93, 0.92, 0.89), metallic=0.0, roughness=0.82).shadow_method = "NONE"
-    make_pbr("Studio_GridLine", (0.78, 0.80, 0.84), metallic=0.0, roughness=0.85).shadow_method = "NONE"
+    for m_name, col, rgh in [("Studio_Paper", (0.93, 0.92, 0.89), 0.82), ("Studio_GridLine", (0.78, 0.80, 0.84), 0.85)]:
+        sm = make_pbr(m_name, col, metallic=0.0, roughness=rgh)
+        if hasattr(sm, "shadow_method"):
+            sm.shadow_method = "NONE"
     make_pbr("Plinth_Dark", (0.14, 0.17, 0.22), metallic=0.25, roughness=0.42)
 
     # Metals: Brushed stainless, machined steel guide rail, forged iron housing, wire rope
@@ -461,24 +467,47 @@ def build_traveling_light_rig(bf, f3_mid):
     kd.energy = 260;  kd.keyframe_insert("energy", frame=f_blackout + 9)
     kd.energy = 420;  kd.keyframe_insert("energy", frame=f4_e)
     kd.energy = 1350; kd.keyframe_insert("energy", frame=bf[5] + 1)
-    if kd.animation_data and kd.animation_data.action:
-        for fc in kd.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                if int(round(kp.co[0])) == f4_e:
-                    kp.interpolation = "CONSTANT"
+    for fc in iter_id_fcurves(kd):
+        for kp in fc.keyframe_points:
+            if int(round(kp.co[0])) == f4_e:
+                kp.interpolation = "CONSTANT"
     return rig
+
+
+def iter_id_fcurves(id_block):
+    """Return fcurves across Blender 4.0-4.5 (action.fcurves) and Blender 5.0+ (slotted actions)."""
+    ad = getattr(id_block, "animation_data", None)
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, "fcurves"):
+        return list(act.fcurves)
+    try:
+        from bpy_extras import anim_utils
+        slot = getattr(ad, "action_slot", None)
+        if slot is not None:
+            cb = anim_utils.action_get_channelbag_for_slot(act, slot)
+            if cb is not None:
+                return list(cb.fcurves)
+    except Exception:
+        pass
+    out = []
+    for layer in getattr(act, "layers", []):
+        for strip in getattr(layer, "strips", []):
+            for cb in getattr(strip, "channelbags", []):
+                out.extend(cb.fcurves)
+    return out
 
 
 def kf(obj, data_path, frame, val=None, interp="BEZIER"):
     if val is not None:
         setattr(obj, data_path, val)
     obj.keyframe_insert(data_path=data_path, frame=frame)
-    if obj.animation_data and obj.animation_data.action:
-        for fc in obj.animation_data.action.fcurves:
-            if fc.data_path == data_path:
-                for kp in fc.keyframe_points:
-                    if int(round(kp.co[0])) == frame:
-                        kp.interpolation = interp
+    for fc in iter_id_fcurves(obj):
+        if fc.data_path == data_path:
+            for kp in fc.keyframe_points:
+                if int(round(kp.co[0])) == frame:
+                    kp.interpolation = interp
 
 
 # ==============================================================================
@@ -1187,14 +1216,8 @@ def setup_camera_director(bf, f3_mid):
 
         # Set previous frame's interpolation to CONSTANT so transitions between scenes are true 1-frame hard-cuts!
         if f_start > 1:
-            for obj in (cam, target):
-                if obj.animation_data and obj.animation_data.action:
-                    for fc in obj.animation_data.action.fcurves:
-                        for kp in fc.keyframe_points:
-                            if int(round(kp.co[0])) == f_start - 1:
-                                kp.interpolation = "CONSTANT"
-            if cam.data.animation_data and cam.data.animation_data.action:
-                for fc in cam.data.animation_data.action.fcurves:
+            for id_blk in (cam, target, cam.data):
+                for fc in iter_id_fcurves(id_blk):
                     for kp in fc.keyframe_points:
                         if int(round(kp.co[0])) == f_start - 1:
                             kp.interpolation = "CONSTANT"
@@ -1247,7 +1270,8 @@ def setup_camera_director(bf, f3_mid):
 # WORLD STUDIO SOFTBOX + EEVEE RENDER SETUP
 # ==============================================================================
 def setup_world_and_render(scene, fps, duration_frames, samples, res_pct):
-    scene.render.engine = "BLENDER_EEVEE"
+    ver = bpy.app.version
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if ((4, 2, 0) <= ver < (5, 0, 0)) else "BLENDER_EEVEE"
     scene.render.resolution_x = 720
     scene.render.resolution_y = 1280
     scene.render.resolution_percentage = res_pct
@@ -1258,19 +1282,25 @@ def setup_world_and_render(scene, fps, duration_frames, samples, res_pct):
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
 
-    # EEVEE Studio Quality (Zero grain, creamy GTAO crevices, soft shadows, native HDR Bloom!)
-    scene.eevee.taa_render_samples = samples
-    scene.eevee.use_gtao = True
-    scene.eevee.gtao_distance = 0.85
-    scene.eevee.gtao_factor = 1.25
-    scene.eevee.use_bloom = True
-    scene.eevee.bloom_threshold = 1.15
-    scene.eevee.bloom_intensity = 0.14
-    scene.eevee.bloom_radius = 5.5
-    scene.eevee.use_ssr = False  # Studio Softbox World gives crisp metallic reflections 4x faster!
-    scene.eevee.use_soft_shadows = True
-    scene.eevee.shadow_cube_size = "512"
-    scene.eevee.shadow_cascade_size = "512"
+    # EEVEE Studio Quality (Compatible across Blender 4.0 legacy EEVEE & Blender 4.2-5.x EEVEE!)
+    ee = scene.eevee
+    ee.taa_render_samples = samples
+    for attr, val in [
+        ("use_gtao", True),
+        ("gtao_distance", 0.85),
+        ("gtao_factor", 1.25),
+        ("use_bloom", True),
+        ("bloom_threshold", 1.15),
+        ("bloom_intensity", 0.14),
+        ("bloom_radius", 5.5),
+        ("use_ssr", False),          # Studio Softbox World gives crisp metallic reflections 4x faster!
+        ("use_raytracing", False),   # Blender 4.2+/5.0: keep software LLVMpipe rendering fast
+        ("use_soft_shadows", True),
+        ("shadow_cube_size", "512"),
+        ("shadow_cascade_size", "512"),
+    ]:
+        if hasattr(ee, attr):
+            setattr(ee, attr, val)
 
     # Procedural Bright Architectural Studio Softbox World (Rich contrast on steel & brass!)
     world = bpy.data.worlds.new("KitaBedahStudioWorld")
@@ -1379,6 +1409,8 @@ def main():
     # QA Stills Mode: Render 8 key moments across all 6 scenes for immediate visual inspection!
     if args.qa_stills:
         os.makedirs(args.qa_stills, exist_ok=True)
+        if hasattr(scene.render.image_settings, "media_type"):
+            scene.render.image_settings.media_type = "IMAGE"
         scene.render.image_settings.file_format = "PNG"
         qa_shots = [
             ("01_s0_shaft_snap", bf[0] + int((bf[1] - bf[0]) * 0.38)),
@@ -1406,7 +1438,14 @@ def main():
 
     # Full Animation Render Mode (H.264 MP4)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    scene.render.image_settings.file_format = "FFMPEG"
+    if hasattr(scene.render.image_settings, "media_type"):
+        scene.render.image_settings.media_type = "VIDEO"
+        try:
+            scene.render.image_settings.file_format = "FFMPEG"
+        except TypeError:
+            pass
+    else:
+        scene.render.image_settings.file_format = "FFMPEG"
     scene.render.ffmpeg.format = "MPEG4"
     scene.render.ffmpeg.codec = "H264"
     scene.render.ffmpeg.constant_rate_factor = "HIGH"
