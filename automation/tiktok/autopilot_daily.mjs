@@ -569,6 +569,32 @@ async function main() {
   );
   console.log(`Caption Sync Mode: ${syncMode} (${words.length} words, beatFrames=${JSON.stringify(beatFrames)})`);
 
+  const epIdx = bank.episodes.findIndex((item) => item.slug === ep.slug);
+  const defaultEpNum = epIdx >= 0 ? epIdx + 2 : undefined; // Ep 1 = submarine-implosion (separate), topics.json starts at Ep 2
+  const coverConfig = (() => {
+    const base = ep.cover || {};
+    const cleanTitle = String(ep.title || "").replace(/\s+/g, " ").trim().toUpperCase();
+    const commaIdx = cleanTitle.indexOf(",");
+    const autoTop =
+      commaIdx > 4 && commaIdx < cleanTitle.length - 4
+        ? cleanTitle.slice(0, commaIdx + 1).trim()
+        : cleanTitle.split(" ").slice(0, Math.ceil(cleanTitle.split(" ").length / 2)).join(" ");
+    const autoAccent =
+      commaIdx > 4 && commaIdx < cleanTitle.length - 4
+        ? cleanTitle.slice(commaIdx + 1).trim()
+        : cleanTitle.split(" ").slice(Math.ceil(cleanTitle.split(" ").length / 2)).join(" ");
+    return {
+      episodeNumber: base.episodeNumber ?? defaultEpNum,
+      badge: base.badge || ep.hud?.hook?.[0] || "BEDAH 3D X-RAY",
+      headlineTop: base.headlineTop || autoTop,
+      headlineAccent: base.headlineAccent || autoAccent,
+      footerLeft: base.footerLeft || ep.hud?.closing?.[0] || "ANIMASI 3D TEKNIK",
+      footerRight: base.footerRight || "3D X-RAY",
+      coverBgRelPath: "episodes/auto-daily/cover-bg.png",
+      coverTimestampRatio: base.coverTimestampRatio ?? 0.72,
+    };
+  })();
+
   const activeConfig = {
     slug: ep.slug,
     title: ep.title,
@@ -583,9 +609,46 @@ async function main() {
     ...(isBlenderOptionA ? { blenderVideoRelPath: "episodes/auto-daily/blender-3d.mp4" } : {}),
     ...(ep.sfxProfile ? { sfxProfile: ep.sfxProfile } : {}),
     ...(ep.customCalloutPins ? { customCalloutPins: ep.customCalloutPins } : {}),
+    cover: coverConfig,
     beatFrames,
     hud: ep.hud,
     words,
+  };
+
+  const coverBgPng = path.join(AUTO_AUDIO_DIR, "cover-bg.png");
+  const coverOutPng = path.join(OUT_DIR, `${ep.slug}-pratinjau-cover.png`);
+
+  const renderCoverPreview = (sourceMediaPath, isImageSource = false) => {
+    try {
+      if (isImageSource) {
+        fs.copyFileSync(sourceMediaPath, coverBgPng);
+      } else {
+        const seekSec = Math.max(0.5, durationSec * (coverConfig.coverTimestampRatio || 0.72));
+        execFileSync(
+          "ffmpeg",
+          ["-y", "-v", "error", "-ss", seekSec.toFixed(2), "-i", sourceMediaPath, "-vframes", "1", coverBgPng],
+          { stdio: "inherit" }
+        );
+      }
+      execFileSync(
+        "npx",
+        [
+          "remotion",
+          "still",
+          "src/index.ts",
+          "AutoDailyCover",
+          coverOutPng,
+          "--gl=swangle",
+          "--overwrite",
+        ],
+        { cwd: STUDIO_ROOT, stdio: "inherit" }
+      );
+      console.log(`Generated 1080x1920 Video Cover Preview -> ${coverOutPng}`);
+    } catch (err) {
+      console.warn(`Warning: failed to generate video cover preview: ${err.message}`);
+    } finally {
+      fs.rmSync(coverBgPng, { force: true });
+    }
   };
 
   fs.writeFileSync(ACTIVE_EP_PATH, JSON.stringify(activeConfig, null, 2) + "\n", "utf8");
@@ -614,13 +677,19 @@ async function main() {
           "--fps",
           String(fps),
           "--samples",
-          "3",
+          "2",
           "--qa-stills",
           qaDir,
         ],
         { cwd: STUDIO_ROOT, stdio: "inherit", env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1" } }
       );
-      console.log(`[DRY RUN] Success! Native Blender QA stills saved to ${qaDir}. Skipping full render & TikTok upload.`);
+      const qaFiles = fs.existsSync(qaDir) ? fs.readdirSync(qaDir).filter((f) => f.endsWith(".png")).sort() : [];
+      const targetIdx = Math.max(0, Math.min(qaFiles.length - 1, Math.round((coverConfig.coverTimestampRatio || 0.72) * (qaFiles.length - 1))));
+      const heroStill = qaFiles[targetIdx] || qaFiles[qaFiles.length - 1];
+      if (heroStill) {
+        renderCoverPreview(path.join(qaDir, heroStill), true);
+      }
+      console.log(`[DRY RUN] Success! Native Blender QA stills + cover preview saved to ${OUT_DIR}. Skipping full render & TikTok upload.`);
       return;
     }
 
@@ -641,7 +710,8 @@ async function main() {
       ],
       { cwd: STUDIO_ROOT, stdio: "inherit" }
     );
-    console.log(`[DRY RUN] Success! QA still saved to ${qaStill}. Skipping full render & TikTok upload.`);
+    renderCoverPreview(qaStill, true);
+    console.log(`[DRY RUN] Success! QA still + cover preview saved to ${OUT_DIR}. Skipping full render & TikTok upload.`);
     return;
   }
 
@@ -683,8 +753,12 @@ async function main() {
     { cwd: STUDIO_ROOT, stdio: "inherit" }
   );
 
+  // Auto-generate 1080x1920 High-CTR Cover / Pratinjau PNG (included automatically in GitHub Actions Artifact!)
+  const coverSourceMp4 = isBlenderOptionA && fs.existsSync(blenderMp4) ? blenderMp4 : mp4Out;
+  renderCoverPreview(coverSourceMp4, false);
+
   if (renderOnly) {
-    console.log(`[RENDER ONLY] Saved MP4 at ${mp4Out}`);
+    console.log(`[RENDER ONLY] Saved MP4 at ${mp4Out} and cover preview at ${coverOutPng}`);
     return;
   }
 
@@ -706,6 +780,7 @@ async function main() {
     caption: fullCaption,
     publishTarget,
     privacyLevel,
+    videoCoverTimestampMs: 0,
   });
   console.log("TikTok API result:", JSON.stringify(pubRes));
 

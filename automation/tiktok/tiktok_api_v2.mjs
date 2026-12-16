@@ -80,6 +80,7 @@ export async function publishVideoToTikTok({
   disableComment = false,
   disableDuet = false,
   disableStitch = false,
+  videoCoverTimestampMs = 0,
 }) {
   if (!fs.existsSync(videoPath)) {
     throw new Error(`Video file not found: ${videoPath}`);
@@ -101,6 +102,7 @@ export async function publishVideoToTikTok({
           disable_comment: disableComment,
           disable_duet: disableDuet,
           disable_stitch: disableStitch,
+          video_cover_timestamp_ms: Math.max(0, Math.round(videoCoverTimestampMs)),
         },
         source_info: {
           source: "FILE_UPLOAD",

@@ -11,6 +11,17 @@ export type ArchetypeId =
 
 import { CalloutPinSpec } from "./CalloutPins";
 
+export interface EpisodeCoverConfig {
+  episodeNumber?: number;
+  badge?: string;
+  headlineTop: string;
+  headlineAccent: string;
+  footerLeft?: string;
+  footerRight?: string;
+  coverBgRelPath?: string;
+  coverTimestampRatio?: number;
+}
+
 export interface ActiveEpisodeConfig {
   slug: string;
   title: string;
@@ -23,8 +34,9 @@ export interface ActiveEpisodeConfig {
   voAudioRelPath: string;
   bgmAudioRelPath: string;
   blenderVideoRelPath?: string; // When set, composites native Blender 4.0 rendered 3D MP4 instead of Three.js WebGL!
-  sfxProfile?: "aerospace" | "elevator-brake" | "default";
+  sfxProfile?: "aerospace" | "elevator-brake" | "cruise-ship" | "default";
   customCalloutPins?: Record<string, CalloutPinSpec[]>;
+  cover?: EpisodeCoverConfig;
   beatFrames: [number, number, number, number, number, number, number]; // 7 boundaries for 6 beats at comp fps
   hud: {
     hook: [string, string];

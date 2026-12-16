@@ -18,6 +18,7 @@ import {
   ACTIVE_EPISODE,
   AutoDailyExplainerVideo,
 } from "./episodes/auto-daily/AutoDailyVideo";
+import { AutoDailyCover } from "./episodes/auto-daily/AutoDailyCover";
 
 const DEMO_WORDS = [
   { word: "Tekanan", startFrame: 15, endFrame: 50 },
@@ -59,6 +60,12 @@ export const RemotionRoot: React.FC = () => (
       fps={ACTIVE_EPISODE.fps || 30}
       width={720}
       height={1280}
+    />
+    <Still
+      id="AutoDailyCover"
+      component={AutoDailyCover}
+      width={1080}
+      height={1920}
     />
     <Composition
       id="SubmarineImplosionVertical"

@@ -222,6 +222,112 @@
       "archetype": "maritime-pressure",
       "lightingPreset": "golden-hour",
       "accentColor": "#22d3ee",
+      "blenderScript": "automation/blender/episodes/kapal-pesiar-tidak-terbalik.py",
+      "renderFps": 24,
+      "sfxProfile": "cruise-ship",
+      "cover": {
+        "episodeNumber": 4,
+        "badge": "TINGGI 18 LANTAI • 230.000 TON",
+        "headlineTop": "KAPAL PESIAR 18 LANTAI,",
+        "headlineAccent": "KOK NGGAK KEBALIK?!",
+        "footerLeft": "RAHASIA BALLAST & SIRIP HIDROLIK",
+        "footerRight": "3D X-RAY",
+        "coverTimestampRatio": 0.58
+      },
+      "customCalloutPins": {
+        "0": [
+          {
+            "num": 1,
+            "label": "Superstruktur 18 Lantai",
+            "sub": "Mengapung di Ombak Besar",
+            "xPct": 34,
+            "yPct": 33,
+            "delayFrames": 44,
+            "align": "left"
+          }
+        ],
+        "1": [
+          {
+            "num": 1,
+            "label": "Boneka Goyang",
+            "sub": "Pemberat di Dasar",
+            "xPct": 28,
+            "yPct": 58,
+            "delayFrames": 14,
+            "align": "left"
+          },
+          {
+            "num": 2,
+            "label": "Kabin Atas Ringan",
+            "sub": "Ruang Kosong Berisi Udara",
+            "xPct": 68,
+            "yPct": 34,
+            "delayFrames": 48,
+            "align": "right"
+          }
+        ],
+        "2": [
+          {
+            "num": 1,
+            "label": "Mesin Diesel Raksasa",
+            "sub": " & Tangki Bahan Bakar",
+            "xPct": 32,
+            "yPct": 38,
+            "delayFrames": 18,
+            "align": "left"
+          },
+          {
+            "num": 2,
+            "label": "Tangki Air Ballast",
+            "sub": "Pemberat Dasar Lambung",
+            "xPct": 66,
+            "yPct": 62,
+            "delayFrames": 54,
+            "align": "right"
+          }
+        ],
+        "3": [
+          {
+            "num": 1,
+            "label": "Pusat Berat (G)",
+            "sub": "Tetap Rendah di Dasar",
+            "xPct": 30,
+            "yPct": 62,
+            "delayFrames": 16,
+            "align": "left"
+          },
+          {
+            "num": 2,
+            "label": "Pusat Apung (B) Geser",
+            "sub": "Dorong Kapal Balik Tegak",
+            "xPct": 68,
+            "yPct": 34,
+            "delayFrames": 52,
+            "align": "right"
+          }
+        ],
+        "4": [
+          {
+            "num": 1,
+            "label": "Piston Hidrolik",
+            "sub": "Atur Sudut Sirip Otomatis",
+            "xPct": 28,
+            "yPct": 36,
+            "delayFrames": 20,
+            "align": "left"
+          },
+          {
+            "num": 2,
+            "label": "Sirip Stabilizer",
+            "sub": "Gaya Angkat Redam Ombak",
+            "xPct": 68,
+            "yPct": 60,
+            "delayFrames": 62,
+            "align": "right"
+          }
+        ],
+        "5": []
+      },
       "hud": {
         "hook": [
           "TINGGI 18 LANTAI",

@@ -271,10 +271,11 @@ export const AutoDailyExplainerVideo: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
+  // Keep Frame 0 at full 1.0 opacity so TikTok's default Frame-0 preview always shows the crisp 3D hero + Cover Hook Banner!
   const masterOpacity = interpolate(
     frame,
-    [0, 8, durationInFrames - 10, durationInFrames],
-    [0, 1, 1, 0],
+    [0, durationInFrames - 10, durationInFrames],
+    [1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
@@ -378,14 +379,126 @@ export const AutoDailyExplainerVideo: React.FC = () => {
         {/* Kita Bedah Interactive-Style Numbered Callout Pins (1, 2, 3) */}
         <KitaBedahCalloutPins pins={activePins} beatStartFrame={beatStart} />
 
-        {/* Top Kita Bedah Numbered Anatomy Header Pill */}
+        {/* Opening Frame-0 Cover Hook Banner (auto-serves as crisp TikTok profile/drafts cover preview!) */}
+        {(() => {
+          const cover = ep.cover;
+          if (!cover) return null;
+          const holdEnd = Math.round(fps * 1.2);
+          const fadeEnd = Math.round(fps * 1.65);
+          if (frame > fadeEnd) return null;
+          const coverOpacity = interpolate(frame, [0, holdEnd, fadeEnd], [1, 1, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          const coverSlide = interpolate(frame, [holdEnd, fadeEnd], [0, -16 * uiScale], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          const epTag = cover.episodeNumber ? `EP ${String(cover.episodeNumber).padStart(2, "0")}` : "3D X-RAY";
+          return (
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                paddingTop: isVertical ? "7.2%" : "4.5%",
+                paddingBottom: Math.round(72 * uiScale),
+                paddingLeft: Math.round(40 * uiScale),
+                paddingRight: Math.round(40 * uiScale),
+                background:
+                  "linear-gradient(180deg, rgba(9,15,28,0.92) 0%, rgba(9,15,28,0.74) 68%, rgba(9,15,28,0) 100%)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                textAlign: "center",
+                gap: Math.round(14 * uiScale),
+                opacity: coverOpacity,
+                transform: `translateY(${coverSlide}px)`,
+                fontFamily: "Inter, system-ui, sans-serif",
+                pointerEvents: "none",
+              }}
+            >
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: Math.round(10 * uiScale),
+                  padding: `${Math.round(7 * uiScale)}px ${Math.round(18 * uiScale)}px ${Math.round(7 * uiScale)}px ${Math.round(9 * uiScale)}px`,
+                  borderRadius: 999,
+                  background: "rgba(15, 23, 42, 0.92)",
+                  border: `2px solid ${ep.accentColor || "#facc15"}`,
+                }}
+              >
+                <span
+                  style={{
+                    padding: `${Math.round(4 * uiScale)}px ${Math.round(12 * uiScale)}px`,
+                    borderRadius: 999,
+                    background: ep.accentColor || "#facc15",
+                    color: "#0f172a",
+                    fontSize: Math.round(20 * uiScale),
+                    fontWeight: 900,
+                    letterSpacing: "0.06em",
+                  }}
+                >
+                  {epTag}
+                </span>
+                <span
+                  style={{
+                    color: "#f8fafc",
+                    fontSize: Math.round(20 * uiScale),
+                    fontWeight: 800,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  {cover.badge || hudLabel}
+                </span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: Math.round(4 * uiScale), textTransform: "uppercase" }}>
+                <span
+                  style={{
+                    fontSize: Math.round((isVertical ? 54 : 44) * uiScale),
+                    fontWeight: 900,
+                    lineHeight: 1.04,
+                    color: "#ffffff",
+                    letterSpacing: "-0.02em",
+                    textShadow: "0 4px 18px rgba(0,0,0,0.92)",
+                  }}
+                >
+                  {cover.headlineTop}
+                </span>
+                <span
+                  style={{
+                    fontSize: Math.round((isVertical ? 58 : 46) * uiScale),
+                    fontWeight: 900,
+                    lineHeight: 1.04,
+                    color: "#facc15",
+                    letterSpacing: "-0.02em",
+                    textShadow: "0 4px 20px rgba(0,0,0,0.95)",
+                  }}
+                >
+                  {cover.headlineAccent}
+                </span>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Top Kita Bedah Numbered Anatomy Header Pill (waits cleanly until Opening Cover Banner dissolves) */}
         <div
           style={{
             position: "absolute",
             top: isVertical ? "8.2%" : "5.5%",
             left: "50%",
             transform: `translateX(-50%) translateY(${(1 - hudEnter) * -18 * uiScale}px) scale(${0.92 + hudEnter * 0.08})`,
-            opacity: hudEnter,
+            opacity:
+              ep.cover && sceneIndex === 0
+                ? hudEnter *
+                  interpolate(frame, [Math.round(fps * 1.35), Math.round(fps * 1.75)], [0, 1], {
+                    extrapolateLeft: "clamp",
+                    extrapolateRight: "clamp",
+                  })
+                : hudEnter,
             display: "flex",
             alignItems: "center",
             gap: Math.round(16 * uiScale),
@@ -529,6 +642,75 @@ export const AutoDailyExplainerVideo: React.FC = () => {
 
           {/* Callout Pin Pops synced to active custom pins */}
           {[bf[0] + 16, bf[1] + 14, bf[1] + 95, bf[2] + 16, bf[2] + 42, bf[3] + 18, bf[3] + 95, bf[4] + 24, bf[4] + 85].map(
+            (pf, idx) => (
+              <Sequence key={`pin-${idx}`} from={Math.max(1, Math.min(durationInFrames - 10, pf))} durationInFrames={8}>
+                <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.30} />
+              </Sequence>
+            )
+          )}
+        </>
+      ) : ep.sfxProfile === "cruise-ship" ? (
+        <>
+          {/* Scene 0: Massive Ocean Swell Impact on 18-Deck Cruise Ship */}
+          <Sequence from={Math.max(1, bf[0] + Math.round((bf[1] - bf[0]) * 0.42))} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.42} />
+          </Sequence>
+
+          {/* 5 Crisp Whip-Whoosh Cues on Every Scene Hard-Cut */}
+          {[1, 2, 3, 4, 5].map((bi) => (
+            <Sequence key={`whoosh-${bi}`} from={Math.max(1, bf[bi] - 2)} durationInFrames={14}>
+              <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.38} />
+            </Sequence>
+          ))}
+
+          {/* Scene 1: Weeble Wobble Rock + Upper Hull X-Ray Peel Open */}
+          <Sequence from={Math.max(1, bf[1] + 10)} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.34} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[1] + Math.round((bf[2] - bf[1]) * 0.55))} durationInFrames={14}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.32} />
+          </Sequence>
+
+          {/* Scene 2: Deep Keel Engine & Ballast Tank Cutaway Reveal */}
+          <Sequence from={Math.max(1, bf[2] + 8)} durationInFrames={20}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.38} />
+          </Sequence>
+          {[0, 1, 2].map((mi) => (
+            <Sequence
+              key={`ballast-${mi}`}
+              from={Math.max(1, bf[2] + Math.round((bf[3] - bf[2]) * 0.35) + mi * 14)}
+              durationInFrames={10}
+            >
+              <Audio src={staticFile("audio/sfx-kit/sfx-part-snap.wav")} volume={0.34} />
+            </Sequence>
+          ))}
+
+          {/* Scene 3: Wave Impact Tilts Hull -> Buoyancy Shift & Righting Torque Snap-Back */}
+          <Sequence from={Math.max(1, bf[3] + Math.round((bf[4] - bf[3]) * 0.18))} durationInFrames={22}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-thermal-boom.wav")} volume={0.44} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[3] + Math.round((bf[4] - bf[3]) * 0.52))} durationInFrames={24}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.36} />
+          </Sequence>
+
+          {/* Scene 4: Hydraulic Fin Stabilizer Pocket Opens -> Orange Wing Extends & Pitches! */}
+          <Sequence from={Math.max(1, bf[4] + 6)} durationInFrames={20}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.42} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.34))} durationInFrames={16}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.46} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.56))} durationInFrames={16}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
+          </Sequence>
+
+          {/* Scene 5: Calm Steady Voyage Closing Chime */}
+          <Sequence from={Math.max(1, bf[5] + 14)} durationInFrames={26}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.38} />
+          </Sequence>
+
+          {/* Callout Pin Pops synced to Ep 4 pins */}
+          {[bf[0] + 44, bf[1] + 16, bf[1] + 48, bf[2] + 16, bf[2] + 46, bf[3] + 16, bf[3] + 54, bf[4] + 18, bf[4] + 62].map(
             (pf, idx) => (
               <Sequence key={`pin-${idx}`} from={Math.max(1, Math.min(durationInFrames - 10, pf))} durationInFrames={8}>
                 <Audio src={staticFile("audio/sfx-kit/sfx-pin-pop.wav")} volume={0.30} />
