@@ -310,10 +310,11 @@
           {
             "num": 1,
             "label": "Piston Hidrolik",
-            "sub": "Atur Sudut Sirip Otomatis",
-            "xPct": 28,
-            "yPct": 36,
-            "delayFrames": 20,
+            "sub": "Putar Poros Sirip Otomatis",
+            "xPct": 30,
+            "yPct": 34,
+            "delayFrames": 12,
+            "endFrames": 66,
             "align": "left"
           },
           {
@@ -321,8 +322,8 @@
             "label": "Sirip Stabilizer",
             "sub": "Gaya Angkat Redam Ombak",
             "xPct": 68,
-            "yPct": 60,
-            "delayFrames": 62,
+            "yPct": 58,
+            "delayFrames": 76,
             "align": "right"
           }
         ],
@@ -371,13 +372,7 @@
         "#edukasi",
         "#sains"
       ],
-      "status": "published",
-      "publishedAt": "2026-12-16T23:53:47.093Z",
-      "publishResult": {
-        "publishId": "v_inbox_file~v2.7720053680854091796",
-        "status": "SEND_TO_USER_INBOX",
-        "target": "inbox"
-      }
+      "status": "pending"
     },
     {
       "slug": "rel-kereta-panas-45-derajat",

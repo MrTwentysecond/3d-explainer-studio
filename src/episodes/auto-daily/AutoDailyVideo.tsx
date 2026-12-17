@@ -693,15 +693,18 @@ export const AutoDailyExplainerVideo: React.FC = () => {
             <Audio src={staticFile("audio/sfx-kit/sfx-shield-chime.wav")} volume={0.36} />
           </Sequence>
 
-          {/* Scene 4: Hydraulic Fin Stabilizer Pocket Opens -> Orange Wing Extends & Pitches! */}
-          <Sequence from={Math.max(1, bf[4] + 6)} durationInFrames={20}>
-            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.42} />
+          {/* Scene 4A: Inside-Hull Hydraulic Rams -> 4B Hard-Cut to Outside Swept Hydrofoil Wing! */}
+          <Sequence from={Math.max(1, bf[4] + 6)} durationInFrames={18}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-open.wav")} volume={0.40} />
           </Sequence>
-          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.34))} durationInFrames={16}>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.39))} durationInFrames={14}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.42} />
+          </Sequence>
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.50))} durationInFrames={18}>
             <Audio src={staticFile("audio/sfx-kit/sfx-cutaway-close.wav")} volume={0.46} />
           </Sequence>
-          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.56))} durationInFrames={16}>
-            <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.36} />
+          <Sequence from={Math.max(1, bf[4] + Math.round((bf[5] - bf[4]) * 0.68))} durationInFrames={16}>
+            <Audio src={staticFile("audio/sfx-kit/sfx-cut-whoosh.wav")} volume={0.38} />
           </Sequence>
 
           {/* Scene 5: Calm Steady Voyage Closing Chime */}
